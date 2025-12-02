@@ -50,6 +50,7 @@ data/processed/*
 !data/processed/.gitkeep
 data/cache/*
 !data/cache/.gitkeep
+data/exports/latest.sql
 *.db
 *.sqlite
 *.sqlite3
