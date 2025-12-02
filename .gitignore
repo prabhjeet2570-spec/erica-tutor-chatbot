@@ -1,0 +1,125 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Data & Caches
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# GraphRAG Working Directory
+erica_graph/
+*.graphrag
+
+# Logs
+logs/
+*.log
+log_*.txt
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+notebooks/outputs/*
+!notebooks/outputs/.gitkeep
+
+# Docker
+.docker/
+
+# Documentation builds
+docs/_build/
+site/
+
+# Downloaded Files
+*.pdf
+*.pptx
+*.mp4
+downloads/
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Model files (if storing locally)
+models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Scraped content
+scraped_content/
+
+# Backup files
+*.bak
+*.backup
+*~
