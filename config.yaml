@@ -5,7 +5,7 @@
 # LLM Configuration (Hot-Swappable)
 # ============================================================================
 llm:
-  provider: "ollama"  # Options: ollama, openrouter
+  provider: "openrouter"  # Options: ollama, openrouter
   
   # Ollama Configuration (Local)
   ollama:
@@ -18,8 +18,8 @@ llm:
     api_key: "${OPENROUTER_API_KEY}"  # Set in environment or .env file
     base_url: "https://openrouter.ai/api/v1"
     model: "qwen/qwen-2.5-7b-instruct"
-    timeout: 60
-    max_retries: 3
+    timeout: 120
+    max_retries: 5
 
 # LLM Generation Parameters
 llm_params:
@@ -36,8 +36,8 @@ graphrag:
   working_dir: "./erica_graph"
   
   # Model settings for GraphRAG
-  best_model_max_async: 4  # Max concurrent requests for best model
-  cheap_model_max_async: 4  # Max concurrent requests for cheap model
+  best_model_max_async: 2  # Max concurrent requests for best model
+  cheap_model_max_async: 2  # Max concurrent requests for cheap model
   best_model_max_token_size: 8192
   cheap_model_max_token_size: 4096
   
