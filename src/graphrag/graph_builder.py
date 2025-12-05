@@ -68,6 +68,15 @@ class GraphBuilder:
         if '${OPENROUTER_API_KEY}' in str(config['llm']['openrouter']['api_key']):
             config['llm']['openrouter']['api_key'] = openrouter_key
         
+        # Also expand OPENROUTER_API_KEY for embedding config
+        if '${OPENROUTER_API_KEY}' in str(config['embedding']['openrouter']['api_key']):
+            config['embedding']['openrouter']['api_key'] = openrouter_key
+        
+        # Expand OPENAI_API_KEY for embedding config
+        openai_key = os.getenv('OPENAI_API_KEY', '')
+        if '${OPENAI_API_KEY}' in str(config['embedding']['openai']['api_key']):
+            config['embedding']['openai']['api_key'] = openai_key
+        
         return config
     
     async def initialize(self):
@@ -119,7 +128,17 @@ class GraphBuilder:
         """
         Get LLM function for OpenRouter
         """
-        from nano_graphrag._llm import openai_complete_if_cache
+        from openai import AsyncOpenAI
+        
+        # Create OpenAI client configured for OpenRouter with proper headers
+        client = AsyncOpenAI(
+            api_key=self.config['llm']['openrouter']['api_key'],
+            base_url=self.config['llm']['openrouter']['base_url'],
+            default_headers={
+                "HTTP-Referer": "https://github.com/erica-ai-tutor",  # Optional but recommended
+                "X-Title": "Erica AI Tutor"  # Optional but recommended
+            }
+        )
         
         async def llm_func(
             prompt,
@@ -128,15 +147,29 @@ class GraphBuilder:
             **kwargs
         ) -> str:
             """OpenRouter LLM completion function"""
-            return await openai_complete_if_cache(
+            # Build messages list
+            messages = []
+            if system_prompt:
+                messages.append({"role": "system", "content": system_prompt})
+            
+            # Add history messages
+            messages.extend(history_messages)
+            
+            # Add current prompt
+            messages.append({"role": "user", "content": prompt})
+            
+            # Filter out nano-graphrag internal parameters that shouldn't be passed to OpenAI
+            openai_kwargs = {k: v for k, v in kwargs.items() 
+                           if k not in ['hashing_kv', 'mode', 'keyword_extraction']}
+            
+            # Call OpenAI API through OpenRouter
+            response = await client.chat.completions.create(
                 model=self.config['llm']['openrouter']['model'],
-                prompt=prompt,
-                system_prompt=system_prompt,
-                history_messages=history_messages,
-                api_key=self.config['llm']['openrouter']['api_key'],
-                base_url=self.config['llm']['openrouter']['base_url'],
-                **kwargs
+                messages=messages,
+                **openai_kwargs
             )
+            
+            return response.choices[0].message.content
         
         return llm_func
     
@@ -149,39 +182,77 @@ class GraphBuilder:
         
         provider = self.config['embedding']['provider']
         
-        if provider == "openrouter":
-            # Use OpenRouter for embeddings (nomic-embed-text)
-            import aiohttp
+        if provider == "openai":
+            # Use OpenAI for embeddings (RECOMMENDED)
+            from openai import AsyncOpenAI
+            
+            api_key = self.config['embedding']['openai']['api_key']
+            base_url = self.config['embedding']['openai']['base_url']
+            model = self.config['embedding']['openai']['model']
+            embedding_dim = self.config['embedding']['openai']['dimension']
+            
+            # Create OpenAI client
+            client = AsyncOpenAI(
+                api_key=api_key,
+                base_url=base_url
+            )
+            
+            async def embedding_func(texts: List[str]) -> List[List[float]]:
+                """Generate embeddings using OpenAI API"""
+                response = await client.embeddings.create(
+                    model=model,
+                    input=texts
+                )
+                return [item.embedding for item in response.data]
+            
+            return wrap_embedding_func_with_attrs(
+                embedding_dim=embedding_dim,
+                max_token_size=8192
+            )(embedding_func)
+        
+        elif provider == "openrouter":
+            # Use OpenRouter for embeddings with OpenAI-compatible API
+            from nano_graphrag._llm import wrap_embedding_func_with_attrs
+            from openai import AsyncOpenAI
             
             api_key = self.config['embedding']['openrouter']['api_key']
             base_url = self.config['embedding']['openrouter']['base_url']
             model = self.config['embedding']['openrouter']['model']
             embedding_dim = self.config['embedding']['openrouter']['dimension']
             
+            # Create OpenAI client configured for OpenRouter
+            client = AsyncOpenAI(
+                api_key=api_key,
+                base_url=base_url
+            )
+            
             async def embedding_func(texts: List[str]) -> List[List[float]]:
-                """Generate embeddings using OpenRouter API"""
-                async with aiohttp.ClientSession() as session:
-                    headers = {
-                        "Authorization": f"Bearer {api_key}",
-                        "Content-Type": "application/json"
-                    }
-                    
-                    # OpenRouter embeddings endpoint
-                    url = f"{base_url}/embeddings"
-                    
-                    payload = {
-                        "model": model,
-                        "input": texts
-                    }
-                    
-                    async with session.post(url, headers=headers, json=payload) as response:
-                        if response.status != 200:
-                            error_text = await response.text()
-                            raise RuntimeError(f"OpenRouter embeddings API error: {error_text}")
-                        
-                        result = await response.json()
-                        embeddings = [item["embedding"] for item in result["data"]]
-                        return embeddings
+                """Generate embeddings using OpenRouter OpenAI-compatible API"""
+                response = await client.embeddings.create(
+                    model=model,
+                    input=texts
+                )
+                return [item.embedding for item in response.data]
+            
+            return wrap_embedding_func_with_attrs(
+                embedding_dim=embedding_dim,
+                max_token_size=8192
+            )(embedding_func)
+        
+        elif provider == "ollama":
+            # Use Ollama for embeddings (nomic-embed-text)
+            import ollama
+            
+            model = self.config['embedding']['ollama']['model']
+            embedding_dim = self.config['embedding']['ollama']['dimension']
+            
+            async def embedding_func(texts: List[str]) -> List[List[float]]:
+                """Generate embeddings using Ollama"""
+                embeddings = []
+                for text in texts:
+                    response = ollama.embeddings(model=model, prompt=text)
+                    embeddings.append(response['embedding'])
+                return embeddings
             
             return wrap_embedding_func_with_attrs(
                 embedding_dim=embedding_dim,

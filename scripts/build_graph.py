@@ -157,10 +157,11 @@ async def async_main() -> None:
         logger.info(f"Successfully processed: {stats['processed']}")
         logger.info(f"Failed: {stats['failed']}")
         logger.info(f"Skipped: {stats['skipped']}")
-        logger.info(f"Duration: {stats['duration']:.2f} seconds")
         
-        if stats['processed'] > 0:
-            logger.info(f"Average time per document: {stats['duration'] / stats['processed']:.2f} seconds")
+        if 'duration' in stats:
+            logger.info(f"Duration: {stats['duration']:.2f} seconds")
+            if stats['processed'] > 0:
+                logger.info(f"Average time per document: {stats['duration'] / stats['processed']:.2f} seconds")
         
         # Show graph statistics
         logger.info("\n" + "=" * 80)

@@ -46,17 +46,32 @@ graphrag:
 # Embedding Configuration
 # ============================================================================
 embedding:
-  provider: "openrouter"  # Options: local, openrouter
+  provider: "openrouter"  # Options: local, openrouter, ollama, openai
   
-  # OpenRouter embeddings (recommended for simplicity)
-  openrouter:
-    model: "nomic-ai/nomic-embed-text-v1.5"
-    api_key: "${OPENROUTER_API_KEY}"
-    base_url: "https://openrouter.ai/api/v1"
+  # OpenAI embeddings (alternative option)
+  openai:
+    model: "text-embedding-3-small"  # Options: text-embedding-3-small ($0.02/1M tokens), text-embedding-3-large ($0.13/1M tokens)
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1"
+    dimension: 1536  # text-embedding-3-small uses 1536 dimensions
+    batch_size: 32
+  
+  # Ollama embeddings (local option)
+  ollama:
+    model: "nomic-embed-text"
+    base_url: "http://localhost:11434"
     dimension: 768
     batch_size: 32
   
-  # Local embeddings (alternative)
+  # OpenRouter embeddings (ACTIVE)
+  openrouter:
+    model: "qwen/qwen3-embedding-8b"
+    api_key: "${OPENROUTER_API_KEY}"
+    base_url: "https://openrouter.ai/api/v1"
+    dimension: 4096  # Qwen3-embedding-8b actually returns 4096 dimensions
+    batch_size: 32
+  
+  # Local sentence-transformers embeddings (alternative)
   local:
     model: "sentence-transformers/all-MiniLM-L6-v2"
     device: "cpu"  # or "cuda" if GPU available
