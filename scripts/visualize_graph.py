@@ -1,10 +1,69 @@
 #!/usr/bin/env python3
-"""
-Script to convert GraphML to JSON format for web visualization
-"""
 import xml.etree.ElementTree as ET
 import json
 from pathlib import Path
+
+
+def extract_relationship_label(description):
+    if not description:
+        return 'relates_to'
+    
+    desc_lower = description.lower()
+    
+    # Check for specific pedagogical relationship types in order of specificity
+    
+    # 1. Check for prerequisite relationships
+    prereq_patterns = [
+        'prerequisite', 'prereq', 'must be understood before', 
+        'required before', 'foundation for', 'precedes'
+    ]
+    if any(pattern in desc_lower for pattern in prereq_patterns):
+        return 'prereq_of'
+    
+    # 2. Check for explanation relationships
+    explain_patterns = [
+        'explains', 'describes', 'teaches', 'introduces',
+        'covers', 'discusses', 'presents', 'illustrates'
+    ]
+    if any(pattern in desc_lower for pattern in explain_patterns):
+        return 'explains'
+    
+    # 3. Check for example/demonstration relationships
+    example_patterns = [
+        'exemplifies', 'demonstrates', 'example of', 'illustrates',
+        'shows', 'applies', 'implements', 'uses'
+    ]
+    if any(pattern in desc_lower for pattern in example_patterns):
+        return 'exemplifies'
+    
+    # 4. Check for near_transfer relationships with subtypes
+    # Sibling relationships
+    sibling_patterns = ['sibling', 'related to', 'similar to', 'analogous to']
+    if any(pattern in desc_lower for pattern in sibling_patterns):
+        return 'near_transfer:sibling'
+    
+    # Contrast relationships
+    contrast_patterns = ['contrasts with', 'differs from', 'opposite of', 'versus']
+    if any(pattern in desc_lower for pattern in contrast_patterns):
+        return 'near_transfer:contrasts_with'
+    
+    # Is-a (type/subtype) relationships
+    isa_patterns = ['is a', 'type of', 'kind of', 'subclass of', 'instance of']
+    if any(pattern in desc_lower for pattern in isa_patterns):
+        return 'near_transfer:is_a'
+    
+    # Part-of (composition) relationships
+    partof_patterns = ['part of', 'component of', 'element of', 'contained in', 'belongs to']
+    if any(pattern in desc_lower for pattern in partof_patterns):
+        return 'near_transfer:part_of'
+    
+    # Generic near_transfer if none of the above but seems related
+    transfer_patterns = ['related', 'connected', 'associated', 'linked']
+    if any(pattern in desc_lower for pattern in transfer_patterns):
+        return 'near_transfer'
+    
+    # Default to generic relationship
+    return 'relates_to'
 
 
 def parse_graphml(graphml_path):
@@ -68,6 +127,9 @@ def parse_graphml(graphml_path):
                     edge_data['weight'] = 1.0
             elif key == 'd5':  # description
                 edge_data['description'] = value.strip('"') if value else ''
+        
+        # Extract a short label from the description for display
+        edge_data['label'] = extract_relationship_label(edge_data['description'])
         
         edges.append(edge_data)
     

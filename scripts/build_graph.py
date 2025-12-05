@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""
-Command-line script for building the Erica knowledge graph from PostgreSQL raw content
-Uses nano-graphrag with custom pedagogical prompts
-"""
 import argparse
 import asyncio
 import logging

@@ -1,8 +1,3 @@
-"""
-Graph Builder for Erica - AI Course Tutor
-Uses nano-graphrag with custom prompts to build knowledge graph from PostgreSQL raw content
-"""
-
 import asyncio
 import logging
 import os
@@ -12,7 +7,6 @@ from typing import Any, Dict, List, Optional
 
 import yaml
 from nano_graphrag import GraphRAG, QueryParam
-from sentence_transformers import SentenceTransformer
 
 from src.storage.database import Database, RawContentStorage
 from src.graphrag.prompts import prompt  # Import custom prompts
@@ -24,23 +18,11 @@ logger = logging.getLogger(__name__)
 load_dotenv()
 
 class GraphBuilder:
-    """
-    Main Graph Builder class that orchestrates knowledge graph construction
-    using nano-graphrag with custom pedagogical prompts and PostgreSQL raw content
-    """
-    
     def __init__(
         self,
         config_path: str = "config.yaml",
         working_dir: Optional[str] = None
     ):
-        """
-        Initialize Graph Builder
-        
-        Args:
-            config_path: Path to configuration file
-            working_dir: Working directory for GraphRAG storage (overrides config)
-        """
         self.config = self._load_config(config_path)
         self.working_dir = working_dir or self.config['graphrag']['working_dir']
         Path(self.working_dir).mkdir(parents=True, exist_ok=True)
@@ -54,13 +36,10 @@ class GraphBuilder:
         self._initialized = False
     
     def _load_config(self, config_path: str) -> Dict[str, Any]:
-        """Load configuration from YAML file and expand environment variables"""
         with open(config_path, 'r') as f:
             config = yaml.safe_load(f)
         
         db_password = os.getenv('DB_PASSWORD', '')
-        # Expand environment variables
-        print("DB_PASSOWRD", db_password)
         if '${DB_PASSWORD}' in str(config['database']['password']):
             config['database']['password'] = db_password
         
@@ -68,24 +47,16 @@ class GraphBuilder:
         if '${OPENROUTER_API_KEY}' in str(config['llm']['openrouter']['api_key']):
             config['llm']['openrouter']['api_key'] = openrouter_key
         
-        # Also expand OPENROUTER_API_KEY for embedding config
-        if '${OPENROUTER_API_KEY}' in str(config['embedding']['openrouter']['api_key']):
-            config['embedding']['openrouter']['api_key'] = openrouter_key
-        
-        # Expand OPENAI_API_KEY for embedding config
-        openai_key = os.getenv('OPENAI_API_KEY', '')
-        if '${OPENAI_API_KEY}' in str(config['embedding']['openai']['api_key']):
-            config['embedding']['openai']['api_key'] = openai_key
+        if '${OPENROUTER_API_KEY}' in str(config['embedding']['api_key']):
+            config['embedding']['api_key'] = openrouter_key
         
         return config
     
     async def initialize(self):
-        """Initialize async components including database and GraphRAG"""
         if self._initialized:
             logger.info("Graph Builder already initialized")
             return
         
-        # Connect to database
         await self.db.connect()
         logger.info("Database connected")
         
@@ -112,22 +83,16 @@ class GraphBuilder:
             
             # Embedding configuration
             embedding_func=self._get_embedding_func(),
-            embedding_batch_num=self.config['embedding']['local'].get('batch_size', 32),
+            embedding_batch_num=self.config['embedding'].get('batch_size', 32),
             
             # Entity extraction configuration
             entity_extract_max_gleaning=self.config['graphrag'].get('entity_extraction_max_gleaning', 1),
-            
-            # Community report configuration
-            # Uses the concept_cluster_report prompt for generating summaries
         )
         
         self._initialized = True
         logger.info("GraphRAG initialized with custom pedagogical prompts")
     
     def _get_llm_func(self):
-        """
-        Get LLM function for OpenRouter
-        """
         from openai import AsyncOpenAI
         
         # Create OpenAI client configured for OpenRouter with proper headers
@@ -146,7 +111,6 @@ class GraphBuilder:
             history_messages=[],
             **kwargs
         ) -> str:
-            """OpenRouter LLM completion function"""
             # Build messages list
             messages = []
             if system_prompt:
@@ -174,113 +138,31 @@ class GraphBuilder:
         return llm_func
     
     def _get_embedding_func(self):
-        """
-        Get embedding function based on configuration
-        Supports OpenRouter (nomic-embed) and local sentence-transformers
-        """
         from nano_graphrag._llm import wrap_embedding_func_with_attrs
+        from openai import AsyncOpenAI
         
-        provider = self.config['embedding']['provider']
+        api_key = self.config['embedding']['api_key']
+        base_url = self.config['embedding']['base_url']
+        model = self.config['embedding']['model']
+        embedding_dim = self.config['embedding']['dimension']
         
-        if provider == "openai":
-            # Use OpenAI for embeddings (RECOMMENDED)
-            from openai import AsyncOpenAI
-            
-            api_key = self.config['embedding']['openai']['api_key']
-            base_url = self.config['embedding']['openai']['base_url']
-            model = self.config['embedding']['openai']['model']
-            embedding_dim = self.config['embedding']['openai']['dimension']
-            
-            # Create OpenAI client
-            client = AsyncOpenAI(
-                api_key=api_key,
-                base_url=base_url
+        # Create OpenAI client configured for OpenRouter
+        client = AsyncOpenAI(
+            api_key=api_key,
+            base_url=base_url
+        )
+        
+        async def embedding_func(texts: List[str]) -> List[List[float]]:
+            response = await client.embeddings.create(
+                model=model,
+                input=texts
             )
-            
-            async def embedding_func(texts: List[str]) -> List[List[float]]:
-                """Generate embeddings using OpenAI API"""
-                response = await client.embeddings.create(
-                    model=model,
-                    input=texts
-                )
-                return [item.embedding for item in response.data]
-            
-            return wrap_embedding_func_with_attrs(
-                embedding_dim=embedding_dim,
-                max_token_size=8192
-            )(embedding_func)
+            return [item.embedding for item in response.data]
         
-        elif provider == "openrouter":
-            # Use OpenRouter for embeddings with OpenAI-compatible API
-            from nano_graphrag._llm import wrap_embedding_func_with_attrs
-            from openai import AsyncOpenAI
-            
-            api_key = self.config['embedding']['openrouter']['api_key']
-            base_url = self.config['embedding']['openrouter']['base_url']
-            model = self.config['embedding']['openrouter']['model']
-            embedding_dim = self.config['embedding']['openrouter']['dimension']
-            
-            # Create OpenAI client configured for OpenRouter
-            client = AsyncOpenAI(
-                api_key=api_key,
-                base_url=base_url
-            )
-            
-            async def embedding_func(texts: List[str]) -> List[List[float]]:
-                """Generate embeddings using OpenRouter OpenAI-compatible API"""
-                response = await client.embeddings.create(
-                    model=model,
-                    input=texts
-                )
-                return [item.embedding for item in response.data]
-            
-            return wrap_embedding_func_with_attrs(
-                embedding_dim=embedding_dim,
-                max_token_size=8192
-            )(embedding_func)
-        
-        elif provider == "ollama":
-            # Use Ollama for embeddings (nomic-embed-text)
-            import ollama
-            
-            model = self.config['embedding']['ollama']['model']
-            embedding_dim = self.config['embedding']['ollama']['dimension']
-            
-            async def embedding_func(texts: List[str]) -> List[List[float]]:
-                """Generate embeddings using Ollama"""
-                embeddings = []
-                for text in texts:
-                    response = ollama.embeddings(model=model, prompt=text)
-                    embeddings.append(response['embedding'])
-                return embeddings
-            
-            return wrap_embedding_func_with_attrs(
-                embedding_dim=embedding_dim,
-                max_token_size=8192
-            )(embedding_func)
-        
-        elif provider == "local":
-            # Use local sentence-transformers
-            model_name = self.config['embedding']['local']['model']
-            device = self.config['embedding']['local'].get('device', 'cpu')
-            embedding_dim = self.config['embedding']['local']['dimension']
-            
-            # Initialize sentence transformer model
-            model = SentenceTransformer(model_name, device=device)
-            
-            async def embedding_func(texts: List[str]) -> List[List[float]]:
-                """Generate embeddings using local sentence-transformers"""
-                # sentence-transformers encode is synchronous, but we wrap it for async context
-                embeddings = model.encode(texts, convert_to_numpy=True, show_progress_bar=False)
-                return embeddings.tolist()
-            
-            return wrap_embedding_func_with_attrs(
-                embedding_dim=embedding_dim,
-                max_token_size=8192
-            )(embedding_func)
-        
-        else:
-            raise ValueError(f"Unknown embedding provider: {provider}")
+        return wrap_embedding_func_with_attrs(
+            embedding_dim=embedding_dim,
+            max_token_size=8192
+        )(embedding_func)
     
     async def build_graph_from_database(
         self,
@@ -289,24 +171,16 @@ class GraphBuilder:
         batch_size: int = 10
     ) -> Dict[str, Any]:
         """
-        Build knowledge graph from raw content stored in PostgreSQL
-        
-        The custom prompts (concept_extraction, relationship_extraction, etc.)
-        defined in prompts.py will be used by nano-graphrag to extract:
-        - Concepts with difficulty levels, aliases, and definitions
-        - Resources (PDFs, videos, web pages, slides)
-        - Examples (worked examples, code snippets)
-        - Relationships (prereq_of, explains, exemplifies, near_transfer)
-        
-        Args:
-            content_types: List of content types to process (e.g., ['web', 'pdf'])
-                         If None, processes all types
-            limit: Maximum number of documents to process
-            batch_size: Number of documents to process in each batch
-        
-        Returns:
-            Dictionary with build statistics
+            Build knowledge graph from raw content stored in PostgreSQL
+            
+            The custom prompts (concept_extraction, relationship_extraction, etc.)
+            defined in prompts.py will be used by nano-graphrag to extract:
+            - Concepts with difficulty levels, aliases, and definitions
+            - Resources (PDFs, videos, web pages, slides)
+            - Examples (worked examples, code snippets)
+            - Relationships (prereq_of, explains, exemplifies, near_transfer)
         """
+   
         if not self._initialized:
             await self.initialize()
         
@@ -363,12 +237,11 @@ class GraphBuilder:
                 
                 # Add metadata to help with context
                 text_with_metadata = f"""
-Document Title: {title}
-Source URL: {url}
-Content Type: {content_type}
-
-{text}
-"""
+                    Document Title: {title}
+                    Source URL: {url}
+                    Content Type: {content_type}
+                    {text}
+                """
                 
                 # Insert into GraphRAG - this will:
                 # 1. Chunk the text
@@ -411,21 +284,6 @@ Content Type: {content_type}
         max_tokens: int = 2000,
         top_k: int = 5
     ) -> str:
-        """
-        Query the knowledge graph
-        
-        Args:
-            query: User query about course content
-            mode: Query mode - 'local', 'global', or 'naive'
-                - 'local': Focus on specific entities and their immediate relationships
-                - 'global': Use community summaries for broader understanding
-                - 'naive': Simple vector similarity search
-            max_tokens: Maximum tokens in response
-            top_k: Number of top results to consider
-        
-        Returns:
-            Response string answering the query
-        """
         if not self._initialized:
             await self.initialize()
         
@@ -447,12 +305,6 @@ Content Type: {content_type}
         return response
     
     async def get_graph_statistics(self) -> Dict[str, Any]:
-        """
-        Get statistics about the constructed knowledge graph
-        
-        Returns:
-            Dictionary with graph statistics
-        """
         if not self._initialized:
             await self.initialize()
         
@@ -489,15 +341,6 @@ Content Type: {content_type}
             return {'error': str(e)}
     
     async def export_graph(self, output_format: str = "graphml") -> str:
-        """
-        Export the knowledge graph to a file
-        
-        Args:
-            output_format: Format to export ('graphml', 'json', 'cypher')
-        
-        Returns:
-            Path to the exported file
-        """
         if not self._initialized:
             await self.initialize()
         
@@ -518,9 +361,7 @@ Content Type: {content_type}
         
         if output_format == "graphml":
             return str(graphml_path)
-        
-        # For other formats, we could add conversion logic here
-        # For now, just return the GraphML path
+
         logger.warning(f"Format '{output_format}' not yet supported, returning GraphML path")
         return str(graphml_path)
     
@@ -543,9 +384,6 @@ Content Type: {content_type}
 
 
 async def main():
-    """
-    Example usage of GraphBuilder
-    """
     logging.basicConfig(
         level=logging.INFO,
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'

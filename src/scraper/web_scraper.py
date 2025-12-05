@@ -15,7 +15,6 @@ from aiohttp import ClientSession, ClientTimeout
 
 @dataclass
 class ScrapedPage:
-    """Container for scraped page data"""
     url: str
     title: str
     content: str
@@ -25,20 +24,7 @@ class ScrapedPage:
 
 
 class WebScraper:
-    """
-    Async web scraper for course content
-    Handles rate limiting, retries, and content extraction
-    """
-    
     def __init__(self, config: Dict[str, Any]):
-        """
-        Initialize web scraper
-        
-        Args:
-            config: Scraper configuration dict with keys:
-                   base_url, max_concurrent_requests, request_timeout,
-                   retry_attempts, rate_limit_delay, user_agent
-        """
         self.config = config
         self.base_url = config['base_url']
         self.max_concurrent = config.get('max_concurrent_requests', 5)
@@ -78,15 +64,6 @@ class WebScraper:
             print("Web scraper session closed")
     
     def is_valid_url(self, url: str) -> bool:
-        """
-        Check if URL is valid and within scope
-        
-        Args:
-            url: URL to check
-            
-        Returns:
-            True if URL is valid and within base domain
-        """
         if not url or url.startswith('#') or url.startswith('javascript:'):
             return False
         
@@ -111,39 +88,14 @@ class WebScraper:
                 parsed.netloc.endswith(base_parsed.netloc))
     
     def normalize_url(self, url: str, base_url: str) -> str:
-        """
-        Normalize and make URL absolute
-        
-        Args:
-            url: URL to normalize
-            base_url: Base URL for relative URLs
-            
-        Returns:
-            Absolute normalized URL
-        """
-        # Make absolute
         url = urljoin(base_url, url)
-        
-        # Remove fragment
         url = url.split('#')[0]
-        
-        # Remove trailing slash for consistency
         if url.endswith('/') and url != self.base_url:
             url = url[:-1]
         
         return url
     
     async def fetch_page(self, url: str, retry: int = 0) -> Optional[str]:
-        """
-        Fetch HTML content from URL with retries
-        
-        Args:
-            url: URL to fetch
-            retry: Current retry attempt
-            
-        Returns:
-            HTML content or None on failure
-        """
         if self.session is None:
             raise RuntimeError("Session not initialized. Call start() first.")
         
@@ -195,16 +147,6 @@ class WebScraper:
             return None
     
     def extract_links(self, soup: BeautifulSoup, base_url: str) -> List[str]:
-        """
-        Extract all valid links from parsed HTML
-        
-        Args:
-            soup: BeautifulSoup parsed HTML
-            base_url: Base URL for resolving relative links
-            
-        Returns:
-            List of normalized absolute URLs
-        """
         links = []
         
         for tag in soup.find_all('a', href=True):
@@ -214,49 +156,27 @@ class WebScraper:
             if self.is_valid_url(normalized):
                 links.append(normalized)
         
-        return list(set(links))  # Remove duplicates
+        return list(set(links))
     
     def extract_pdf_links(self, soup: BeautifulSoup, base_url: str) -> List[str]:
-        """
-        Extract PDF links from parsed HTML
-        
-        Args:
-            soup: BeautifulSoup parsed HTML
-            base_url: Base URL for resolving relative links
-            
-        Returns:
-            List of PDF URLs
-        """
         pdf_links = []
         
         for tag in soup.find_all('a', href=True):
             href = tag['href']
             normalized = self.normalize_url(href, base_url)
             
-            # Check if it's a PDF link
             if is_pdf_url(normalized):
                 pdf_links.append(normalized)
         
-        return list(set(pdf_links))  # Remove duplicates
+        return list(set(pdf_links))
     
     def extract_video_links(self, soup: BeautifulSoup, base_url: str) -> List[str]:
-        """
-        Extract video links (YouTube, Vimeo, etc.) from parsed HTML
-        
-        Args:
-            soup: BeautifulSoup parsed HTML
-            base_url: Base URL for resolving relative links
-            
-        Returns:
-            List of video URLs
-        """
         video_links = []
         
         for tag in soup.find_all('a', href=True):
             href = tag['href']
             normalized = self.normalize_url(href, base_url)
             
-            # Check if it's a video link
             if is_video_url(normalized):
                 video_links.append(normalized)
         
@@ -268,19 +188,9 @@ class WebScraper:
             if is_video_url(normalized):
                 video_links.append(normalized)
         
-        return list(set(video_links))  # Remove duplicates
+        return list(set(video_links)) 
     
     def extract_external_links(self, soup: BeautifulSoup, base_url: str) -> List[str]:
-        """
-        Extract external reference links (links outside the main domain)
-        
-        Args:
-            soup: BeautifulSoup parsed HTML
-            base_url: Base URL for resolving relative links
-            
-        Returns:
-            List of external URLs
-        """
         external_links = []
         base_parsed = urlparse(self.base_url)
         base_domain = base_parsed.netloc
@@ -295,27 +205,14 @@ class WebScraper:
             normalized = self.normalize_url(href, base_url)
             parsed = urlparse(normalized)
             
-            # Check if it's an external link (different domain)
             if parsed.netloc and parsed.netloc != base_domain and not parsed.netloc.endswith('.' + base_domain):
-                # Skip if it's already categorized as PDF or video
                 if not is_pdf_url(normalized) and not is_video_url(normalized):
-                    # Valid HTTP/HTTPS links only
                     if parsed.scheme in ('http', 'https'):
                         external_links.append(normalized)
         
-        return list(set(external_links))  # Remove duplicates
+        return list(set(external_links))
     
     def extract_images(self, soup: BeautifulSoup, base_url: str) -> List[str]:
-        """
-        Extract image URLs from parsed HTML
-        
-        Args:
-            soup: BeautifulSoup parsed HTML
-            base_url: Base URL for resolving relative URLs
-            
-        Returns:
-            List of image URLs
-        """
         images = []
         
         for tag in soup.find_all('img', src=True):
@@ -326,15 +223,6 @@ class WebScraper:
         return images
     
     def extract_metadata(self, soup: BeautifulSoup) -> Dict[str, Any]:
-        """
-        Extract metadata from HTML
-        
-        Args:
-            soup: BeautifulSoup parsed HTML
-            
-        Returns:
-            Dict with metadata
-        """
         metadata = {}
         
         # Meta tags
@@ -357,92 +245,40 @@ class WebScraper:
         return metadata
     
     def clean_text(self, text: str) -> str:
-        """
-        Clean extracted text
-        
-        Args:
-            text: Raw text
-            
-        Returns:
-            Cleaned text
-        """
-        # Remove extra whitespace
         text = re.sub(r'\s+', ' ', text)
-        
-        # Remove leading/trailing whitespace
         text = text.strip()
         
         return text
     
     def extract_text_content(self, soup: BeautifulSoup) -> str:
-        """
-        Extract main text content from HTML
-        
-        Args:
-            soup: BeautifulSoup parsed HTML
-            
-        Returns:
-            Extracted text content
-        """
-        # Remove script and style elements
         for element in soup(['script', 'style', 'nav', 'footer', 'header']):
             element.decompose()
         
-        # Get text
         text = soup.get_text(separator='\n')
-        
-        # Clean text
         text = self.clean_text(text)
         
         return text
     
     async def scrape_page(self, url: str) -> Optional[ScrapedPage]:
-        """
-        Scrape a single page
-        
-        Args:
-            url: URL to scrape
-            
-        Returns:
-            ScrapedPage object or None on failure
-        """
-        # Check if already visited
         if url in self.visited_urls:
             return None
         
-        # Fetch HTML
         html = await self.fetch_page(url)
         if html is None:
             return None
         
-        # Parse HTML
         soup = BeautifulSoup(html, 'html.parser')
         
-        # Extract title
         title_tag = soup.find('title')
         title = title_tag.string if title_tag else ''
         title = self.clean_text(title)
         
-        # IMPORTANT: Extract links BEFORE extracting content
-        # extract_text_content modifies the soup by removing nav/footer/header
-        # which contain most of the links
-        
-        # Extract links
+        # Extract Links and content
         links = self.extract_links(soup, url)
-        
-        # Extract PDF links
         pdf_links = self.extract_pdf_links(soup, url)
-        
-        # Extract video links
         video_links = self.extract_video_links(soup, url)
-        
-        # Extract external reference links
         external_links = self.extract_external_links(soup, url)
-        
-        # Extract images
         images = self.extract_images(soup, url)
-        
-        # Extract content (must be last as it modifies soup)
         content = self.extract_text_content(soup)
         
         # Extract metadata
@@ -458,9 +294,7 @@ class WebScraper:
         metadata['external_links'] = external_links
         metadata['external_count'] = len(external_links)
         
-        # Mark as visited
         self.visited_urls.add(url)
-        
         return ScrapedPage(
             url=url,
             title=title,
@@ -476,17 +310,7 @@ class WebScraper:
         max_pages: Optional[int] = None,
         follow_links: bool = True
     ) -> List[ScrapedPage]:
-        """
-        Scrape entire site starting from a URL
-        
-        Args:
-            start_url: Starting URL (defaults to base_url)
-            max_pages: Maximum number of pages to scrape
-            follow_links: Whether to follow links to other pages
-            
-        Returns:
-            List of ScrapedPage objects
-        """
+
         start_url = start_url or self.base_url
         pages = []
         to_visit = [start_url]
@@ -494,14 +318,12 @@ class WebScraper:
         while to_visit and (max_pages is None or len(pages) < max_pages):
             url = to_visit.pop(0)
             
-            # Scrape page
             page = await self.scrape_page(url)
             
             if page is not None:
                 pages.append(page)
                 print(f"Scraped {len(pages)} pages: {url}")
                 
-                # Add new links to queue
                 if follow_links:
                     for link in page.links:
                         if link not in self.visited_urls and link not in to_visit:
@@ -511,15 +333,6 @@ class WebScraper:
         return pages
     
     async def scrape_urls(self, urls: List[str]) -> List[ScrapedPage]:
-        """
-        Scrape specific list of URLs in parallel
-        
-        Args:
-            urls: List of URLs to scrape
-            
-        Returns:
-            List of ScrapedPage objects
-        """
         tasks = [self.scrape_page(url) for url in urls]
         results = await asyncio.gather(*tasks, return_exceptions=True)
         
@@ -534,15 +347,6 @@ class WebScraper:
 
 
 def extract_youtube_id(url: str) -> Optional[str]:
-    """
-    Extract YouTube video ID from URL
-    
-    Args:
-        url: YouTube URL
-        
-    Returns:
-        Video ID or None
-    """
     patterns = [
         r'(?:youtube\.com/watch\?v=|youtu\.be/)([^&\n?#]+)',
         r'youtube\.com/embed/([^&\n?#]+)',
@@ -557,28 +361,10 @@ def extract_youtube_id(url: str) -> Optional[str]:
 
 
 def is_pdf_url(url: str) -> bool:
-    """
-    Check if URL points to a PDF file
-    
-    Args:
-        url: URL to check
-        
-    Returns:
-        True if URL is a PDF
-    """
     return url.lower().endswith('.pdf')
 
 
 def is_video_url(url: str) -> bool:
-    """
-    Check if URL points to a video
-    
-    Args:
-        url: URL to check
-        
-    Returns:
-        True if URL is a video
-    """
     video_domains = ['youtube.com', 'youtu.be', 'vimeo.com']
     parsed = urlparse(url)
     return any(domain in parsed.netloc for domain in video_domains)

@@ -1,13 +1,12 @@
 # AI Course Tutor (Erica) Configuration File
-# This file controls all system settings including LLM providers, database, and scraping behavior
+# Cleaned up to include only actively used settings
 
 # ============================================================================
-# LLM Configuration
+# LLM Configuration (OpenRouter)
 # ============================================================================
 llm:
-  # OpenRouter Configuration
   openrouter:
-    api_key: "${OPENROUTER_API_KEY}"  # Set in environment or .env file
+    api_key: "${OPENROUTER_API_KEY}"
     base_url: "https://openrouter.ai/api/v1"
     model: "qwen/qwen-2.5-7b-instruct"
     timeout: 120
@@ -27,56 +26,29 @@ llm_params:
 graphrag:
   working_dir: "./erica_graph"
   
-  # Model settings for GraphRAG
-  best_model_max_async: 2  # Max concurrent requests for best model
-  cheap_model_max_async: 2  # Max concurrent requests for cheap model
+  # Model settings
+  best_model_max_async: 2
+  cheap_model_max_async: 2
   best_model_max_token_size: 8192
   cheap_model_max_token_size: 4096
   
   # Chunking settings
-  chunk_size: 1200  # Tokens per chunk
-  chunk_overlap: 100  # Overlap between chunks
+  chunk_size: 1200
+  chunk_overlap: 100
   
   # Feature settings
-  enable_naive_rag: true  # Enable naive RAG mode
-  entity_extraction_max_gleaning: 1  # Number of extraction passes
-  community_report_max_tokens: 2000  # Max tokens for community reports
+  enable_naive_rag: true
+  entity_extraction_max_gleaning: 1
 
 # ============================================================================
-# Embedding Configuration
+# Embedding Configuration (OpenRouter)
 # ============================================================================
 embedding:
-  provider: "openrouter"  # Options: local, openrouter, ollama, openai
-  
-  # OpenAI embeddings (alternative option)
-  openai:
-    model: "text-embedding-3-small"  # Options: text-embedding-3-small ($0.02/1M tokens), text-embedding-3-large ($0.13/1M tokens)
-    api_key: "${OPENAI_API_KEY}"
-    base_url: "https://api.openai.com/v1"
-    dimension: 1536  # text-embedding-3-small uses 1536 dimensions
-    batch_size: 32
-  
-  # Ollama embeddings (local option)
-  ollama:
-    model: "nomic-embed-text"
-    base_url: "http://localhost:11434"
-    dimension: 768
-    batch_size: 32
-  
-  # OpenRouter embeddings (ACTIVE)
-  openrouter:
-    model: "qwen/qwen3-embedding-8b"
-    api_key: "${OPENROUTER_API_KEY}"
-    base_url: "https://openrouter.ai/api/v1"
-    dimension: 4096  # Qwen3-embedding-8b actually returns 4096 dimensions
-    batch_size: 32
-  
-  # Local sentence-transformers embeddings (alternative)
-  local:
-    model: "sentence-transformers/all-MiniLM-L6-v2"
-    device: "cpu"  # or "cuda" if GPU available
-    batch_size: 32
-    dimension: 384
+  model: "qwen/qwen3-embedding-8b"
+  api_key: "${OPENROUTER_API_KEY}"
+  base_url: "https://openrouter.ai/api/v1"
+  dimension: 4096
+  batch_size: 32
 
 # ============================================================================
 # Database Configuration
@@ -86,115 +58,17 @@ database:
   port: 5432
   database: "erica_db"
   user: "erica"
-  password: "${DB_PASSWORD}"  # Set in environment or .env file
-  
-  # Connection pool settings
+  password: "${DB_PASSWORD}"
   pool_size: 10
-  max_overflow: 20
   pool_timeout: 30
-  pool_recycle: 3600  # Recycle connections after 1 hour
 
 # ============================================================================
 # Web Scraping Configuration
 # ============================================================================
 scraper:
-  # Target domain
   base_url: "https://pantelis.github.io/courses/ai/in-person.html"
-  
-  # Scraping behavior
   max_concurrent_requests: 5
   request_timeout: 30
   retry_attempts: 3
-  respect_robots_txt: true
+  rate_limit_delay: 1.0
   user_agent: "EricaBot/1.0 (AI Course Tutor; +https://github.com/yourusername/erica)"
-  rate_limit_delay: 1.0  # Seconds between requests
-  
-  # Content types to scrape
-  scrape_web_pages: true
-  scrape_videos: true  # Extract YouTube video metadata
-  scrape_pdfs: true    # Download and process PDFs
-  
-  # File storage
-  download_dir: "./data/raw"
-  cache_dir: "./data/cache"
-
-# ============================================================================
-# User Interface Configuration
-# ============================================================================
-ui:
-  title: "Erica - AI Course Tutor"
-  description: "Ask me anything about Introduction to Artificial Intelligence!"
-  theme: "soft"  # Options: default, soft, monochrome, glass
-  port: 7860
-  host: "0.0.0.0"
-  share: false  # Set to true to create public link
-  enable_queue: true
-  
-  # Chat settings
-  max_history_messages: 10
-  show_citations: true
-  enable_streaming: false  # Enable streaming responses (if LLM supports)
-
-# ============================================================================
-# Query Processing Configuration
-# ============================================================================
-query:
-  # Subgraph selection
-  max_concepts_per_query: 5
-  max_prerequisite_depth: 3
-  max_related_concepts: 5
-  max_resources_per_concept: 3
-  max_examples_per_concept: 2
-  
-  # Caching
-  enable_cache: true
-  cache_ttl: 3600  # Cache lifetime in seconds
-  
-  # Response generation
-  default_mode: "local"  # Options: local, global, naive
-  max_response_tokens: 2000
-  include_prerequisite_chain: true
-  include_related_concepts: true
-
-# ============================================================================
-# Logging Configuration
-# ============================================================================
-logging:
-  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
-  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-  file: "./logs/erica.log"
-  max_bytes: 10485760  # 10 MB
-  backup_count: 5
-  
-  # Log all queries for analytics
-  log_queries: true
-  log_responses: true
-
-# ============================================================================
-# Performance Configuration
-# ============================================================================
-performance:
-  # Vector index settings (for pgvector)
-  vector_index_lists: 100  # IVFFlat lists parameter
-  
-  # Cache settings
-  max_cache_size: 1000  # Maximum cached items
-  
-  # Monitoring
-  enable_metrics: true
-  metrics_port: 9090
-
-# ============================================================================
-# Development/Production Settings
-# ============================================================================
-environment: "development"  # Options: development, production
-
-development:
-  debug: true
-  auto_reload: true
-  log_sql_queries: false
-
-production:
-  debug: false
-  auto_reload: false
-  log_sql_queries: false

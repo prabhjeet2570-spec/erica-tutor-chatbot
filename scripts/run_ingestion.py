@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""
-Command-line script to run the data ingestion pipeline
-Usage: python scripts/run_ingestion.py [options]
-"""
 import asyncio
 import argparse
 import sys
 from pathlib import Path
 
-# Add project root to path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
@@ -16,15 +11,6 @@ from src.scraper.ingestion_pipeline import IngestionPipeline, load_config
 
 
 async def run_full_scrape(config_path: str, max_pages: int = None):
-    """
-    Run full site scraping
-    
-    Args:
-        config_path: Path to config file
-        max_pages: Maximum pages to scrape (None for unlimited)
-    """
-    print("Starting full site scrape")
-    
     config = load_config(config_path)
     
     async with IngestionPipeline(config) as pipeline:
@@ -36,13 +22,6 @@ async def run_full_scrape(config_path: str, max_pages: int = None):
 
 
 async def run_url_list(config_path: str, urls_file: str):
-    """
-    Process specific list of URLs from file
-    
-    Args:
-        config_path: Path to config file
-        urls_file: Path to file containing URLs (one per line)
-    """
     print(f"Processing URLs from: {urls_file}")
     
     # Load URLs from file
@@ -62,13 +41,6 @@ async def run_url_list(config_path: str, urls_file: str):
 
 
 async def run_single_url(config_path: str, url: str):
-    """
-    Process a single URL
-    
-    Args:
-        config_path: Path to config file
-        url: URL to process
-    """
     print(f"Processing single URL: {url}")
     
     config = load_config(config_path)
@@ -88,19 +60,18 @@ def main():
         description='Run data ingestion pipeline for Erica AI Course Tutor',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-Examples:
-  # Full site scrape
-  python scripts/run_ingestion.py --full-scrape
-  
-  # Scrape with limit
-  python scripts/run_ingestion.py --full-scrape --max-pages 10
-  
-  # Process single URL
-  python scripts/run_ingestion.py --url "https://example.com/page"
-  
-  # Process URLs from file
-  python scripts/run_ingestion.py --url-list urls.txt
-  
+            Examples:
+            # Full site scrape
+            python scripts/run_ingestion.py --full-scrape
+            
+            # Scrape with limit
+            python scripts/run_ingestion.py --full-scrape --max-pages 10
+            
+            # Process single URL
+            python scripts/run_ingestion.py --url "https://example.com/page"
+            
+            # Process URLs from file
+            python scripts/run_ingestion.py --url-list urls.txt
         """
     )
     
@@ -139,7 +110,6 @@ Examples:
     
     args = parser.parse_args()
     
-    # Validate arguments
     actions = sum([
         args.full_scrape,
         args.url is not None,
@@ -151,7 +121,6 @@ Examples:
     elif actions > 1:
         parser.error("Please specify only one action at a time")
     
-    # Run appropriate action
     try:
         if args.full_scrape:
             asyncio.run(run_full_scrape(args.config, args.max_pages))
