@@ -37,17 +37,17 @@ services:
       - ollama_data:/root/.ollama
     networks:
       - erica_network
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
     restart: unless-stopped
     # Uncomment below if you don't have GPU and want to run on CPU only
-    # environment:
-    #   - OLLAMA_NUM_GPU=0
+    environment:
+      - OLLAMA_NUM_GPU=0
 
   # Optional: pgAdmin for database management
   pgadmin:

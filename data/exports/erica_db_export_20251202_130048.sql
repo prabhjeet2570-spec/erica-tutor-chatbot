@@ -2,8 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict Z7pJmdC9UI0wGHejdAHw5M0N4eQzXJrOTHzZWAp0bg5ZO2DoQq31Aa0ep0KORMp
-
 -- Dumped from database version 16.10 (Debian 16.10-1.pgdg12+1)
 -- Dumped by pg_dump version 16.10 (Ubuntu 16.10-0ubuntu0.24.04.1)
 
@@ -1272,6 +1270,3 @@ ALTER TABLE ONLY public.resources
 --
 -- PostgreSQL database dump complete
 --
-
-\unrestrict Z7pJmdC9UI0wGHejdAHw5M0N4eQzXJrOTHzZWAp0bg5ZO2DoQq31Aa0ep0KORMp
-
