@@ -2,18 +2,10 @@
 # This file controls all system settings including LLM providers, database, and scraping behavior
 
 # ============================================================================
-# LLM Configuration (Hot-Swappable)
+# LLM Configuration
 # ============================================================================
 llm:
-  provider: "openrouter"  # Options: ollama, openrouter
-  
-  # Ollama Configuration (Local)
-  ollama:
-    base_url: "http://localhost:11434"
-    model: "qwen2.5:7b"  # or qwen2.5:3b for lower VRAM
-    timeout: 60
-    
-  # OpenRouter Configuration (Remote)
+  # OpenRouter Configuration
   openrouter:
     api_key: "${OPENROUTER_API_KEY}"  # Set in environment or .env file
     base_url: "https://openrouter.ai/api/v1"
@@ -54,8 +46,17 @@ graphrag:
 # Embedding Configuration
 # ============================================================================
 embedding:
-  provider: "local"  # Local embeddings only
+  provider: "openrouter"  # Options: local, openrouter
   
+  # OpenRouter embeddings (recommended for simplicity)
+  openrouter:
+    model: "nomic-ai/nomic-embed-text-v1.5"
+    api_key: "${OPENROUTER_API_KEY}"
+    base_url: "https://openrouter.ai/api/v1"
+    dimension: 768
+    batch_size: 32
+  
+  # Local embeddings (alternative)
   local:
     model: "sentence-transformers/all-MiniLM-L6-v2"
     device: "cpu"  # or "cuda" if GPU available

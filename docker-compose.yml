@@ -1,5 +1,5 @@
 # Docker Compose for AI Course Tutor (Erica)
-# Provides PostgreSQL with pgvector and Ollama
+# Provides PostgreSQL with pgvector
 
 version: '3.8'
 
@@ -26,28 +26,6 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
-
-  # Ollama for local LLM inference
-  ollama:
-    image: ollama/ollama:latest
-    container_name: erica_ollama
-    ports:
-      - "11434:11434"
-    volumes:
-      - ollama_data:/root/.ollama
-    networks:
-      - erica_network
-    # deploy:
-    #   resources:
-    #     reservations:
-    #       devices:
-    #         - driver: nvidia
-    #           count: all
-    #           capabilities: [gpu]
-    restart: unless-stopped
-    # Uncomment below if you don't have GPU and want to run on CPU only
-    environment:
-      - OLLAMA_NUM_GPU=0
 
   # Optional: pgAdmin for database management
   pgadmin:
@@ -86,8 +64,6 @@ services:
 
 volumes:
   postgres_data:
-    driver: local
-  ollama_data:
     driver: local
   pgadmin_data:
     driver: local
