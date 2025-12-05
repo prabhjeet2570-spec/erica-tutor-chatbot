@@ -154,20 +154,12 @@ def get_database_stats():
     env = os.environ.copy()
     env['PGPASSWORD'] = db_password
     
-    # Get list of all tables
+    # List of tables to query for statistics
+    # NOTE: Update this list when adding new tables to init_db.sql
+    # Current schema (see docs/SCHEMA_VERIFICATION.md):
+    #   - raw_content: primary content storage table
     tables = [
-        'raw_content',
-        'concepts',
-        'resources',
-        'examples',
-        'prereq_relationships',
-        'explains_relationships',
-        'exemplifies_relationships',
-        'near_transfer_relationships',
-        'nanographrag_chunks',
-        'nanographrag_entities',
-        'nanographrag_relationships',
-        'nanographrag_communities'
+        'raw_content'
     ]
     
     stats = {}
