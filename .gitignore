@@ -55,10 +55,6 @@ data/exports/latest.sql
 *.sqlite
 *.sqlite3
 
-# GraphRAG Working Directory
-erica_graph/
-*.graphrag
-
 # Logs
 logs/
 *.log

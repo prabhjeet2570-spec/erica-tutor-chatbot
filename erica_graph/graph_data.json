@@ -1,0 +1,735 @@
+{
+  "nodes": [
+    {
+      "id": "CAR DAMAGE IDENTIFICATION SYSTEM",
+      "label": "CAR DAMAGE IDENTIFICATION SYSTEM",
+      "description": "The Car Damage Identification System uses the Car Damage Segmentation Dataset for training and testing purposes.",
+      "type": "UNKNOWN",
+      "cluster": 1
+    },
+    {
+      "id": "CAR DAMAGE SEGMENTATION DATASET",
+      "label": "CAR DAMAGE SEGMENTATION DATASET",
+      "description": "The Car Damage Identification System uses the Car Damage Segmentation Dataset for training and testing purposes.",
+      "type": "UNKNOWN",
+      "cluster": 0
+    },
+    {
+      "id": "VISUAL PERCEPTION ENGINE",
+      "label": "VISUAL PERCEPTION ENGINE",
+      "description": "The Visual Perception Engine is used within the Car Damage Identification System to process visual data.",
+      "type": "UNKNOWN",
+      "cluster": 2
+    },
+    {
+      "id": "DINOV3",
+      "label": "DINOV3",
+      "description": "DINOv3 is a specific model architecture used as the foundation in the Visual Perception Engine.",
+      "type": "UNKNOWN",
+      "cluster": 2
+    },
+    {
+      "id": "DEEP SORT ALGORITHM",
+      "label": "DEEP SORT ALGORITHM",
+      "description": "The Car Damage Identification System utilizes the Deep SORT Algorithm for tracking and counting dents in video frames.",
+      "type": "UNKNOWN",
+      "cluster": 1
+    },
+    {
+      "id": "BLENDER",
+      "label": "BLENDER",
+      "description": "Blender is used within the procedural generation aspect of the Car Damage Identification System to create synthetic images.",
+      "type": "UNKNOWN",
+      "cluster": 1
+    },
+    {
+      "id": "PROCEDURAL CAR DAMAGE GENERATOR",
+      "label": "PROCEDURAL CAR DAMAGE GENERATOR",
+      "description": "The Procedural Car Damage Generator is part of the procedural generation process for the Car Damage Identification System.",
+      "type": "UNKNOWN",
+      "cluster": 0
+    },
+    {
+      "id": "YOUTUBE VIDEO",
+      "label": "YOUTUBE VIDEO",
+      "description": "The Car Damage Identification System processes the video uploaded to YouTube for tracking and counting dents using the Deep SORT algorithm.",
+      "type": "UNKNOWN",
+      "cluster": 1
+    },
+    {
+      "id": "REPLICATOR",
+      "label": "REPLICATOR",
+      "description": "The Replicator can be used in the procedural generation process to enhance the creation of synthetic images for the Car Damage Identification System.",
+      "type": "UNKNOWN",
+      "cluster": 1
+    },
+    {
+      "id": "3D CAR MODELS",
+      "label": "3D CAR MODELS",
+      "description": "The 3D Car Models are a component of the Car Damage Segmentation Dataset for providing diverse input for training the system.",
+      "type": "UNKNOWN",
+      "cluster": 0
+    },
+    {
+      "id": "PIXEL-LEVEL ANNOTATIONS",
+      "label": "PIXEL-LEVEL ANNOTATIONS",
+      "description": "Pixel-Level Annotations are essential for creating synthetic images, as they provide detailed segmentation for training.",
+      "type": "UNKNOWN",
+      "cluster": 3
+    },
+    {
+      "id": "SYNTHETIC IMAGES",
+      "label": "SYNTHETIC IMAGES",
+      "description": "Pixel-Level Annotations are essential for creating synthetic images, as they provide detailed segmentation for training.",
+      "type": "UNKNOWN",
+      "cluster": 3
+    },
+    {
+      "id": "CAMERA CALIBRATION ALGORITHM",
+      "label": "CAMERA CALIBRATION ALGORITHM",
+      "type": "EVENT",
+      "description": "Camera Calibration Algorithm is the main task that involves estimating the intrinsic and extrinsic parameters of a camera using known calibration patterns."
+    },
+    {
+      "id": "ZHANG\u2019S METHOD",
+      "label": "ZHANG\u2019S METHOD",
+      "type": "TECHNOLOGY",
+      "description": "Zhang\u2019s Method is a specific approach used to implement the camera calibration algorithm, involving DLT initialization and non-linear refinement steps."
+    },
+    {
+      "id": "DLT INITIALIZATION STEP",
+      "label": "DLT INITIALIZATION STEP",
+      "type": "TECHNOLOGY",
+      "description": "DLT Initialization Step is part of Zhang\u2019s method and involves the linear estimation of the camera parameters."
+    },
+    {
+      "id": "NON-LINEAR REFINEMENT STEP",
+      "label": "NON-LINEAR REFINEMENT STEP",
+      "type": "TECHNOLOGY",
+      "description": "Non-linear Refinement Step is part of Zhang\u2019s method and improves the accuracy of the camera parameters using stochastic gradient descent."
+    },
+    {
+      "id": "OPENCV ",
+      "label": "OPENCV ",
+      "type": "ORGANIZATION",
+      "description": "OPENCV is a software library for computer vision tasks, providing the solution for camera calibration parameters comparison."
+    },
+    {
+      "id": "PANDAS DATAFRAME",
+      "label": "PANDAS DATAFRAME",
+      "type": "TECHNOLOGY",
+      "description": "Pandas DataFrame is used to read industry standard dataset formats such as Parquet files."
+    },
+    {
+      "id": "PARQUET FILE",
+      "label": "PARQUET FILE",
+      "type": "TECHNOLOGY",
+      "description": "Parquet File is a formatted file type that can be read into a Pandas DataFrame for processing."
+    },
+    {
+      "id": "CHESSBOARD PATTERN",
+      "label": "CHESSBOARD PATTERN",
+      "type": "TECHNOLOGY",
+      "description": "Chessboard Pattern is a known calibration pattern used to estimate camera parameters through its consistent and recognizable structure.\"<SEP>\"Chessboard Pattern is a known calibration tool used to estimate camera parameters, specifically for the assignment.\"<< 9"
+    },
+    {
+      "id": "IMAGE CAPTURING",
+      "label": "IMAGE CAPTURING",
+      "type": "EVENT",
+      "description": "Image Capturing involves taking photos of the 9x7 checkerboard pattern from various angles and positions."
+    },
+    {
+      "id": "ROOM DIMENSIONS MEASUREMENT",
+      "label": "ROOM DIMENSIONS MEASUREMENT",
+      "type": "EVENT",
+      "description": "Room Dimensions Measurement involves using calibrated camera parameters to estimate the dimensions of a room."
+    },
+    {
+      "id": "ENGINEERING AI AGENTS",
+      "label": "ENGINEERING AI AGENTS",
+      "type": "ORGANIZATION",
+      "description": "Engineering AI Agents refers to the context of the assignment where students are implementing a camera calibration algorithm.\"<< 10<SEP>\"Engineering AI Agents refers to the task of using AI to solve problems represented in the DROID dataset."
+    },
+    {
+      "id": "STUDENT",
+      "label": "STUDENT",
+      "type": "PERSON",
+      "description": "Student is the individual performing the camera calibration task as part of the assignment.\"<< 3"
+    },
+    {
+      "id": "ROOM",
+      "label": "ROOM",
+      "type": "LOCATION",
+      "description": "Room is the environment within which the room dimensions measurement task takes place after camera calibration.\"<< 8"
+    },
+    {
+      "id": "9X7 CHECKERBOARD PATTERN",
+      "label": "9X7 CHECKERBOARD PATTERN",
+      "type": "TECHNOLOGY",
+      "description": "9x7 Checkerboard Pattern is a specific size and shape of the calibration pattern used to enhance accuracy.\"<< 9"
+    },
+    {
+      "id": "DIFFUSE LIGHTING",
+      "label": "DIFFUSE LIGHTING",
+      "type": "CONCEPT",
+      "description": "Diffuse Lighting ensures even illumination, reducing shadows and improving image quality for calibration.\"<< 7"
+    },
+    {
+      "id": "AUTOFOCUS MECHANISM",
+      "label": "AUTOFOCUS MECHANISM",
+      "type": "TECHNOLOGY",
+      "description": "Autofocus Mechanism is a feature that may interfere with calibration if not disabled, as it adjusts focus automatically.\"<< 6"
+    },
+    {
+      "id": "STOCHASTIC GRADIENT DESCENT",
+      "label": "STOCHASTIC GRADIENT DESCENT",
+      "type": "TECHNOLOGY",
+      "description": "Stochastic Gradient Descent is an optimization technique used for the non-linear refinement step in the camera calibration algorithm.\"<< 8"
+    },
+    {
+      "id": "INTRINSIC PARAMETERS",
+      "label": "INTRINSIC PARAMETERS",
+      "type": "CONCEPT",
+      "description": "Intrinsic Parameters include focal length, principal point, and skew factor of a camera, estimated via calibration.\"<< 9"
+    },
+    {
+      "id": "EXTRINSIC PARAMETERS",
+      "label": "EXTRINSIC PARAMETERS",
+      "type": "CONCEPT",
+      "description": "Extrinsic Parameters include position and orientation of the camera relative to the calibration pattern, required for precise measurements.\"<< 9"
+    },
+    {
+      "id": "OPENCV RESULTS",
+      "label": "OPENCV RESULTS",
+      "type": "TECHNOLOGY",
+      "description": "OpenCV Results serve as a benchmark for verifying the correctness of the implemented camera calibration algorithm.\"<< 8"
+    },
+    {
+      "id": "FIXED FOCUS SETTING",
+      "label": "FIXED FOCUS SETTING",
+      "type": "TECHNOLOGY",
+      "description": "Fixed Focus Setting ensures consistent focus across multiple images, crucial for accurate calibration.\"<< 7"
+    },
+    {
+      "id": "FIELD OF VIEW",
+      "label": "FIELD OF VIEW",
+      "type": "CONCEPT",
+      "description": "Field of View is the visual extent of the scene captured in the camera image, adjusted for comprehensive calibration coverage.\"<< 9"
+    },
+    {
+      "id": "PARQUET FILE PATH",
+      "label": "PARQUET FILE PATH",
+      "type": "TECHNOLOGY",
+      "description": "Parquet File Path is the address of the Parquet file used for structured data input in calibration algorithm testing.\"<< 7"
+    },
+    {
+      "id": "TORCHVISION",
+      "label": "TORCHVISION",
+      "type": "ORGANIZATION",
+      "description": "Torchvision is a package that provides popular datasets, model architectures, and common image transformations for computer vision."
+    },
+    {
+      "id": "OBJECT DETECTION",
+      "label": "OBJECT DETECTION",
+      "type": "EVENT",
+      "description": "Object Detection is the engineering task involving the use of AI agents to detect objects from camera feeds in a simulated or real environment.",
+      "cluster": 2
+    },
+    {
+      "id": "ROSBRIDGE",
+      "label": "ROSBRIDGE",
+      "type": "ORGANIZATION",
+      "description": "ROSBridge is a software bridge that simplifies interaction between ROS and other platforms, enabling the publishing and subscribing to topics.",
+      "cluster": 2
+    },
+    {
+      "id": "COCO CLASSES",
+      "label": "COCO CLASSES",
+      "type": "ORGANIZATION",
+      "description": "COCO Classes are a set of classes used for training computer vision models, named after the Common Objects in Context dataset.",
+      "cluster": 2
+    },
+    {
+      "id": "PYTORCH",
+      "label": "PYTORCH",
+      "type": "TECHNOLOGY",
+      "description": "Pytorch is an open-source machine learning library developed by Facebook's AI Research lab, used for developing neural networks and detecting objects.",
+      "cluster": 2
+    },
+    {
+      "id": "PGVECTOR",
+      "label": "PGVECTOR",
+      "type": "TECHNOLOGY",
+      "description": "PGVector is an extension to the PostgreSQL database system, adding vector similarity search capabilities.",
+      "cluster": 1
+    },
+    {
+      "id": "POSTGRES",
+      "label": "POSTGRES",
+      "type": "TECHNOLOGY",
+      "description": "Postgres is an open-source relational database management system known for its extensibility and support for complex queries.",
+      "cluster": 1
+    },
+    {
+      "id": "DETECTRON2 MASK-RCNN MODEL",
+      "label": "DETECTRON2 MASK-RCNN MODEL",
+      "type": "TECHNOLOGY",
+      "description": "Detectron2 Mask-RCNN Model is a pre-trained deep learning model designed for object detection tasks, especially useful in computer vision and robotics.",
+      "cluster": 2
+    },
+    {
+      "id": "GPU",
+      "label": "GPU",
+      "type": "TECHNOLOGY",
+      "description": "GPU stands for Graphical Processing Unit, which is often used for accelerating the processing required to run machine learning algorithms faster.",
+      "cluster": 2
+    },
+    {
+      "id": "MAZE",
+      "label": "MAZE",
+      "type": "LOCATION",
+      "description": "A maze is a layout comprising a complex winding pattern of paths and passages, where an object detection task aims to locate objects within it.",
+      "cluster": 0
+    },
+    {
+      "id": "ROBOT",
+      "label": "ROBOT",
+      "type": "ORGANISM",
+      "description": "A robot is an automated mechanical device that can perform tasks on its own using various types of sensors and artificial intelligence.",
+      "cluster": 2
+    },
+    {
+      "id": "USB CAMERA",
+      "label": "USB CAMERA",
+      "type": "TECHNOLOGY",
+      "description": "USB Camera is a camera connected via USB that captures video and images, commonly used for real-time data capture in object detection tasks.",
+      "cluster": 2
+    },
+    {
+      "id": "BENCH",
+      "label": "BENCH",
+      "description": "Bench is a part of the maze setup where objects are placed for detection tests.",
+      "type": "UNKNOWN",
+      "cluster": 0
+    },
+    {
+      "id": "POSTGRES PGVECTOR",
+      "label": "POSTGRES PGVECTOR",
+      "description": "The PGVector extension in Postgres is used to store and query object metadata and representations.",
+      "type": "UNKNOWN",
+      "cluster": 2
+    },
+    {
+      "id": "OBJECT REPRESENTATION",
+      "label": "OBJECT REPRESENTATION",
+      "description": "PGVector handles the storage and querying of object representations in the database.",
+      "type": "UNKNOWN",
+      "cluster": 1
+    },
+    {
+      "id": "DROID DATASET",
+      "label": "DROID DATASET",
+      "type": "ORGANIZATION",
+      "description": "DROID Dataset is a source of information used in the assignment to create PDDL domain and problem files."
+    },
+    {
+      "id": "VISUAL LANGUAGE MODEL (VLM)",
+      "label": "VISUAL LANGUAGE MODEL (VLM)",
+      "type": "TECHNOLOGY",
+      "description": "Visual Language Model (VLM) is a tool that can process images and text to help extract necessary information from the DROID dataset."
+    },
+    {
+      "id": "PDDL DOMAIN FILE",
+      "label": "PDDL DOMAIN FILE",
+      "type": "ORGANIZATION",
+      "description": "PDDL Domain File is the file containing the PDDL specifications including types, predicates, and actions representing the domain."
+    },
+    {
+      "id": "PDDL PROBLEM FILE",
+      "label": "PDDL PROBLEM FILE",
+      "type": "ORGANIZATION",
+      "description": "PDDL Problem File is the file containing the PDDL specifications including objects, init predicates, and goal predicates representing the problem."
+    },
+    {
+      "id": "UNIFIED PLANNING LIBRARY",
+      "label": "UNIFIED PLANNING LIBRARY",
+      "type": "TECHNLOGY",
+      "description": "Unified Planning Library is a software library that can read and write PDDL files and may be used to verify the correctness of the generated PDDL files."
+    },
+    {
+      "id": "CLIP, BLIP",
+      "label": "CLIP, BLIP",
+      "type": "TECHNOLOGY",
+      "description": "CLIP, BLIP are examples of pretrained models that can be used to fine-tune a VLM for processing the DROID dataset."
+    },
+    {
+      "id": "VSCODE PLUGINS",
+      "label": "VSCODE PLUGINS",
+      "type": "TECHNOLOGY",
+      "description": "VSCode Plugins are tools that can assist with syntax highlighting of the PDDL domain and problem specifications."
+    },
+    {
+      "id": "ARTICLE",
+      "label": "ARTICLE",
+      "type": "ORGANIZATION",
+      "description": "Article is the source material providing instructions on how to generate PDDL specs from a DROID dataset."
+    },
+    {
+      "id": "VIDEO2PLAN",
+      "label": "VIDEO2PLAN",
+      "type": "EVENT",
+      "description": "Video2Plan is the title of the task and assignment focusing on learning domain and problem representation for AI agents."
+    },
+    {
+      "id": "PDDL SPECIFICATIONS",
+      "label": "PDDL SPECIFICATIONS",
+      "type": "CONCEPT",
+      "description": "PDDL Specifications include the domain and problem definitions that define how to model and solve problems using AI techniques."
+    }
+  ],
+  "edges": [
+    {
+      "from": "CAR DAMAGE IDENTIFICATION SYSTEM",
+      "to": "CAR DAMAGE SEGMENTATION DATASET",
+      "weight": 9.0,
+      "description": "The Car Damage Identification System uses the Car Damage Segmentation Dataset for training and testing purposes.",
+      "label": "exemplifies"
+    },
+    {
+      "from": "CAR DAMAGE IDENTIFICATION SYSTEM",
+      "to": "VISUAL PERCEPTION ENGINE",
+      "weight": 8.0,
+      "description": "The Visual Perception Engine is used within the Car Damage Identification System to process visual data.",
+      "label": "relates_to"
+    },
+    {
+      "from": "CAR DAMAGE IDENTIFICATION SYSTEM",
+      "to": "DEEP SORT ALGORITHM",
+      "weight": 7.0,
+      "description": "The Car Damage Identification System utilizes the Deep SORT Algorithm for tracking and counting dents in video frames.",
+      "label": "relates_to"
+    },
+    {
+      "from": "CAR DAMAGE IDENTIFICATION SYSTEM",
+      "to": "BLENDER",
+      "weight": 6.0,
+      "description": "Blender is used within the procedural generation aspect of the Car Damage Identification System to create synthetic images.",
+      "label": "relates_to"
+    },
+    {
+      "from": "CAR DAMAGE IDENTIFICATION SYSTEM",
+      "to": "PROCEDURAL CAR DAMAGE GENERATOR",
+      "weight": 5.0,
+      "description": "The Procedural Car Damage Generator is part of the procedural generation process for the Car Damage Identification System.",
+      "label": "near_transfer:part_of"
+    },
+    {
+      "from": "CAR DAMAGE IDENTIFICATION SYSTEM",
+      "to": "YOUTUBE VIDEO",
+      "weight": 8.0,
+      "description": "The Car Damage Identification System processes the video uploaded to YouTube for tracking and counting dents using the Deep SORT algorithm.",
+      "label": "relates_to"
+    },
+    {
+      "from": "CAR DAMAGE IDENTIFICATION SYSTEM",
+      "to": "REPLICATOR",
+      "weight": 7.0,
+      "description": "The Replicator can be used in the procedural generation process to enhance the creation of synthetic images for the Car Damage Identification System.",
+      "label": "relates_to"
+    },
+    {
+      "from": "CAR DAMAGE SEGMENTATION DATASET",
+      "to": "VISUAL PERCEPTION ENGINE",
+      "weight": 7.0,
+      "description": "The Visual Perception Engine processes the images from the Car Damage Segmentation Dataset to train the system.",
+      "label": "relates_to"
+    },
+    {
+      "from": "CAR DAMAGE SEGMENTATION DATASET",
+      "to": "BLENDER",
+      "weight": 7.0,
+      "description": "Blender is used to generate the synthetic images for the Car Damage Segmentation Dataset.",
+      "label": "relates_to"
+    },
+    {
+      "from": "CAR DAMAGE SEGMENTATION DATASET",
+      "to": "PROCEDURAL CAR DAMAGE GENERATOR",
+      "weight": 8.0,
+      "description": "The Procedural Car Damage Generator creates images for the Car Damage Segmentation Dataset.",
+      "label": "relates_to"
+    },
+    {
+      "from": "CAR DAMAGE SEGMENTATION DATASET",
+      "to": "3D CAR MODELS",
+      "weight": 6.0,
+      "description": "The 3D Car Models are a component of the Car Damage Segmentation Dataset for providing diverse input for training the system.",
+      "label": "near_transfer:part_of"
+    },
+    {
+      "from": "VISUAL PERCEPTION ENGINE",
+      "to": "DINOV3",
+      "weight": 8.0,
+      "description": "DINOv3 is a specific model architecture used as the foundation in the Visual Perception Engine.",
+      "label": "near_transfer:is_a"
+    },
+    {
+      "from": "DEEP SORT ALGORITHM",
+      "to": "YOUTUBE VIDEO",
+      "weight": 8.0,
+      "description": "The Deep SORT Algorithm is tested on the YouTube Video for tracking and counting dents in a real-world scenario.",
+      "label": "relates_to"
+    },
+    {
+      "from": "BLENDER",
+      "to": "REPLICATOR",
+      "weight": 5.0,
+      "description": "Blender and Replicator can be used together in the procedural generation process to create synthetic images.",
+      "label": "relates_to"
+    },
+    {
+      "from": "PROCEDURAL CAR DAMAGE GENERATOR",
+      "to": "3D CAR MODELS",
+      "weight": 7.0,
+      "description": "The Procedural Car Damage Generator uses 3D Car Models to generate synthetic images for procedural generation.",
+      "label": "exemplifies"
+    },
+    {
+      "from": "PROCEDURAL CAR DAMAGE GENERATOR",
+      "to": "SYNTHETIC IMAGES",
+      "weight": 8.0,
+      "description": "The Procedural Car Damage Generator produces Synthetic Images used for training the Car Damage Identification System.",
+      "label": "relates_to"
+    },
+    {
+      "from": "PIXEL-LEVEL ANNOTATIONS",
+      "to": "SYNTHETIC IMAGES",
+      "weight": 9.0,
+      "description": "Pixel-Level Annotations are essential for creating synthetic images, as they provide detailed segmentation for training.",
+      "label": "relates_to"
+    },
+    {
+      "from": "ENGINEERING AI AGENTS",
+      "to": "DROID DATASET",
+      "weight": 16.0,
+      "description": "The DROID Dataset is used as input for the task of Engineering AI Agents to create PDDL specs.",
+      "label": "relates_to"
+    },
+    {
+      "from": "ENGINEERING AI AGENTS",
+      "to": "VISUAL LANGUAGE MODEL (VLM)",
+      "weight": 14.0,
+      "description": "The Visual Language Model (VLM) is a tool utilized in the process to aid in generating PDDL Specifications for Engineering AI Agents.",
+      "label": "near_transfer:is_a"
+    },
+    {
+      "from": "ENGINEERING AI AGENTS",
+      "to": "UNIFIED PLANNING LIBRARY",
+      "weight": 18.0,
+      "description": "The Unified Planning Library verifies the correctness of the PDDL Specs generated for Engineering AI Agents.",
+      "label": "relates_to"
+    },
+    {
+      "from": "ENGINEERING AI AGENTS",
+      "to": "CLIP, BLIP",
+      "weight": 16.0,
+      "description": "Pretrained models like CLIP, BLIP are used to fine-tune VLMs to process the DROID Dataset for the task of Engineering AI Agents.",
+      "label": "relates_to"
+    },
+    {
+      "from": "ENGINEERING AI AGENTS",
+      "to": "VSCODE PLUGINS",
+      "weight": 14.0,
+      "description": "VSCode Plugins assist with syntax highlighting and verification of PDDL Specifications for Engineering AI Agents.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "ROSBRIDGE",
+      "weight": 15.0,
+      "description": "Object Detection uses ROSBridge to facilitate the communication between the robot and the camera feed.\"<SEP>\"ROSBridge helps in setting up the camera feed subscription and enabling the ROS nodes in Object Detection.",
+      "label": "exemplifies"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "PGVECTOR",
+      "weight": 8.0,
+      "description": "Metadata and object representations from the vector database are stored and queried using PGVector.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "POSTGRES",
+      "weight": 8.0,
+      "description": "Object details and locations are stored in the Postgres database through PGVector for further queries.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "COCO CLASSES",
+      "weight": 8.0,
+      "description": "Objects in the simulation are based on COCO Classes for training and detection purposes.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "PYTORCH",
+      "weight": 9.0,
+      "description": "Detection tasks in Object Detection are carried out using Pytorch, a powerful machine learning framework.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "DETECTRON2 MASK-RCNN MODEL",
+      "weight": 9.0,
+      "description": "The object detection task uses the Detectron2 Mask-RCNN Model for more accurate object detection.",
+      "label": "exemplifies"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "GPU",
+      "weight": 8.0,
+      "description": "Enabling the GPU improves the performance of the object detection task, particularly when using resource-intensive models like Detectron2 Mask-RCNN Model.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "MAZE",
+      "weight": 8.0,
+      "description": "The robot navigates the maze to detect objects placed on benches within it.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "ROBOT",
+      "weight": 7.0,
+      "description": "The robot performs the task of object detection in the simulated environment.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "USB CAMERA",
+      "weight": 7.0,
+      "description": "The USB Camera is used to capture the camera feed for object detection tasks.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "BENCH",
+      "weight": 7.0,
+      "description": "Each bench in the maze contains specific objects for the object detection task.",
+      "label": "relates_to"
+    },
+    {
+      "from": "OBJECT DETECTION",
+      "to": "POSTGRES PGVECTOR",
+      "weight": 9.0,
+      "description": "The PGVector extension in Postgres is used to store and query object metadata and representations.",
+      "label": "relates_to"
+    },
+    {
+      "from": "PGVECTOR",
+      "to": "POSTGRES",
+      "weight": 9.0,
+      "description": "PGVector extends Postgres to provide vector similarity searches, enhancing the database querying capabilities.",
+      "label": "relates_to"
+    },
+    {
+      "from": "PGVECTOR",
+      "to": "OBJECT REPRESENTATION",
+      "weight": 9.0,
+      "description": "PGVector handles the storage and querying of object representations in the database.",
+      "label": "relates_to"
+    },
+    {
+      "from": "MAZE",
+      "to": "BENCH",
+      "weight": 6.0,
+      "description": "Bench is a part of the maze setup where objects are placed for detection tests.",
+      "label": "near_transfer:is_a"
+    },
+    {
+      "from": "DROID DATASET",
+      "to": "PDDL DOMAIN FILE",
+      "weight": 18.0,
+      "description": "The DROID Dataset is a source of information that is used to generate the PDDL Domain File.",
+      "label": "near_transfer:is_a"
+    },
+    {
+      "from": "DROID DATASET",
+      "to": "UNIFIED PLANNING LIBRARY",
+      "weight": 18.0,
+      "description": "The DROID Dataset serves as input to generate both the PDDL Domain File and Problem File, which can then be verified by the Unified Planning Library.",
+      "label": "relates_to"
+    },
+    {
+      "from": "DROID DATASET",
+      "to": "ARTICLE",
+      "weight": 18.0,
+      "description": "The DROID Dataset is the primary source of information for the Article that outlines the task and requirements.",
+      "label": "relates_to"
+    },
+    {
+      "from": "DROID DATASET",
+      "to": "VIDEO2PLAN",
+      "weight": 20.0,
+      "description": "The DROID Dataset serves as the basis for the Video2Plan task to learn domain and problem representation.",
+      "label": "relates_to"
+    },
+    {
+      "from": "DROID DATASET",
+      "to": "VISUAL LANGUAGE MODEL (VLM)",
+      "weight": 16.0,
+      "description": "The Visual Language Model (VLM) processes information from the DROID Dataset to assist in generating PDDL Specs.",
+      "label": "relates_to"
+    },
+    {
+      "from": "VISUAL LANGUAGE MODEL (VLM)",
+      "to": "PDDL DOMAIN FILE",
+      "weight": 16.0,
+      "description": "The Visual Language Model (VLM) helps extract necessary information from the DROID Dataset to populate the PDDL Domain File.",
+      "label": "relates_to"
+    },
+    {
+      "from": "PDDL DOMAIN FILE",
+      "to": "PDDL PROBLEM FILE",
+      "weight": 20.0,
+      "description": "The PDDL Domain File provides the foundational schema for generating the PDDL Problem File.",
+      "label": "relates_to"
+    },
+    {
+      "from": "PDDL DOMAIN FILE",
+      "to": "VSCODE PLUGINS",
+      "weight": 12.0,
+      "description": "VSCode Plugins can assist with the syntax highlighting and verification of the PDDL Domain File.",
+      "label": "relates_to"
+    },
+    {
+      "from": "PDDL DOMAIN FILE",
+      "to": "CLIP, BLIP",
+      "weight": 16.0,
+      "description": "Pretrained models like CLIP, BLIP can be used to fine-tune VLMs for processing information from the DROID Dataset to generate the PDDL Domain File.",
+      "label": "relates_to"
+    },
+    {
+      "from": "PDDL PROBLEM FILE",
+      "to": "UNIFIED PLANNING LIBRARY",
+      "weight": 14.0,
+      "description": "The Unified Planning Library can be used to verify the correctness of the generated PDDL Problem File.",
+      "label": "relates_to"
+    },
+    {
+      "from": "PDDL PROBLEM FILE",
+      "to": "VSCODE PLUGINS",
+      "weight": 14.0,
+      "description": "VSCode Plugins can assist with the syntax highlighting and verification of the PDDL Problem File.",
+      "label": "relates_to"
+    },
+    {
+      "from": "UNIFIED PLANNING LIBRARY",
+      "to": "PDDL SPECIFICATIONS",
+      "weight": 20.0,
+      "description": "The Unified Planning Library is used to verify the correctness of the PDDL Specifications.",
+      "label": "relates_to"
+    }
+  ]
+}

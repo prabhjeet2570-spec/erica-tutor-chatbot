@@ -1,0 +1,630 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d7" for="edge" attr.name="order" attr.type="long"/>
+<key id="d6" for="edge" attr.name="source_id" attr.type="string"/>
+<key id="d5" for="edge" attr.name="description" attr.type="string"/>
+<key id="d4" for="edge" attr.name="weight" attr.type="double"/>
+<key id="d3" for="node" attr.name="clusters" attr.type="string"/>
+<key id="d2" for="node" attr.name="entity_type" attr.type="string"/>
+<key id="d1" for="node" attr.name="description" attr.type="string"/>
+<key id="d0" for="node" attr.name="source_id" attr.type="string"/>
+<graph edgedefault="undirected"><node id="&quot;CAR DAMAGE IDENTIFICATION SYSTEM&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"The Car Damage Identification System uses the Car Damage Segmentation Dataset for training and testing purposes."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 1}]</data>
+</node>
+<node id="&quot;CAR DAMAGE SEGMENTATION DATASET&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"The Car Damage Identification System uses the Car Damage Segmentation Dataset for training and testing purposes."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 0}]</data>
+</node>
+<node id="&quot;VISUAL PERCEPTION ENGINE&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"The Visual Perception Engine is used within the Car Damage Identification System to process visual data."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;DINOV3&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"DINOv3 is a specific model architecture used as the foundation in the Visual Perception Engine."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;DEEP SORT ALGORITHM&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"The Car Damage Identification System utilizes the Deep SORT Algorithm for tracking and counting dents in video frames."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 1}]</data>
+</node>
+<node id="&quot;BLENDER&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"Blender is used within the procedural generation aspect of the Car Damage Identification System to create synthetic images."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 1}]</data>
+</node>
+<node id="&quot;PROCEDURAL CAR DAMAGE GENERATOR&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"The Procedural Car Damage Generator is part of the procedural generation process for the Car Damage Identification System."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 0}]</data>
+</node>
+<node id="&quot;YOUTUBE VIDEO&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"The Car Damage Identification System processes the video uploaded to YouTube for tracking and counting dents using the Deep SORT algorithm."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 1}]</data>
+</node>
+<node id="&quot;REPLICATOR&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"The Replicator can be used in the procedural generation process to enhance the creation of synthetic images for the Car Damage Identification System."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 1}]</data>
+</node>
+<node id="&quot;3D CAR MODELS&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"The 3D Car Models are a component of the Car Damage Segmentation Dataset for providing diverse input for training the system."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 0}]</data>
+</node>
+<node id="&quot;PIXEL-LEVEL ANNOTATIONS&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"Pixel-Level Annotations are essential for creating synthetic images, as they provide detailed segmentation for training."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 3}]</data>
+</node>
+<node id="&quot;SYNTHETIC IMAGES&quot;">
+  <data key="d0">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d1">"Pixel-Level Annotations are essential for creating synthetic images, as they provide detailed segmentation for training."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 3}]</data>
+</node>
+<node id="&quot;CAMERA CALIBRATION ALGORITHM&quot;">
+  <data key="d2">"EVENT"</data>
+  <data key="d1">"Camera Calibration Algorithm is the main task that involves estimating the intrinsic and extrinsic parameters of a camera using known calibration patterns."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;ZHANG’S METHOD&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Zhang’s Method is a specific approach used to implement the camera calibration algorithm, involving DLT initialization and non-linear refinement steps."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;DLT INITIALIZATION STEP&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"DLT Initialization Step is part of Zhang’s method and involves the linear estimation of the camera parameters."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;NON-LINEAR REFINEMENT STEP&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Non-linear Refinement Step is part of Zhang’s method and improves the accuracy of the camera parameters using stochastic gradient descent."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;OPENCV &quot;">
+  <data key="d2">"ORGANIZATION"</data>
+  <data key="d1">"OPENCV is a software library for computer vision tasks, providing the solution for camera calibration parameters comparison."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;PANDAS DATAFRAME&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Pandas DataFrame is used to read industry standard dataset formats such as Parquet files."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;PARQUET FILE&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Parquet File is a formatted file type that can be read into a Pandas DataFrame for processing."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;CHESSBOARD PATTERN&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Chessboard Pattern is a known calibration pattern used to estimate camera parameters through its consistent and recognizable structure."&lt;SEP&gt;"Chessboard Pattern is a known calibration tool used to estimate camera parameters, specifically for the assignment."&lt;&lt; 9</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;IMAGE CAPTURING&quot;">
+  <data key="d2">"EVENT"</data>
+  <data key="d1">"Image Capturing involves taking photos of the 9x7 checkerboard pattern from various angles and positions."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;ROOM DIMENSIONS MEASUREMENT&quot;">
+  <data key="d2">"EVENT"</data>
+  <data key="d1">"Room Dimensions Measurement involves using calibrated camera parameters to estimate the dimensions of a room."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;ENGINEERING AI AGENTS&quot;">
+  <data key="d2">"ORGANIZATION"</data>
+  <data key="d1">"Engineering AI Agents refers to the context of the assignment where students are implementing a camera calibration algorithm."&lt;&lt; 10&lt;SEP&gt;"Engineering AI Agents refers to the task of using AI to solve problems represented in the DROID dataset."</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0&lt;SEP&gt;chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;STUDENT&quot;">
+  <data key="d2">"PERSON"</data>
+  <data key="d1">"Student is the individual performing the camera calibration task as part of the assignment."&lt;&lt; 3</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;ROOM&quot;">
+  <data key="d2">"LOCATION"</data>
+  <data key="d1">"Room is the environment within which the room dimensions measurement task takes place after camera calibration."&lt;&lt; 8</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;9X7 CHECKERBOARD PATTERN&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"9x7 Checkerboard Pattern is a specific size and shape of the calibration pattern used to enhance accuracy."&lt;&lt; 9</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;DIFFUSE LIGHTING&quot;">
+  <data key="d2">"CONCEPT"</data>
+  <data key="d1">"Diffuse Lighting ensures even illumination, reducing shadows and improving image quality for calibration."&lt;&lt; 7</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;AUTOFOCUS MECHANISM&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Autofocus Mechanism is a feature that may interfere with calibration if not disabled, as it adjusts focus automatically."&lt;&lt; 6</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;STOCHASTIC GRADIENT DESCENT&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Stochastic Gradient Descent is an optimization technique used for the non-linear refinement step in the camera calibration algorithm."&lt;&lt; 8</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;INTRINSIC PARAMETERS&quot;">
+  <data key="d2">"CONCEPT"</data>
+  <data key="d1">"Intrinsic Parameters include focal length, principal point, and skew factor of a camera, estimated via calibration."&lt;&lt; 9</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;EXTRINSIC PARAMETERS&quot;">
+  <data key="d2">"CONCEPT"</data>
+  <data key="d1">"Extrinsic Parameters include position and orientation of the camera relative to the calibration pattern, required for precise measurements."&lt;&lt; 9</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;OPENCV RESULTS&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"OpenCV Results serve as a benchmark for verifying the correctness of the implemented camera calibration algorithm."&lt;&lt; 8</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;FIXED FOCUS SETTING&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Fixed Focus Setting ensures consistent focus across multiple images, crucial for accurate calibration."&lt;&lt; 7</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;FIELD OF VIEW&quot;">
+  <data key="d2">"CONCEPT"</data>
+  <data key="d1">"Field of View is the visual extent of the scene captured in the camera image, adjusted for comprehensive calibration coverage."&lt;&lt; 9</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;PARQUET FILE PATH&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Parquet File Path is the address of the Parquet file used for structured data input in calibration algorithm testing."&lt;&lt; 7</data>
+  <data key="d0">chunk-460bb9e8ad9a4946ac0ecc0fa3845cc0</data>
+</node>
+<node id="&quot;TORCHVISION&quot;">
+  <data key="d2">"ORGANIZATION"</data>
+  <data key="d1">"Torchvision is a package that provides popular datasets, model architectures, and common image transformations for computer vision."</data>
+  <data key="d0">chunk-5237964d83b32edf05660c0924663d45</data>
+</node>
+<node id="&quot;OBJECT DETECTION&quot;">
+  <data key="d2">"EVENT"</data>
+  <data key="d1">"Object Detection is the engineering task involving the use of AI agents to detect objects from camera feeds in a simulated or real environment."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;ROSBRIDGE&quot;">
+  <data key="d2">"ORGANIZATION"</data>
+  <data key="d1">"ROSBridge is a software bridge that simplifies interaction between ROS and other platforms, enabling the publishing and subscribing to topics."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;COCO CLASSES&quot;">
+  <data key="d2">"ORGANIZATION"</data>
+  <data key="d1">"COCO Classes are a set of classes used for training computer vision models, named after the Common Objects in Context dataset."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;PYTORCH&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Pytorch is an open-source machine learning library developed by Facebook's AI Research lab, used for developing neural networks and detecting objects."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;PGVECTOR&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"PGVector is an extension to the PostgreSQL database system, adding vector similarity search capabilities."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 1}]</data>
+</node>
+<node id="&quot;POSTGRES&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Postgres is an open-source relational database management system known for its extensibility and support for complex queries."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 1}]</data>
+</node>
+<node id="&quot;DETECTRON2 MASK-RCNN MODEL&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Detectron2 Mask-RCNN Model is a pre-trained deep learning model designed for object detection tasks, especially useful in computer vision and robotics."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;GPU&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"GPU stands for Graphical Processing Unit, which is often used for accelerating the processing required to run machine learning algorithms faster."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;MAZE&quot;">
+  <data key="d2">"LOCATION"</data>
+  <data key="d1">"A maze is a layout comprising a complex winding pattern of paths and passages, where an object detection task aims to locate objects within it."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 0}]</data>
+</node>
+<node id="&quot;ROBOT&quot;">
+  <data key="d2">"ORGANISM"</data>
+  <data key="d1">"A robot is an automated mechanical device that can perform tasks on its own using various types of sensors and artificial intelligence."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;USB CAMERA&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"USB Camera is a camera connected via USB that captures video and images, commonly used for real-time data capture in object detection tasks."</data>
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;BENCH&quot;">
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d1">"Bench is a part of the maze setup where objects are placed for detection tests."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 0}]</data>
+</node>
+<node id="&quot;POSTGRES PGVECTOR&quot;">
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d1">"The PGVector extension in Postgres is used to store and query object metadata and representations."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 2}]</data>
+</node>
+<node id="&quot;OBJECT REPRESENTATION&quot;">
+  <data key="d0">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d1">"PGVector handles the storage and querying of object representations in the database."</data>
+  <data key="d2">"UNKNOWN"</data>
+  <data key="d3">[{"level": 0, "cluster": 1}]</data>
+</node>
+<node id="&quot;DROID DATASET&quot;">
+  <data key="d2">"ORGANIZATION"</data>
+  <data key="d1">"DROID Dataset is a source of information used in the assignment to create PDDL domain and problem files."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;VISUAL LANGUAGE MODEL (VLM)&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"Visual Language Model (VLM) is a tool that can process images and text to help extract necessary information from the DROID dataset."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;PDDL DOMAIN FILE&quot;">
+  <data key="d2">"ORGANIZATION"</data>
+  <data key="d1">"PDDL Domain File is the file containing the PDDL specifications including types, predicates, and actions representing the domain."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;PDDL PROBLEM FILE&quot;">
+  <data key="d2">"ORGANIZATION"</data>
+  <data key="d1">"PDDL Problem File is the file containing the PDDL specifications including objects, init predicates, and goal predicates representing the problem."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;UNIFIED PLANNING LIBRARY&quot;">
+  <data key="d2">"TECHNLOGY"</data>
+  <data key="d1">"Unified Planning Library is a software library that can read and write PDDL files and may be used to verify the correctness of the generated PDDL files."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;CLIP, BLIP&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"CLIP, BLIP are examples of pretrained models that can be used to fine-tune a VLM for processing the DROID dataset."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;VSCODE PLUGINS&quot;">
+  <data key="d2">"TECHNOLOGY"</data>
+  <data key="d1">"VSCode Plugins are tools that can assist with syntax highlighting of the PDDL domain and problem specifications."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;ARTICLE&quot;">
+  <data key="d2">"ORGANIZATION"</data>
+  <data key="d1">"Article is the source material providing instructions on how to generate PDDL specs from a DROID dataset."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;VIDEO2PLAN&quot;">
+  <data key="d2">"EVENT"</data>
+  <data key="d1">"Video2Plan is the title of the task and assignment focusing on learning domain and problem representation for AI agents."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<node id="&quot;PDDL SPECIFICATIONS&quot;">
+  <data key="d2">"CONCEPT"</data>
+  <data key="d1">"PDDL Specifications include the domain and problem definitions that define how to model and solve problems using AI techniques."</data>
+  <data key="d0">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+</node>
+<edge source="&quot;CAR DAMAGE IDENTIFICATION SYSTEM&quot;" target="&quot;CAR DAMAGE SEGMENTATION DATASET&quot;">
+  <data key="d4">9.0</data>
+  <data key="d5">"The Car Damage Identification System uses the Car Damage Segmentation Dataset for training and testing purposes."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE IDENTIFICATION SYSTEM&quot;" target="&quot;VISUAL PERCEPTION ENGINE&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"The Visual Perception Engine is used within the Car Damage Identification System to process visual data."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE IDENTIFICATION SYSTEM&quot;" target="&quot;DEEP SORT ALGORITHM&quot;">
+  <data key="d4">7.0</data>
+  <data key="d5">"The Car Damage Identification System utilizes the Deep SORT Algorithm for tracking and counting dents in video frames."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE IDENTIFICATION SYSTEM&quot;" target="&quot;BLENDER&quot;">
+  <data key="d4">6.0</data>
+  <data key="d5">"Blender is used within the procedural generation aspect of the Car Damage Identification System to create synthetic images."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE IDENTIFICATION SYSTEM&quot;" target="&quot;PROCEDURAL CAR DAMAGE GENERATOR&quot;">
+  <data key="d4">5.0</data>
+  <data key="d5">"The Procedural Car Damage Generator is part of the procedural generation process for the Car Damage Identification System."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE IDENTIFICATION SYSTEM&quot;" target="&quot;YOUTUBE VIDEO&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"The Car Damage Identification System processes the video uploaded to YouTube for tracking and counting dents using the Deep SORT algorithm."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE IDENTIFICATION SYSTEM&quot;" target="&quot;REPLICATOR&quot;">
+  <data key="d4">7.0</data>
+  <data key="d5">"The Replicator can be used in the procedural generation process to enhance the creation of synthetic images for the Car Damage Identification System."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE SEGMENTATION DATASET&quot;" target="&quot;VISUAL PERCEPTION ENGINE&quot;">
+  <data key="d4">7.0</data>
+  <data key="d5">"The Visual Perception Engine processes the images from the Car Damage Segmentation Dataset to train the system."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE SEGMENTATION DATASET&quot;" target="&quot;BLENDER&quot;">
+  <data key="d4">7.0</data>
+  <data key="d5">"Blender is used to generate the synthetic images for the Car Damage Segmentation Dataset."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE SEGMENTATION DATASET&quot;" target="&quot;PROCEDURAL CAR DAMAGE GENERATOR&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"The Procedural Car Damage Generator creates images for the Car Damage Segmentation Dataset."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;CAR DAMAGE SEGMENTATION DATASET&quot;" target="&quot;3D CAR MODELS&quot;">
+  <data key="d4">6.0</data>
+  <data key="d5">"The 3D Car Models are a component of the Car Damage Segmentation Dataset for providing diverse input for training the system."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;VISUAL PERCEPTION ENGINE&quot;" target="&quot;DINOV3&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"DINOv3 is a specific model architecture used as the foundation in the Visual Perception Engine."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;DEEP SORT ALGORITHM&quot;" target="&quot;YOUTUBE VIDEO&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"The Deep SORT Algorithm is tested on the YouTube Video for tracking and counting dents in a real-world scenario."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;BLENDER&quot;" target="&quot;REPLICATOR&quot;">
+  <data key="d4">5.0</data>
+  <data key="d5">"Blender and Replicator can be used together in the procedural generation process to create synthetic images."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PROCEDURAL CAR DAMAGE GENERATOR&quot;" target="&quot;3D CAR MODELS&quot;">
+  <data key="d4">7.0</data>
+  <data key="d5">"The Procedural Car Damage Generator uses 3D Car Models to generate synthetic images for procedural generation."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PROCEDURAL CAR DAMAGE GENERATOR&quot;" target="&quot;SYNTHETIC IMAGES&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"The Procedural Car Damage Generator produces Synthetic Images used for training the Car Damage Identification System."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PIXEL-LEVEL ANNOTATIONS&quot;" target="&quot;SYNTHETIC IMAGES&quot;">
+  <data key="d4">9.0</data>
+  <data key="d5">"Pixel-Level Annotations are essential for creating synthetic images, as they provide detailed segmentation for training."</data>
+  <data key="d6">chunk-4fd647efa349a78548f2a9f10ad69ab6</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;ENGINEERING AI AGENTS&quot;" target="&quot;DROID DATASET&quot;">
+  <data key="d4">16.0</data>
+  <data key="d5">"The DROID Dataset is used as input for the task of Engineering AI Agents to create PDDL specs."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;ENGINEERING AI AGENTS&quot;" target="&quot;VISUAL LANGUAGE MODEL (VLM)&quot;">
+  <data key="d4">14.0</data>
+  <data key="d5">"The Visual Language Model (VLM) is a tool utilized in the process to aid in generating PDDL Specifications for Engineering AI Agents."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;ENGINEERING AI AGENTS&quot;" target="&quot;UNIFIED PLANNING LIBRARY&quot;">
+  <data key="d4">18.0</data>
+  <data key="d5">"The Unified Planning Library verifies the correctness of the PDDL Specs generated for Engineering AI Agents."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;ENGINEERING AI AGENTS&quot;" target="&quot;CLIP, BLIP&quot;">
+  <data key="d4">16.0</data>
+  <data key="d5">"Pretrained models like CLIP, BLIP are used to fine-tune VLMs to process the DROID Dataset for the task of Engineering AI Agents."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;ENGINEERING AI AGENTS&quot;" target="&quot;VSCODE PLUGINS&quot;">
+  <data key="d4">14.0</data>
+  <data key="d5">"VSCode Plugins assist with syntax highlighting and verification of PDDL Specifications for Engineering AI Agents."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;ROSBRIDGE&quot;">
+  <data key="d4">15.0</data>
+  <data key="d5">"Object Detection uses ROSBridge to facilitate the communication between the robot and the camera feed."&lt;SEP&gt;"ROSBridge helps in setting up the camera feed subscription and enabling the ROS nodes in Object Detection."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;PGVECTOR&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"Metadata and object representations from the vector database are stored and queried using PGVector."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;POSTGRES&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"Object details and locations are stored in the Postgres database through PGVector for further queries."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;COCO CLASSES&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"Objects in the simulation are based on COCO Classes for training and detection purposes."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;PYTORCH&quot;">
+  <data key="d4">9.0</data>
+  <data key="d5">"Detection tasks in Object Detection are carried out using Pytorch, a powerful machine learning framework."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;DETECTRON2 MASK-RCNN MODEL&quot;">
+  <data key="d4">9.0</data>
+  <data key="d5">"The object detection task uses the Detectron2 Mask-RCNN Model for more accurate object detection."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;GPU&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"Enabling the GPU improves the performance of the object detection task, particularly when using resource-intensive models like Detectron2 Mask-RCNN Model."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;MAZE&quot;">
+  <data key="d4">8.0</data>
+  <data key="d5">"The robot navigates the maze to detect objects placed on benches within it."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;ROBOT&quot;">
+  <data key="d4">7.0</data>
+  <data key="d5">"The robot performs the task of object detection in the simulated environment."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;USB CAMERA&quot;">
+  <data key="d4">7.0</data>
+  <data key="d5">"The USB Camera is used to capture the camera feed for object detection tasks."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;BENCH&quot;">
+  <data key="d4">7.0</data>
+  <data key="d5">"Each bench in the maze contains specific objects for the object detection task."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;OBJECT DETECTION&quot;" target="&quot;POSTGRES PGVECTOR&quot;">
+  <data key="d4">9.0</data>
+  <data key="d5">"The PGVector extension in Postgres is used to store and query object metadata and representations."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PGVECTOR&quot;" target="&quot;POSTGRES&quot;">
+  <data key="d4">9.0</data>
+  <data key="d5">"PGVector extends Postgres to provide vector similarity searches, enhancing the database querying capabilities."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PGVECTOR&quot;" target="&quot;OBJECT REPRESENTATION&quot;">
+  <data key="d4">9.0</data>
+  <data key="d5">"PGVector handles the storage and querying of object representations in the database."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;MAZE&quot;" target="&quot;BENCH&quot;">
+  <data key="d4">6.0</data>
+  <data key="d5">"Bench is a part of the maze setup where objects are placed for detection tests."</data>
+  <data key="d6">chunk-98e6fa17da04ae95e59592a4a19a4412</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;DROID DATASET&quot;" target="&quot;PDDL DOMAIN FILE&quot;">
+  <data key="d4">18.0</data>
+  <data key="d5">"The DROID Dataset is a source of information that is used to generate the PDDL Domain File."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;DROID DATASET&quot;" target="&quot;UNIFIED PLANNING LIBRARY&quot;">
+  <data key="d4">18.0</data>
+  <data key="d5">"The DROID Dataset serves as input to generate both the PDDL Domain File and Problem File, which can then be verified by the Unified Planning Library."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;DROID DATASET&quot;" target="&quot;ARTICLE&quot;">
+  <data key="d4">18.0</data>
+  <data key="d5">"The DROID Dataset is the primary source of information for the Article that outlines the task and requirements."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;DROID DATASET&quot;" target="&quot;VIDEO2PLAN&quot;">
+  <data key="d4">20.0</data>
+  <data key="d5">"The DROID Dataset serves as the basis for the Video2Plan task to learn domain and problem representation."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;DROID DATASET&quot;" target="&quot;VISUAL LANGUAGE MODEL (VLM)&quot;">
+  <data key="d4">16.0</data>
+  <data key="d5">"The Visual Language Model (VLM) processes information from the DROID Dataset to assist in generating PDDL Specs."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;VISUAL LANGUAGE MODEL (VLM)&quot;" target="&quot;PDDL DOMAIN FILE&quot;">
+  <data key="d4">16.0</data>
+  <data key="d5">"The Visual Language Model (VLM) helps extract necessary information from the DROID Dataset to populate the PDDL Domain File."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PDDL DOMAIN FILE&quot;" target="&quot;PDDL PROBLEM FILE&quot;">
+  <data key="d4">20.0</data>
+  <data key="d5">"The PDDL Domain File provides the foundational schema for generating the PDDL Problem File."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PDDL DOMAIN FILE&quot;" target="&quot;VSCODE PLUGINS&quot;">
+  <data key="d4">12.0</data>
+  <data key="d5">"VSCode Plugins can assist with the syntax highlighting and verification of the PDDL Domain File."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PDDL DOMAIN FILE&quot;" target="&quot;CLIP, BLIP&quot;">
+  <data key="d4">16.0</data>
+  <data key="d5">"Pretrained models like CLIP, BLIP can be used to fine-tune VLMs for processing information from the DROID Dataset to generate the PDDL Domain File."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PDDL PROBLEM FILE&quot;" target="&quot;UNIFIED PLANNING LIBRARY&quot;">
+  <data key="d4">14.0</data>
+  <data key="d5">"The Unified Planning Library can be used to verify the correctness of the generated PDDL Problem File."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;PDDL PROBLEM FILE&quot;" target="&quot;VSCODE PLUGINS&quot;">
+  <data key="d4">14.0</data>
+  <data key="d5">"VSCode Plugins can assist with the syntax highlighting and verification of the PDDL Problem File."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+<edge source="&quot;UNIFIED PLANNING LIBRARY&quot;" target="&quot;PDDL SPECIFICATIONS&quot;">
+  <data key="d4">20.0</data>
+  <data key="d5">"The Unified Planning Library is used to verify the correctness of the PDDL Specifications."</data>
+  <data key="d6">chunk-3b96f4e5d4feffff0bcd0366cdeb5d97</data>
+  <data key="d7">1</data>
+</edge>
+</graph></graphml>

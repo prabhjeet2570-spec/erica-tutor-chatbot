@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Knowledge Graph</title>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #network {
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="network"></div>
+
+    <script>
+        // Load and display graph
+        fetch('graph_data.json')
+            .then(response => response.json())
+            .then(data => {
+                // Prepare nodes
+                const nodes = data.nodes.map(node => ({
+                    id: node.id,
+                    label: node.label,
+                    title: `${node.label}\n\nType: ${node.type || 'Unknown'}\n\n${node.description || 'No description'}`,
+                    color: getColor(node.type),
+                    font: { color: 'white' }
+                }));
+
+                // Prepare edges with color coding based on relationship type
+                const edges = data.edges.map(edge => {
+                    const label = edge.label || 'relates_to';
+                    const edgeStyle = getEdgeStyle(label);
+                    
+                    return {
+                        from: edge.from,
+                        to: edge.to,
+                        label: label.replace('_', ' ').replace('near transfer:', 'NT: '),
+                        title: `${label}\n\n${edge.description}`,
+                        color: edgeStyle.color,
+                        width: edgeStyle.width,
+                        font: { align: 'middle', size: 10, color: edgeStyle.fontColor },
+                        arrows: edgeStyle.arrows,
+                        dashes: edgeStyle.dashes
+                    };
+                });
+
+                // Create network
+                const container = document.getElementById('network');
+                const graphData = {
+                    nodes: new vis.DataSet(nodes),
+                    edges: new vis.DataSet(edges)
+                };
+
+                const options = {
+                    physics: {
+                        stabilization: { iterations: 200 }
+                    },
+                    interaction: {
+                        hover: true,
+                        tooltipDelay: 100
+                    },
+                    edges: {
+                        smooth: {
+                            type: 'continuous'
+                        },
+                        font: {
+                            size: 10,
+                            align: 'middle'
+                        }
+                    }
+                };
+
+                new vis.Network(container, graphData, options);
+            })
+            .catch(error => {
+                document.getElementById('network').innerHTML = 
+                    '<div style="padding: 20px;">Error loading graph: ' + error.message + '</div>';
+            });
+
+        // Color mapping for node types
+        function getColor(type) {
+            const colors = {
+                'TECHNOLOGY': '#3498db',
+                'ORGANIZATION': '#e74c3c',
+                'EVENT': '#2ecc71',
+                'PERSON': '#f39c12',
+                'LOCATION': '#9b59b6',
+                'CONCEPT': '#1abc9c',
+                'ORGANISM': '#e67e22',
+                'UNKNOWN': '#95a5a6'
+            };
+            return colors[type] || colors['UNKNOWN'];
+        }
+
+        // Style mapping for edge relationship types
+        function getEdgeStyle(relationshipType) {
+            const styles = {
+                // Prerequisite relationships - bold red arrows (DAG for planner)
+                'prereq_of': {
+                    color: '#e74c3c',
+                    width: 3,
+                    fontColor: '#c0392b',
+                    arrows: 'to',
+                    dashes: false
+                },
+                // Explanation relationships - solid blue arrows
+                'explains': {
+                    color: '#3498db',
+                    width: 2,
+                    fontColor: '#2980b9',
+                    arrows: 'to',
+                    dashes: false
+                },
+                // Example relationships - solid green arrows
+                'exemplifies': {
+                    color: '#2ecc71',
+                    width: 2,
+                    fontColor: '#27ae60',
+                    arrows: 'to',
+                    dashes: false
+                },
+                // Near transfer: sibling - dashed purple, bidirectional
+                'near_transfer:sibling': {
+                    color: '#9b59b6',
+                    width: 2,
+                    fontColor: '#8e44ad',
+                    arrows: 'to, from',
+                    dashes: [5, 5]
+                },
+                // Near transfer: contrasts_with - dashed orange, bidirectional
+                'near_transfer:contrasts_with': {
+                    color: '#e67e22',
+                    width: 2,
+                    fontColor: '#d35400',
+                    arrows: 'to, from',
+                    dashes: [5, 5]
+                },
+                // Near transfer: is_a - solid purple arrow
+                'near_transfer:is_a': {
+                    color: '#9b59b6',
+                    width: 2,
+                    fontColor: '#8e44ad',
+                    arrows: 'to',
+                    dashes: false
+                },
+                // Near transfer: part_of - solid teal arrow
+                'near_transfer:part_of': {
+                    color: '#16a085',
+                    width: 2,
+                    fontColor: '#138d75',
+                    arrows: 'to',
+                    dashes: false
+                },
+                // Generic near_transfer - dashed gray, bidirectional
+                'near_transfer': {
+                    color: '#95a5a6',
+                    width: 1.5,
+                    fontColor: '#7f8c8d',
+                    arrows: 'to, from',
+                    dashes: [3, 3]
+                },
+                // Default style
+                'relates_to': {
+                    color: '#bdc3c7',
+                    width: 1,
+                    fontColor: '#95a5a6',
+                    arrows: 'to',
+                    dashes: false
+                }
+            };
+            
+            return styles[relationshipType] || styles['relates_to'];
+        }
+    </script>
+</body>
+</html>
