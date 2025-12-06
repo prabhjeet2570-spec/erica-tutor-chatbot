@@ -1,5 +1,7 @@
 import asyncio
-from typing import Dict, Any, List, Optional
+import re
+from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 import yaml
 
 from src.storage.database import Database, RawContentStorage
@@ -42,19 +44,23 @@ class IngestionPipeline:
                 print(f"Page already exists: {page.url}")
                 return None
             
+            clean_title = self._clean_text(page.title)
+            clean_content = self._clean_text(page.content)
+            metadata = {
+                **page.metadata,
+                'links': [link.strip() for link in page.links],
+                'images': [img.strip() for img in page.images]
+            }
+            clean_metadata = self._clean_metadata(metadata)
             content_id = await self.storage.upsert_content(
                 url=page.url,
                 content_type='web',
-                title=page.title,
-                raw_content=page.content,
-                metadata={
-                    **page.metadata,
-                    'links': page.links,
-                    'images': page.images
-                }
+                title=clean_title,
+                raw_content=clean_content,
+                metadata=clean_metadata
             )
             
-            print(f"Stored web page: {page.title} (ID: {content_id})")
+            print(f"Stored web page: {clean_title} (ID: {content_id})")
             return content_id
         
         except Exception as e:
@@ -67,7 +73,7 @@ class IngestionPipeline:
         start_url: Optional[str] = None,
         max_pages: Optional[int] = None,
         follow_links: bool = True
-    ) -> None:
+    ) -> List[ScrapedPage]:
         
         pages = await self.web_scraper.scrape_site(
             start_url=start_url,
@@ -91,8 +97,9 @@ class IngestionPipeline:
         print(f"  - {total_pdfs} PDFs")
         print(f"  - {total_videos} videos")
         print(f"  - {total_external} external links")
+        return pages
     
-    async def scrape_urls(self, urls: List[str]) -> None:
+    async def scrape_urls(self, urls: List[str]) -> List[ScrapedPage]:
         print(f"Scraping {len(urls)} URLs...")
         
         pages = await self.web_scraper.scrape_urls(urls)
@@ -101,6 +108,32 @@ class IngestionPipeline:
             await self.store_web_page(page)
         
         print(f"Stored {len(pages)} pages")
+        return pages
+
+    def _clean_text(self, text: str) -> str:
+        if not text:
+            return ""
+        text = text.replace("\u00A0", " ").replace("\r", "\n")
+        text = re.sub(r"[\u0000-\u001F\u007F]+", " ", text)
+        text = re.sub(r"[ \t\f\v]+", " ", text)
+        text = re.sub(r"\n\s+", "\n", text)
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        return text.strip()
+
+    def _looks_like_url(self, value: str) -> bool:
+        parsed = urlparse(value.strip())
+        return bool(parsed.scheme and parsed.netloc)
+
+    def _clean_metadata(self, metadata: Any):
+        if metadata is None:
+            return None
+        if isinstance(metadata, dict):
+            return {k: self._clean_metadata(v) for k, v in metadata.items()}
+        if isinstance(metadata, list):
+            return [self._clean_metadata(item) for item in metadata]
+        if isinstance(metadata, str):
+            return metadata.strip() if self._looks_like_url(metadata) else self._clean_text(metadata)
+        return metadata
 
 
 def load_config(config_path: str = 'config.yaml') -> Dict[str, Any]:

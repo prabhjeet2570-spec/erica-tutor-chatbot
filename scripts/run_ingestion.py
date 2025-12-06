@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-import asyncio
 import argparse
+import asyncio
+import json
 import sys
 from pathlib import Path
 
@@ -10,14 +11,15 @@ sys.path.insert(0, str(project_root))
 from src.scraper.ingestion_pipeline import IngestionPipeline, load_config
 
 
-async def run_full_scrape(config_path: str, max_pages: int = None):
+async def run_full_scrape(config_path: str, max_pages: int = None, follow_links: bool = True):
     config = load_config(config_path)
     
     async with IngestionPipeline(config) as pipeline:
-        await pipeline.scrape_site(
+        pages = await pipeline.scrape_site(
             max_pages=max_pages,
             follow_links=True
         )
+        return pages
 
 
 async def run_url_list(config_path: str, urls_file: str):
@@ -36,7 +38,7 @@ async def run_url_list(config_path: str, urls_file: str):
     config = load_config(config_path)
     
     async with IngestionPipeline(config) as pipeline:
-        await pipeline.scrape_urls(urls)
+        return await pipeline.scrape_urls(urls)
 
 
 async def run_single_url(config_path: str, url: str):
@@ -45,12 +47,34 @@ async def run_single_url(config_path: str, url: str):
     config = load_config(config_path)
     
     async with IngestionPipeline(config) as pipeline:
-        content_id = await pipeline.process_url(url)
-        
-        if content_id:
-            print(f"Successfully processed URL (Content ID: {content_id})")
-        else:
-            print(f"Failed to process URL or already exists")
+        pages = await pipeline.scrape_urls([url])
+        return pages
+
+
+def build_link_records(pages):
+    records = []
+    pages = pages or []
+    for page in pages:
+        source_url = getattr(page, "url", "")
+        source_title = getattr(page, "title", "")
+        metadata = getattr(page, "metadata", {}) or {}
+        for link in metadata.get("links", []):
+            link_url = (link or "").strip()
+            if not link_url:
+                continue
+            records.append({
+                "link_url": link_url,
+                "source_url": source_url,
+                "source_title": source_title,
+            })
+    return records
+
+
+def write_link_records(link_records, output_path: Path) -> None:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open('w', encoding='utf-8') as handle:
+        json.dump(link_records or [], handle, ensure_ascii=False, indent=2)
+    print(f"Saved {len(link_records or [])} link references to {output_path}")
 
 
 def main():
@@ -93,6 +117,16 @@ def main():
         default=None,
         help='Maximum number of pages to scrape (default: unlimited)'
     )
+    parser.add_argument(
+        '--links-json',
+        type=str,
+        help='Optional path to write JSON summary of extracted links'
+    )
+    parser.add_argument(
+        '--follow-links',
+        action='store_true',
+        help='Enable recursive link traversal'
+    )
     
     parser.add_argument(
         '--url',
@@ -121,12 +155,17 @@ def main():
         parser.error("Please specify only one action at a time")
     
     try:
+        pages = []
         if args.full_scrape:
-            asyncio.run(run_full_scrape(args.config, args.max_pages))
+            pages = asyncio.run(run_full_scrape(args.config, args.max_pages, follow_links=args.follow_links))
         elif args.url:
-            asyncio.run(run_single_url(args.config, args.url))
+            pages = asyncio.run(run_single_url(args.config, args.url))
         elif args.url_list:
-            asyncio.run(run_url_list(args.config, args.url_list))
+            pages = asyncio.run(run_url_list(args.config, args.url_list))
+        
+        if args.links_json:
+            link_records = build_link_records(pages)
+            write_link_records(link_records, Path(args.links_json))
     
     except KeyboardInterrupt:
         print("\nInterrupted by user")
