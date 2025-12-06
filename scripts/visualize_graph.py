@@ -71,43 +71,47 @@ def parse_graphml(graphml_path):
     tree = ET.parse(graphml_path)
     root = tree.getroot()
     
-    # Define namespace
     ns = {'graphml': 'http://graphml.graphdrawing.org/xmlns'}
     
-    # Parse nodes
+    # Parse nodes with deduplication
     nodes = []
-    node_elements = root.findall('.//graphml:node', ns)
-    
-    for node in node_elements:
-        node_id = node.get('id').strip('"')  # Remove quotes from ID
+    node_seen = set()
+    for node in root.findall('.//graphml:node', ns):
+        node_id = node.get('id').strip('"')
+        if node_id in node_seen:
+            continue
+        node_seen.add(node_id)
+        
         node_data = {'id': node_id, 'label': node_id}
         
-        # Extract node attributes
         for data in node.findall('graphml:data', ns):
             key = data.get('key')
             value = data.text
-            
-            if key == 'd1':  # description
+            if key == 'd1':
                 node_data['description'] = value.strip('"') if value else ''
-            elif key == 'd2':  # entity_type
+            elif key == 'd2':
                 node_data['type'] = value.strip('"') if value else 'UNKNOWN'
-            elif key == 'd3':  # clusters
+            elif key == 'd3':
                 try:
                     cluster_info = json.loads(value)
                     if cluster_info and len(cluster_info) > 0:
                         node_data['cluster'] = cluster_info[0].get('cluster', 0)
-                except:
+                except Exception:
                     node_data['cluster'] = 0
         
         nodes.append(node_data)
     
-    # Parse edges
+    # Parse edges with deduplication
     edges = []
-    edge_elements = root.findall('.//graphml:edge', ns)
-    
-    for edge in edge_elements:
-        source = edge.get('source').strip('"')  # Remove quotes from source
-        target = edge.get('target').strip('"')  # Remove quotes from target
+    edge_seen = set()
+    for edge in root.findall('.//graphml:edge', ns):
+        source = edge.get('source').strip('"')
+        target = edge.get('target').strip('"')
+        key_tuple = (source, target)
+        if key_tuple in edge_seen:
+            continue
+        edge_seen.add(key_tuple)
+        
         edge_data = {
             'from': source,
             'to': target,
@@ -115,22 +119,18 @@ def parse_graphml(graphml_path):
             'description': ''
         }
         
-        # Extract edge attributes
         for data in edge.findall('graphml:data', ns):
             key = data.get('key')
             value = data.text
-            
-            if key == 'd4':  # weight
+            if key == 'd4':
                 try:
                     edge_data['weight'] = float(value)
-                except:
+                except Exception:
                     edge_data['weight'] = 1.0
-            elif key == 'd5':  # description
+            elif key == 'd5':
                 edge_data['description'] = value.strip('"') if value else ''
         
-        # Extract a short label from the description for display
         edge_data['label'] = extract_relationship_label(edge_data['description'])
-        
         edges.append(edge_data)
     
     return {'nodes': nodes, 'edges': edges}
