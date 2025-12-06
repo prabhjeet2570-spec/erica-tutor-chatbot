@@ -138,18 +138,21 @@ def parse_graphml(graphml_path):
 
 def main():
     graphml_path = Path('erica_graph/graph_chunk_entity_relation.graphml')
-    output_path = Path('erica_graph/graph_data.json')
+    output_path = Path('public/graph_data.json')
     
     if not graphml_path.exists():
         print(f"Error: GraphML file not found at {graphml_path}")
         return
+    
+    # Ensure public directory exists
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     
     print(f"Parsing {graphml_path}...")
     graph_data = parse_graphml(graphml_path)
     
     print(f"Found {len(graph_data['nodes'])} nodes and {len(graph_data['edges'])} edges")
     
-    # Save to JSON
+    # Save graph data to JSON
     with open(output_path, 'w') as f:
         json.dump(graph_data, f, indent=2)
     
