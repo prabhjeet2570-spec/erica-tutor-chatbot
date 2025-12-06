@@ -16,8 +16,7 @@ async def run_full_scrape(config_path: str, max_pages: int = None):
     async with IngestionPipeline(config) as pipeline:
         await pipeline.scrape_site(
             max_pages=max_pages,
-            follow_links=True,
-            process_embedded_content=True
+            follow_links=True
         )
 
 
