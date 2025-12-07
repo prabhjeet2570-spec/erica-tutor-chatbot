@@ -28,8 +28,9 @@ async def start():
                 "- Attention mechanisms in transformers\n"
                 "- CLIP and contrastive learning\n"
                 "- Variational autoencoders and ELBO\n"
-                "- And many other AI/ML topics!\n\n"
-                "Ask me anything! 🚀"
+                "- And many other AI/ML topics!\n"
+                "Ask me anything! \n\n"
+                "[**View Knowledge Graph**](http://localhost:8000/public/visualize.html)"
     ).send()
     
     if engine is None or llm is None:
@@ -39,7 +40,8 @@ async def start():
             loading_msg = cl.Message(content="🔄 Loading knowledge graph...")
             await loading_msg.send()
             
-            llm = OpenRouterLLM(config)
+            # Use llm-erica config (smaller model that only uses provided context)
+            llm = OpenRouterLLM(config, config_key='llm-erica')
             
             graphml_path = Path(config['graphrag']['working_dir']) / 'graph_chunk_entity_relation.graphml'
             engine = EricaQueryEngine(str(graphml_path))
@@ -69,6 +71,7 @@ async def main(message: cl.Message):
     await thinking_msg.send()
     
     try:
+        # Query engine handles subgraph generation automatically
         result = engine.query(user_question, llm)
         
         if 'error' in result:
@@ -80,40 +83,31 @@ async def main(message: cl.Message):
         
         await thinking_msg.remove()
         
+        # Send the answer
         await cl.Message(content=result['answer']).send()
 
-        import json
-        import urllib.parse
-
-        subgraph_data = {
-            'question': user_question,
-            'primary_concept': result['subgraph']['primary_concept'],
-            'all_nodes': result['subgraph']['all_nodes'],
-            'edges': result['subgraph'].get('edges', []),
-            'node_details': result['subgraph']['node_details']
-        }
-
-        encoded_data = urllib.parse.quote(json.dumps(subgraph_data))
-        subgraph_url = f"http://localhost:8000/public/subgraph_viewer.html?data={encoded_data}"
+        # Visualization links
+        subgraph_url = "http://localhost:8000/public/subgraph.html"
         full_graph_url = "http://localhost:8000/public/visualize.html"
 
         await cl.Message(
             content=f"""### Knowledge Graph Visualizations
 
-** Subgraph (Nodes used for this answer):**
+**📊 Subgraph (Nodes used for this answer):**
 **[View Subgraph →]({subgraph_url})**
 
 Shows the {len(result['subgraph']['all_nodes'])} nodes and their connections used to answer your question.
 
 ---
 
-** Complete Knowledge Graph:**
+**🌐 Complete Knowledge Graph:**
 **[View Full Graph →]({full_graph_url})**
 
-Explore all {3058} nodes in the complete knowledge graph.
+Explore all nodes in the complete knowledge graph.
 """
         ).send()
 
+        # Citations
         kg_nodes = result['subgraph']['all_nodes']
         source_ids = sorted(set(
             details.get('source_id', '') 
@@ -130,6 +124,8 @@ Explore all {3058} nodes in the complete knowledge graph.
 **Source References:**
 
 {chr(10).join(f"• {src}" for src in source_ids)}
+
+[**View Subgraph**](http://localhost:8000/public/subgraph.html)
 """
         
         await cl.Message(content=citations_text).send()

@@ -12,6 +12,14 @@ llm:
     timeout: 120
     max_retries: 5
 
+llm-erica:
+  openrouter:
+    api_key: "${OPENROUTER_API_KEY}"
+    base_url: "https://openrouter.ai/api/v1"
+    model: "meta-llama/llama-3.2-1b-instruct"
+    timeout: 120
+    max_retries: 5
+
 # LLM Generation Parameters
 llm_params:
   temperature: 0.7

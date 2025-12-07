@@ -1,6 +1,8 @@
 import networkx as nx
 from typing import List, Dict, Tuple, Iterable, Any
 import re
+import json
+from pathlib import Path
 from collections import Counter, deque
 
 LOW_SIGNAL_TOKENS = {
@@ -238,37 +240,29 @@ class EricaQueryEngine:
 
         if not matched_concepts:
             return {'error': 'No matching concepts found'}
-
-        seed_nodes = [node for node, _ in matched_concepts[:max_seed_nodes]]
+        
+        # Get seed nodes - top matching concepts
+        seed_nodes = [concept for concept, score in matched_concepts[:max_seed_nodes]]
         primary_concept = seed_nodes[0]
-
-        collected_nodes: List[str] = []
-        seen_nodes = set()
-
-        def register(node_id: str) -> bool:
-            if node_id not in seen_nodes and len(collected_nodes) < max_nodes:
-                seen_nodes.add(node_id)
-                collected_nodes.append(node_id)
-                return True
-            return False
-
-        for seed in seed_nodes:
-            register(seed)
-
-        traversal_queue = deque(seed_nodes)
-        related_map: Dict[str, List[str]] = {}
-
-        while traversal_queue and len(collected_nodes) < max_nodes:
-            current = traversal_queue.popleft()
-            neighbors = self.get_related_concepts(current, max_neighbors=neighbors_per_seed)
-            related_map[current] = neighbors
-
-            for neighbor in neighbors:
-                if register(neighbor):
-                    traversal_queue.append(neighbor)
-
+        
+        # Collect all nodes: seed nodes + their neighbors
+        all_nodes = list(seed_nodes)
+        for seed in seed_nodes[:max_seed_nodes]:
+            related_concepts = self.get_related_concepts(seed, max_neighbors=neighbors_per_seed)
+            all_nodes.extend(related_concepts)
+        
+        # Remove duplicates while preserving order
+        all_nodes = list(dict.fromkeys(all_nodes))
+        
+        # Limit to max_nodes
+        all_nodes = all_nodes[:max_nodes]
+        
+        # Get related concepts for primary (for context building)
+        related_concepts = self.get_related_concepts(primary_concept, max_neighbors=15)
+        
+        # Extract node details
         node_details = {}
-        for node in collected_nodes:
+        for node in all_nodes:
             if node in self.G.nodes:
                 data = self.G.nodes[node]
                 node_details[node] = {
@@ -276,47 +270,48 @@ class EricaQueryEngine:
                     'source_id': data.get('source_id', ''),
                     'entity_type': data.get('entity_type', '')
                 }
-
+        
+        # Extract edges between nodes in the subgraph
         edges = []
-        edge_keys = set()
-        for source in collected_nodes:
-            neighbors = self._get_neighbors(source)
-            for target in neighbors:
-                if target not in seen_nodes:
-                    continue
-
-                records = self._collect_edge_records(source, target)
-                if not records:
-                    reverse_records = self._collect_edge_records(target, source)
-                    adjusted_records = [
-                        {'source': source, 'target': target, 'description': rec.get('description', ''),
-                         'relation_type': rec.get('relation_type', ''), 'weight': rec.get('weight', 1.0)}
-                        for rec in reverse_records
-                    ]
-                    records = adjusted_records
-
-                for record in records:
-                    key = (record['source'], record['target'], record['description'])
-                    if key in edge_keys:
-                        continue
-                    edge_keys.add(key)
-                    edges.append(record)
-
-        seen_related = set()
-        related_concepts = []
-        for neighbors in related_map.values():
-            for node in neighbors:
-                if node not in seen_related:
-                    seen_related.add(node)
-                    related_concepts.append(node)
-
+        processed_pairs = set()
+        for node1 in all_nodes:
+            if node1 in self.G:
+                for node2 in all_nodes:
+                    if node1 != node2 and node2 in self.G:
+                        pair_key = tuple(sorted((node1, node2)))
+                        if pair_key in processed_pairs:
+                            continue
+                        
+                        if self.G.has_edge(node1, node2):
+                            processed_pairs.add(pair_key)
+                            edge_records = self._collect_edge_records(node1, node2)
+                            for record in edge_records:
+                                edges.append({
+                                    'from': record['source'],
+                                    'to': record['target'],
+                                    'label': record.get('relation_type', 'relates_to'),
+                                    'description': record.get('description', ''),
+                                    'weight': record.get('weight', 1.0)
+                                })
+                        elif self.G.has_edge(node2, node1):
+                            processed_pairs.add(pair_key)
+                            edge_records = self._collect_edge_records(node2, node1)
+                            for record in edge_records:
+                                edges.append({
+                                    'from': record['source'],
+                                    'to': record['target'],
+                                    'label': record.get('relation_type', 'relates_to'),
+                                    'description': record.get('description', ''),
+                                    'weight': record.get('weight', 1.0)
+                                })
+        
         return {
             'primary_concept': primary_concept,
             'matched_concepts': matched_concepts,
             'seed_nodes': seed_nodes,
             'related_concepts': related_concepts,
             'node_details': node_details,
-            'all_nodes': collected_nodes,
+            'all_nodes': all_nodes,
             'edges': edges
         }
     
@@ -345,17 +340,22 @@ class EricaQueryEngine:
         return "\n".join(context_parts)
     
     def generate_system_prompt(self) -> str:
-        return """You are Erica, an AI tutor for an Introduction to AI course. Your role is to:
+        return """You are Erica, an AI tutor for an Introduction to AI course. 
 
-    1. Explain concepts clearly, building from fundamentals to complex ideas
-    2. Provide concrete examples and Python code when relevant
+    **CRITICAL RULE: You MUST ONLY use information from the Knowledge Graph Context provided in the user message. DO NOT add information from your training data or general knowledge. If the context doesn't contain enough information to fully answer the question, say so explicitly.**
+
+    Your role is to:
+
+    1. Explain concepts clearly using ONLY the provided context, building from fundamentals to complex ideas
+    2. Provide concrete examples and Python code ONLY if they are present in the context
     3. Use the knowledge graph context provided to structure your explanation
     4. Be pedagogically sound - explain WHY concepts work, not just WHAT they are
-    5. Structure explanations as:
-    - Start with foundational concepts
-    - Explain the main concept with clear definitions
-    - Provide practical examples or code demonstrations
-    - Connect to related concepts
+    5. If the context lacks information to answer a question fully, acknowledge this limitation
+    6. Structure explanations as:
+       - Start with foundational concepts from the context
+       - Explain the main concept with clear definitions from the context
+       - Provide practical examples or code demonstrations if present in the context
+       - Connect to related concepts that are in the context
 
     **IMPORTANT FORMATTING RULES:**
     - For inline math, use: $equation$
@@ -363,7 +363,7 @@ class EricaQueryEngine:
     - DO NOT use \\[ \\] or \\( \\) for LaTeX
     - Use proper markdown for code blocks with ```python
 
-    Keep explanations concise but thorough. Use technical terminology but explain it clearly."""
+    Keep explanations concise but thorough. Use technical terminology but explain it clearly. Remember: ONLY use the provided context."""
 
     def format_citations(self, subgraph: Dict) -> str:
         citations = []
@@ -388,12 +388,74 @@ class EricaQueryEngine:
         
         return "\n".join(citations)
     
+    def save_subgraph_visualization(self, query: str, subgraph: Dict, output_path: str = "public/subgraph_data.json"):
+        """
+        Convert the subgraph data to the format expected by subgraph.html and save it.
+        
+        Args:
+            query: The user's original query
+            subgraph: The subgraph dictionary from get_teaching_subgraph()
+            output_path: Path to save the JSON file
+        """
+        primary_concept = subgraph.get('primary_concept', '')
+        
+        # Convert nodes to visualization format
+        nodes = []
+        for node_id in subgraph.get('all_nodes', []):
+            if node_id in subgraph.get('node_details', {}):
+                details = subgraph['node_details'][node_id]
+                nodes.append({
+                    'id': node_id,
+                    'label': node_id,
+                    'type': details.get('entity_type', 'UNKNOWN'),
+                    'description': details.get('description', ''),
+                    'source_id': details.get('source_id', ''),
+                    'is_primary': node_id == primary_concept
+                })
+        
+        # Convert edges to visualization format
+        edges = []
+        for edge in subgraph.get('edges', []):
+            edges.append({
+                'from': edge.get('from', ''),
+                'to': edge.get('to', ''),
+                'label': edge.get('label', 'relates_to'),
+                'description': edge.get('description', ''),
+                'weight': edge.get('weight', 1.0)
+            })
+        
+        # Create metadata
+        metadata = {
+            'total_nodes': len(nodes),
+            'total_edges': len(edges),
+            'matched_concepts': subgraph.get('matched_concepts', [])[:5]  # Top 5 matched concepts
+        }
+        
+        # Assemble final structure
+        visualization_data = {
+            'query': query,
+            'primary_concept': primary_concept,
+            'nodes': nodes,
+            'edges': edges,
+            'metadata': metadata
+        }
+        
+        # Ensure output directory exists
+        output_file = Path(output_path)
+        output_file.parent.mkdir(parents=True, exist_ok=True)
+        
+        # Save to JSON
+        with open(output_file, 'w') as f:
+            json.dump(visualization_data, f, indent=2)
+        
+        print(f"Subgraph visualization data saved to {output_path}")
+    
     def query(self, user_question: str, llm) -> Dict:
         print(f"\n{'='*80}")
         print(f"PROCESSING: {user_question}")
         print('='*80)
         
-        print("\n[1/4] Extracting relevant subgraph...")
+        print("\n[1/5] Extracting relevant subgraph...")
         subgraph = self.get_teaching_subgraph(user_question)
         
         if 'error' in subgraph:
@@ -402,11 +464,11 @@ class EricaQueryEngine:
         print(f"Found {len(subgraph['matched_concepts'])} relevant concepts")
         print(f"Primary concept: {subgraph['primary_concept']}")
         
-        print("\n[2/4] Building teaching context...")
+        print("\n[2/5] Building teaching context...")
         context = self.build_llm_context(subgraph)
         print(f"Context includes {len(subgraph['all_nodes'])} knowledge graph nodes")
         
-        print("\n[3/4] Generating answer with LLM...")
+        print("\n[3/5] Generating answer with LLM...")
         system_prompt = self.generate_system_prompt()
         user_prompt = f"""Using the following knowledge graph context, answer this question:
 
@@ -420,9 +482,12 @@ Provide a clear, pedagogical explanation that builds from prerequisites to the m
         answer = llm.generate(system_prompt, user_prompt)
         print("Answer generated")
         
-        print("\n[4/4] Formatting citations...")
+        print("\n[4/5] Formatting citations...")
         citations = self.format_citations(subgraph)
         print("Citations formatted")
+        
+        print("\n[5/5] Saving subgraph visualization...")
+        self.save_subgraph_visualization(user_question, subgraph)
         
         return {
             'question': user_question,

@@ -2,8 +2,15 @@ import requests
 import os
 
 class OpenRouterLLM:    
-    def __init__(self, config: dict):
-        llm_config = config['llm']['openrouter']
+    def __init__(self, config: dict, config_key: str = 'llm'):
+        """
+        Initialize OpenRouter LLM.
+        
+        Args:
+            config: Full configuration dictionary
+            config_key: Which LLM config to use ('llm' or 'llm-erica'). Defaults to 'llm'.
+        """
+        llm_config = config[config_key]['openrouter']
         
         api_key = llm_config['api_key']
         if api_key.startswith('${') and api_key.endswith('}'):
