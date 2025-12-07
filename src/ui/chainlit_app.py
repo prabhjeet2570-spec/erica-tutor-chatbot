@@ -1,57 +1,138 @@
+"""
+Chainlit UI for Erica AI Tutor
+Integrates M4 Query Engine with GraphRAG
+"""
+
 import chainlit as cl
+from dotenv import load_dotenv
+import yaml
+from pathlib import Path
+import sys
+
+# Add src to path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from query.erica_query_engine import EricaQueryEngine
+from llm.open_router_llm import OpenRouterLLM
+
+# Load environment variables
+load_dotenv()
+
+# Global variables for engine and LLM
+engine = None
+llm = None
+
+def load_config(config_path: str = './config.yaml') -> dict:
+    """Load configuration from YAML file"""
+    with open(config_path, 'r') as f:
+        return yaml.safe_load(f)
 
 @cl.on_chat_start
 async def start():
-    """Called when a new chat session starts."""
-    welcome_message = """👋 Hello! I'm **Erica**, your AI assistant. How can I help you today?
-
-**Quick Access:**
-📊 [**View Knowledge Graph**](http://localhost:8000/public/visualize.html) - Click to explore the interactive knowledge graph
-
-**Tips:**
-- Ask me questions (coming soon!)
-- The graph shows relationships between concepts, technologies, and more
-- Click and drag to pan, scroll to zoom in the graph
-"""
+    """Initialize the chatbot when a session starts"""
+    global engine, llm
     
-    await cl.Message(content=welcome_message).send()
+    # Send welcome message
+    await cl.Message(
+        content="👋 Hello! I'm Erica, your AI tutor for Introduction to AI.\n\n"
+                "I can help explain concepts like:\n"
+                "- Attention mechanisms in transformers\n"
+                "- CLIP and contrastive learning\n"
+                "- Variational autoencoders and ELBO\n"
+                "- And many other AI/ML topics!\n\n"
+                "Ask me anything! 🚀"
+    ).send()
     
-    # Store session information if needed
-    cl.user_session.set("session_id", cl.user_session.get("id"))
-
+    # Initialize engine and LLM if not already done
+    if engine is None or llm is None:
+        try:
+            config = load_config('./config.yaml')
+            
+            # Show loading message
+            loading_msg = cl.Message(content="🔄 Loading knowledge graph...")
+            await loading_msg.send()
+            
+            # Initialize LLM
+            llm = OpenRouterLLM(config)
+            
+            # Initialize query engine
+            graphml_path = Path(config['graphrag']['working_dir']) / 'graph_chunk_entity_relation.graphml'
+            engine = EricaQueryEngine(str(graphml_path))
+            
+            # Update loading message
+            loading_msg.content = "✅ Ready! Ask me anything about AI concepts."
+            await loading_msg.update()
+            
+        except Exception as e:
+            await cl.Message(
+                content=f"❌ Error initializing: {str(e)}\n\n"
+                        "Please check your configuration and try again."
+            ).send()
 
 @cl.on_message
 async def main(message: cl.Message):
-    """
-    Handle incoming messages from the user.
-    For now, this is a simple echo bot. Later we'll connect it to the query system.
-    """
-    user_message = message.content.strip()
+    """Handle incoming messages"""
+    global engine, llm
     
-    # Send a thinking message
-    msg = cl.Message(content="")
-    await msg.send()
+    if engine is None or llm is None:
+        await cl.Message(
+            content="⚠️ System not initialized. Please refresh the page."
+        ).send()
+        return
     
-    # Simulate processing (replace this with actual query system later)
-    response = f"You said: '{user_message}'\n\n"
-    response += "I'm currently in demo mode. Soon I'll be connected to the knowledge graph "
-    response += "to provide you with intelligent responses based on the ingested data!\n\n"
-    response += "📊 [**View Knowledge Graph**](http://localhost:8000/public/visualize.html)"
+    user_question = message.content
     
-    # Update the message with the response
-    msg.content = response
-    await msg.update()
+    # Show thinking message
+    thinking_msg = cl.Message(content="🤔 Searching knowledge graph and generating answer...")
+    await thinking_msg.send()
+    
+    try:
+        # Query the engine (M4 pipeline)
+        result = engine.query(user_question, llm)
+        
+        if 'error' in result:
+            await cl.Message(
+                content=f"❌ Error: {result['error']}\n\n"
+                        "Try rephrasing your question or ask about a different AI concept."
+            ).send()
+            return
+        
+        # Remove thinking message
+        await thinking_msg.remove()
+        
+        # Send the answer
+        await cl.Message(content=result['answer']).send()
+        
+        # Format citations properly
+        kg_nodes = result['subgraph']['all_nodes'][:10]
+        source_ids = sorted(set(
+            details.get('source_id', '') 
+            for details in result['subgraph']['node_details'].values() 
+            if details.get('source_id')
+        ))[:5]
+        
+        citations_text = f"""---
+**📚 Knowledge Graph Nodes Used:** {len(result['subgraph']['all_nodes'])} nodes
 
+{chr(10).join(f"• {node}" for node in kg_nodes)}
+
+---
+**📄 Source References:**
+
+{chr(10).join(f"• {src}" for src in source_ids)}
+"""
+        
+        await cl.Message(content=citations_text).send()
+        
+    except Exception as e:
+        await cl.Message(
+            content=f"❌ Error processing your question: {str(e)}\n\n"
+                    "Please try again or ask a different question."
+        ).send()
 
 @cl.on_chat_end
 async def end():
-    """Called when a chat session ends."""
-    print("Chat session ended")
-
-
-@cl.on_chat_resume
-async def resume(thread: dict):
-    """Called when a chat session is resumed."""
+    """Handle chat session end"""
     await cl.Message(
-        content="Welcome back! Our conversation has been resumed.",
+        content="👋 Thanks for learning with Erica! Come back anytime."
     ).send()
