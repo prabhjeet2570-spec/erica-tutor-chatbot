@@ -124,10 +124,11 @@ We used a **1200 token chunk size** with a **100 token overlap** to maintain con
 
 ### Running the Graph Builder
 
-To build the graph yourself (requires content in the `raw_content` database table):
+To build the graph yourself (requires content in the `raw_content` database table) run the following commands. Once the first finishes we need to run the visualization script which powers the visualize.html file so we can actually view the graph.
 
 ```bash
 python3 scripts/build_graph.py
+python3 scripts/visualize_graph.py
 ```
 
 **Important:** The graph building pipeline appends data to any existing graph in `/erica_graph`. If you want to start fresh, use the reset script to back up and clear the current graph:
