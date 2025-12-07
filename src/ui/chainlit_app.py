@@ -114,7 +114,7 @@ Explore all {3058} nodes in the complete knowledge graph.
 """
         ).send()
 
-        kg_nodes = result['subgraph']['all_nodes'][:10]
+        kg_nodes = result['subgraph']['all_nodes']
         source_ids = sorted(set(
             details.get('source_id', '') 
             for details in result['subgraph']['node_details'].values() 
