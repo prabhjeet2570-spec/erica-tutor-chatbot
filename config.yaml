@@ -46,9 +46,8 @@ graphrag:
   
   # Feature settings
   enable_naive_rag: true
-  entity_extraction_max_gleaning: 0  # CRITICAL: Reduced from 1 to 0 (no re-extraction)
+  entity_extraction_max_gleaning: 0
   
-  # Community detection settings - OPTIMIZED to prevent community explosion
   graph_cluster_algorithm: "leiden"
   max_graph_cluster_size: 20        # Limit max entities per community
   graph_cluster_seed: 0xDEADBEEF    # Deterministic clustering

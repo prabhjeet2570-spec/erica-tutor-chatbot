@@ -107,23 +107,49 @@ Explore all nodes in the complete knowledge graph.
 """
         ).send()
 
-        # Citations
+        # Citations - get readable source references
         kg_nodes = result['subgraph']['all_nodes']
-        source_ids = sorted(set(
+        
+        # Collect chunk IDs from node details
+        chunk_ids = set(
             details.get('source_id', '') 
             for details in result['subgraph']['node_details'].values() 
             if details.get('source_id')
-        ))[:5]
+        )
+        
+        # Resolve chunk IDs to human-readable citations
+        doc_citations = {}
+        for chunk_id in chunk_ids:
+            if chunk_id in engine.chunk_metadata:
+                meta = engine.chunk_metadata[chunk_id]
+                doc_id = meta.get('full_doc_id', chunk_id)
+                if doc_id not in doc_citations:
+                    doc_citations[doc_id] = meta
+        
+        # Format source references
+        if doc_citations:
+            source_refs = []
+            for doc_id, meta in sorted(doc_citations.items())[:5]:
+                title = meta['title']
+                url = meta['url']
+                if url:
+                    source_refs.append(f"• [{title}]({url})")
+                else:
+                    source_refs.append(f"• {title}")
+            source_refs_text = chr(10).join(source_refs)
+        else:
+            # Fallback to chunk IDs
+            source_refs_text = chr(10).join(f"• {src}" for src in sorted(chunk_ids)[:5])
         
         citations_text = f"""---
 **Knowledge Graph Nodes Used:** {len(result['subgraph']['all_nodes'])} nodes
 
-{chr(10).join(f"• {node}" for node in kg_nodes)}
+{chr(10).join(f"• {node}" for node in kg_nodes[:10])}
 
 ---
 **Source References:**
 
-{chr(10).join(f"• {src}" for src in source_ids)}
+{source_refs_text}
 
 [**View Subgraph**](http://localhost:8000/public/subgraph.html)
 """

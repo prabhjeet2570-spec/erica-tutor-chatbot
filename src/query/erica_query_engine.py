@@ -4,6 +4,12 @@ import re
 import json
 from pathlib import Path
 from collections import Counter, deque
+import os
+import sys
+
+# Add parent directory to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from utils.latex_validator import validate_and_fix_latex
 
 LOW_SIGNAL_TOKENS = {
     'ai', 'ml', 'model', 'models', 'agent', 'agents', 'engineering', 'course',
@@ -19,6 +25,89 @@ class EricaQueryEngine:
         self.G = nx.read_graphml(graphml_path)
         print(f"Loaded graph: {self.G.number_of_nodes()} nodes, {self.G.number_of_edges()} edges")
         
+        # Load chunk metadata for citations
+        self.chunk_metadata = self._load_chunk_metadata(graphml_path)
+        print(f"Loaded metadata for {len(self.chunk_metadata)} chunks")
+        
+    def _load_chunk_metadata(self, graphml_path: str) -> Dict[str, Dict[str, str]]:
+        """Load and parse chunk metadata from kv_store files"""
+        working_dir = Path(graphml_path).parent
+        chunks_file = working_dir / "kv_store_text_chunks.json"
+        full_docs_file = working_dir / "kv_store_full_docs.json"
+        
+        if not chunks_file.exists():
+            print(f"Warning: Chunk metadata file not found at {chunks_file}")
+            return {}
+        
+        try:
+            # Load chunks data
+            with open(chunks_file, 'r') as f:
+                chunks_data = json.load(f)
+            
+            # Load full documents data for metadata lookup
+            doc_metadata_cache = {}
+            if full_docs_file.exists():
+                with open(full_docs_file, 'r') as f:
+                    full_docs = json.load(f)
+                
+                # Parse metadata from each full document
+                for doc_id, doc_info in full_docs.items():
+                    content = doc_info.get('content', '')
+                    
+                    # Extract title using regex
+                    title_match = re.search(r'Document Title:\s*(.+?)(?:\n|Source URL:)', content)
+                    title = title_match.group(1).strip() if title_match else "Unknown Document"
+                    
+                    # Extract URL using regex
+                    url_match = re.search(r'Source URL:\s*(.+?)(?:\n|Content Type:)', content)
+                    url = url_match.group(1).strip() if url_match else ""
+                    
+                    # Extract content type
+                    type_match = re.search(r'Content Type:\s*(.+?)(?:\n|$)', content)
+                    content_type = type_match.group(1).strip() if type_match else "unknown"
+                    
+                    doc_metadata_cache[doc_id] = {
+                        'title': title,
+                        'url': url,
+                        'content_type': content_type
+                    }
+            
+            # Map chunk IDs to metadata using full_doc_id
+            metadata = {}
+            for chunk_id, chunk_info in chunks_data.items():
+                full_doc_id = chunk_info.get('full_doc_id', '')
+                
+                if full_doc_id and full_doc_id in doc_metadata_cache:
+                    # Use cached metadata from full document
+                    metadata[chunk_id] = {
+                        **doc_metadata_cache[full_doc_id],
+                        'full_doc_id': full_doc_id
+                    }
+                else:
+                    # Fallback: try to parse from chunk content
+                    content = chunk_info.get('content', '')
+                    title_match = re.search(r'Document Title:\s*(.+?)(?:\n|Source URL:)', content)
+                    title = title_match.group(1).strip() if title_match else "Unknown Document"
+                    
+                    url_match = re.search(r'Source URL:\s*(.+?)(?:\n|Content Type:)', content)
+                    url = url_match.group(1).strip() if url_match else ""
+                    
+                    type_match = re.search(r'Content Type:\s*(.+?)(?:\n|$)', content)
+                    content_type = type_match.group(1).strip() if type_match else "unknown"
+                    
+                    metadata[chunk_id] = {
+                        'title': title,
+                        'url': url,
+                        'content_type': content_type,
+                        'full_doc_id': full_doc_id
+                    }
+            
+            return metadata
+            
+        except Exception as e:
+            print(f"Error loading chunk metadata: {e}")
+            return {}
+    
     def _tokenize(self, text: str) -> List[str]:
         if not text:
             return []
@@ -357,17 +446,35 @@ class EricaQueryEngine:
        - Provide practical examples or code demonstrations if present in the context
        - Connect to related concepts that are in the context
 
-    **IMPORTANT FORMATTING RULES:**
-    - For inline math, use single dollar signs: $equation$
-    - For block/display math equations, use double dollar signs: $$equation$$
-    - NEVER use [ ] or \\[ \\] or \\( \\) for LaTeX - these will not render properly
-    - For multi-line equations, use:
+    **CRITICAL LATEX FORMATTING RULES - FOLLOW EXACTLY:**
+    
+    FOR INLINE MATH (single variables, short expressions):
+    - Use single dollar signs: $x_k$ or $f(x)$ 
+    - Example: "The variable $x_k$ represents the state."
+    
+    FOR SINGLE-LINE DISPLAY EQUATIONS:
+    - Use double dollar signs: $$f(x) = ax^2 + bx + c$$
+    - Example: $$E = mc^2$$
+    
+    FOR MULTI-LINE ALIGNED EQUATIONS (MOST IMPORTANT):
+    - You MUST wrap multi-line equations with \\begin{aligned} and \\end{aligned}
+    - Use double backslash \\\\ for line breaks
+    - Use & for alignment
+    - Format EXACTLY like this:
       $$
       \\begin{aligned}
-      equation1 \\\\
-      equation2
+      x_{k+1} &= F(x_k) + G(x_k)u_k \\\\
+      y_k &= H(x_k) + v_k
       \\end{aligned}
       $$
+    
+    **WHAT TO NEVER DO:**
+    - ❌ NEVER use \\[ \\] or \\( \\) - these break rendering
+    - ❌ NEVER use \\begin{equation} or \\begin{align} - use \\begin{aligned} instead
+    - ❌ NEVER omit \\begin{aligned} for multi-line equations with & or \\\\
+    - ❌ NEVER use single backslash \\ for line breaks - always use \\\\
+    
+    **CODE FORMATTING:**
     - Use proper markdown for code blocks with ```python
 
     Keep explanations concise but thorough. Use technical terminology but explain it clearly. Remember: ONLY use the provided context."""
@@ -384,14 +491,38 @@ class EricaQueryEngine:
         citations.append("\n" + "="*80)
         citations.append("SOURCE REFERENCES:")
         citations.append("="*80)
+        
+        # Collect source IDs (chunk IDs)
         source_ids = set()
         for node, details in subgraph['node_details'].items():
             source_id = details.get('source_id', '')
             if source_id:
                 source_ids.add(source_id)
         
-        for i, source_id in enumerate(sorted(source_ids)[:8], 1): 
-            citations.append(f"{i}. {source_id}")
+        # Resolve chunk IDs to human-readable citations
+        doc_citations = {}  # Map doc_id to metadata to deduplicate by document
+        for chunk_id in source_ids:
+            if chunk_id in self.chunk_metadata:
+                meta = self.chunk_metadata[chunk_id]
+                doc_id = meta.get('full_doc_id', chunk_id)
+                # Store the first occurrence of each document
+                if doc_id not in doc_citations:
+                    doc_citations[doc_id] = meta
+        
+        # Format and display citations
+        if doc_citations:
+            for i, (doc_id, meta) in enumerate(sorted(doc_citations.items())[:8], 1):
+                title = meta['title']
+                url = meta['url']
+                if url:
+                    citations.append(f"{i}. {title}")
+                    citations.append(f"   {url}")
+                else:
+                    citations.append(f"{i}. {title}")
+        else:
+            # Fallback to chunk IDs if metadata not available
+            for i, source_id in enumerate(sorted(source_ids)[:8], 1):
+                citations.append(f"{i}. {source_id}")
         
         return "\n".join(citations)
     
@@ -486,7 +617,10 @@ Knowledge Graph Context:
 
 Provide a clear, pedagogical explanation that builds from prerequisites to the main concept."""
         
-        answer = llm.generate(system_prompt, user_prompt)
+        raw_answer = llm.generate(system_prompt, user_prompt)
+        
+        # Validate and fix LaTeX formatting
+        answer = validate_and_fix_latex(raw_answer, verbose=True)
         
         print("\n[4/5] Formatting citations...")
         citations = self.format_citations(subgraph)
