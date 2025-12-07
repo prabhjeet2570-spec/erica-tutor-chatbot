@@ -1,0 +1,1534 @@
+{
+  "total_docs": 253,
+  "pending": [
+    {
+      "id": 246,
+      "title": "MNIST Manifold \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/vae/introduction/mnist-manifold-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 245,
+      "title": "Object Detection \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/ROS/object-detection/index-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 244,
+      "title": "index.embed \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/ROS/setup/index.embed-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 243,
+      "title": "AI for Robotics \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/robotics",
+      "content_type": "web"
+    },
+    {
+      "id": 242,
+      "title": "Video2Plan: Learning Domain and Problem Representation \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/planning/video-to-plan-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 241,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/object-detection/rcnn/nms_example.ipynb",
+      "content_type": "web"
+    },
+    {
+      "id": 240,
+      "title": "Syllabus \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/cv/syllabus/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 239,
+      "title": "Assignment 1 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/cv-fall-2025/assignment-1.html",
+      "content_type": "web"
+    },
+    {
+      "id": 238,
+      "title": "Assignment 2 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/cv-fall-2025/assignment-2.html",
+      "content_type": "web"
+    },
+    {
+      "id": 237,
+      "title": "Take home Midterm \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/cv-fall-2025/assignment-4.html",
+      "content_type": "web"
+    },
+    {
+      "id": 236,
+      "title": "Computer Using Agent \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/projects/nlp/cua-pdf-reader/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 235,
+      "title": "Assignment 5 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/cv-fall-2025/assignment-5.html",
+      "content_type": "web"
+    },
+    {
+      "id": 234,
+      "title": "Assignment 3 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/cv-fall-2025/assignment-3.html",
+      "content_type": "web"
+    },
+    {
+      "id": 233,
+      "title": "Stable Diffusion - Part 1 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/stable-diffusion/harvard-tutorial/MLFS_Build_Your_StableDiffusion_in_a_Notebook.html",
+      "content_type": "web"
+    },
+    {
+      "id": 232,
+      "title": "Stable Diffusion Tutorial \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/stable-diffusion/harvard-tutorial/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 231,
+      "title": "Variational Autoencoder from Scratch - Torch \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/vae/elbo-optimization/elbo_optimization_torch.html",
+      "content_type": "web"
+    },
+    {
+      "id": 230,
+      "title": "MNIST Manifold \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/vae/introduction/mnist-manifold.html",
+      "content_type": "web"
+    },
+    {
+      "id": 229,
+      "title": "EM for MoG Example \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/generative-modeling/em-gaussian-mixture/em_example_mog.html",
+      "content_type": "web"
+    },
+    {
+      "id": 228,
+      "title": "Variational AutoEncoder - Keras \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/vae/elbo-optimization/vae.html",
+      "content_type": "web"
+    },
+    {
+      "id": 227,
+      "title": "The Expectation - Maximization (EM) Algorithm \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/generative-modeling/em-algorithm/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 226,
+      "title": "Stable Diffusion Playground \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/stable-diffusion/harvard-tutorial/MLFS_StableDiffusion_Playground.html",
+      "content_type": "web"
+    },
+    {
+      "id": 225,
+      "title": "MNIST Manifold \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/vae/introduction/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 224,
+      "title": "VAE Architecture \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/vae/vae-architecture/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 223,
+      "title": "Generative Modeling \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/generative-modeling/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 222,
+      "title": "Stable Diffusion from Scratch \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/stable-diffusion/harvard-tutorial/Diffusion_Model_with_Cross_Attention_(student).html",
+      "content_type": "web"
+    },
+    {
+      "id": 221,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/object-tracking-kalman/soccer.ipynb",
+      "content_type": "web"
+    },
+    {
+      "id": 220,
+      "title": "Assignment 2 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/robotics-fall-2025/assignment-2.html",
+      "content_type": "web"
+    },
+    {
+      "id": 219,
+      "title": "Assignment 1 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/robotics-fall-2025/assignment-1.html",
+      "content_type": "web"
+    },
+    {
+      "id": 218,
+      "title": "Assignment 4 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/robotics-fall-2025/assignment-4.html",
+      "content_type": "web"
+    },
+    {
+      "id": 217,
+      "title": "AI in Robotics \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/introductions/ai-robotics-course-introduction/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 216,
+      "title": "Syllabus \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/robotics/syllabus/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 215,
+      "title": "AI Agents for Robotics \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/projects/robotics/ros-agents/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 214,
+      "title": "Assignment 3 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/robotics-fall-2025/assignment-3.html",
+      "content_type": "web"
+    },
+    {
+      "id": 213,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/dim-reduction/curse-dimensionality.ipynb",
+      "content_type": "web"
+    },
+    {
+      "id": 212,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/logistic-regression/ctr.ipynb",
+      "content_type": "web"
+    },
+    {
+      "id": 211,
+      "title": "AI for Computer Vision \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/cv",
+      "content_type": "web"
+    },
+    {
+      "id": 210,
+      "title": "NMS Example \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/object-detection/rcnn/nms_example-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 209,
+      "title": "Beam-based sensor models \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/sensor-models/beam/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 208,
+      "title": "Zhang\u2019s Camera Calibration Method \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/sensor-models/cameras/zhang-calibration-alg.html",
+      "content_type": "web"
+    },
+    {
+      "id": 207,
+      "title": "Pinhole Camera Model \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/sensor-models/cameras/pinhole-model.html",
+      "content_type": "web"
+    },
+    {
+      "id": 206,
+      "title": "Camera Calibration with OpenCV \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/sensor-models/cameras/camera-calibration.html",
+      "content_type": "web"
+    },
+    {
+      "id": 205,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/cnn-explainers/index-2.ipynb",
+      "content_type": "web"
+    },
+    {
+      "id": 204,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/devenv/index.ipynb",
+      "content_type": "web"
+    },
+    {
+      "id": 203,
+      "title": "Mask R-CNN - Inspect Weights of a Trained Model \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/tf/inspect_weights",
+      "content_type": "web"
+    },
+    {
+      "id": 202,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/lectures/regression/linear-regression/sgd_sinusoidal_dataset.out.ipynb",
+      "content_type": "web"
+    },
+    {
+      "id": 201,
+      "title": "Logical Reasoning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/logical-reasoning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 200,
+      "title": "Introduction to Artificial Intelligence - Online Version \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/ai/online.html",
+      "content_type": "web"
+    },
+    {
+      "id": 199,
+      "title": "Sensor Models \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/sensor-models/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 198,
+      "title": "Deep Learning for Computer Vision \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/cv/course.html",
+      "content_type": "web"
+    },
+    {
+      "id": 197,
+      "title": "Generative Models \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/generative/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 196,
+      "title": "Sports Analytics \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/object-tracking-kalman/soccer-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 195,
+      "title": "AI for Robotics \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/robotics/course.html",
+      "content_type": "web"
+    },
+    {
+      "id": 194,
+      "title": "Forward Search Algorithms \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/global-planning/search/forward-search/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 193,
+      "title": "A* Planner in Python \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/global-planning/search/a-star/a-star.html",
+      "content_type": "web"
+    },
+    {
+      "id": 192,
+      "title": "The A* Algorithm \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/global-planning/search/a-star/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 191,
+      "title": "Global Planning with Search \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/global-planning/search/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 190,
+      "title": "Localization \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rse/hmm-localization/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 189,
+      "title": "Occupancy Grid Mapping \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rse/occupancy-mapping/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 188,
+      "title": "Kalman Filters \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rse/kalman-filters/one-dimensional-kalman-filters.html",
+      "content_type": "web"
+    },
+    {
+      "id": 187,
+      "title": "SLAM: Simultaneous Localization and Mapping \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rse/slam/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 186,
+      "title": "Recursive State Estimation \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rse/recursive-state-estimation/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 185,
+      "title": "Discrete Bayes Filter \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rse/discrete-bayesian-filter/discrete-bayesian-filter.html",
+      "content_type": "web"
+    },
+    {
+      "id": 184,
+      "title": "Simulation - Sparsity in High Dimensions \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/dim-reduction/curse-dimensionality-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 183,
+      "title": "Logistic Regression \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/logistic-regression/ctr-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 182,
+      "title": "Data Preprocessing \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/optimization/whitening/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 181,
+      "title": "Fashion MNIST Case Study \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/dnn/fashion-mnist-case-study.html",
+      "content_type": "web"
+    },
+    {
+      "id": 180,
+      "title": "Backpropagation DNN exercises \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/dnn/backprop-dnn-exercises/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 179,
+      "title": "Introduction to Transfer Learning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/transfer-learning/transfer-learning-introduction.html",
+      "content_type": "web"
+    },
+    {
+      "id": 178,
+      "title": "Introduction to Backpropagation \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/dnn/backprop-intro/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 177,
+      "title": "Backpropagation in Deep Neural Networks \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/dnn/backprop-dnn/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 176,
+      "title": "Covariance and Correlation Matrices \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/optimization/whitening/corr-cov-matrix.html",
+      "content_type": "web"
+    },
+    {
+      "id": 175,
+      "title": "Deep Neural Networks \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/dnn/dnn-intro/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 174,
+      "title": "Transfer Learning for Computer Vision Tutorial \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/transfer-learning/transfer_learning_tutorial.html",
+      "content_type": "web"
+    },
+    {
+      "id": 173,
+      "title": "Regularization in Deep Neural Networks \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/optimization/regularization/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 172,
+      "title": "Vision Transformer (ViT) in PyTorch \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/vision-transformers/vision_transformer_tutorial.html",
+      "content_type": "web"
+    },
+    {
+      "id": 171,
+      "title": "Visual Instruction Tuning - LlaVa \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/VLM/llava/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 170,
+      "title": "BLIP-2 Paper \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/VLM/blip-2/paper.html",
+      "content_type": "web"
+    },
+    {
+      "id": 169,
+      "title": "Contrastive Language-Image Pretraining (CLIP) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/VLM/clip/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 168,
+      "title": "Layer Normalization (LN) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/optimization/layer-normalization/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 167,
+      "title": "BLIP-2 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/VLM/blip-2/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 166,
+      "title": "Batch Normalization \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/optimization/batch-normalization/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 165,
+      "title": "LLaVa Paper \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/VLM/llava/paper.html",
+      "content_type": "web"
+    },
+    {
+      "id": 164,
+      "title": "Vision Transformer Paper \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/vision-transformers/paper.html",
+      "content_type": "web"
+    },
+    {
+      "id": 163,
+      "title": "CLIP Paper \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/VLM/clip/paper.html",
+      "content_type": "web"
+    },
+    {
+      "id": 162,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/object-detection/object-detection-intro/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 161,
+      "title": "Object Detection and Semantic Segmentation Metrics \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/object-detection/detection-metrics/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 160,
+      "title": "Faster RCNN Object Detection \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/object-detection/faster-rcnn/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 159,
+      "title": "You Only Look Once (YOLO) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/object-detection/yolo/introduction.html",
+      "content_type": "web"
+    },
+    {
+      "id": 158,
+      "title": "NMS Example \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/object-detection/rcnn/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 157,
+      "title": "CNN Layers \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/cnn/cnn-layers/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 156,
+      "title": "Introduction to Convolutional Neural Networks \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/cnn/cnn-intro/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 155,
+      "title": "Fast RCNN Object Detection \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/object-detection/fast-rcnn/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 154,
+      "title": "Cameras and Image Processing \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/sensor-models/cameras/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 153,
+      "title": "Feature Extraction via Residual Networks \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/feature-extraction-resnet/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 152,
+      "title": "Visualizing what convnets learn \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/cnn/cnn-example-architectures/visualizing-what-convnets-learn.html",
+      "content_type": "web"
+    },
+    {
+      "id": 151,
+      "title": "Using ConvNets with Small Datasets \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/cnn/cnn-example-architectures/using_convnets_with_small_datasets.html",
+      "content_type": "web"
+    },
+    {
+      "id": 150,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/cnn/cnn-example-architectures/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 149,
+      "title": "index-2 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/cnn-explainers/index-2-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 148,
+      "title": "Motion Planning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/local-planning/motion-planning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 147,
+      "title": "Online Prediction \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/local-planning/prediction/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 146,
+      "title": "Behavioral Planning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/local-planning/behavioral-planning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 145,
+      "title": "mle-gmm-sgd \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/mle/gaussian/mle-gmm-sgd-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 144,
+      "title": "Development Environment Setup \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/devenv/index-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 143,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nmt/rnn-attention-workshop/seq2seq_and_attention.ipynb",
+      "content_type": "web"
+    },
+    {
+      "id": 142,
+      "title": "Introduction to Recurrent Neural Networks (RNN) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rnn/introduction/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 141,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rnn/simple-rnn/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 140,
+      "title": "time_series_using_simple_rnn_lstm \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rnn/time_series_using_simple_rnn_lstm.html",
+      "content_type": "web"
+    },
+    {
+      "id": 139,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/rnn/lstm/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 138,
+      "title": "Key Modeling Advances \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/VLA/advances.html",
+      "content_type": "web"
+    },
+    {
+      "id": 137,
+      "title": "Motion Representations Notebook \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/kinematics/motion-representations/representations.html",
+      "content_type": "web"
+    },
+    {
+      "id": 136,
+      "title": "Configuration Space Topology \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/kinematics/configuration-space/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 135,
+      "title": "Wheeled robots - study \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/kinematics/wheeled-robots/lynch.html",
+      "content_type": "web"
+    },
+    {
+      "id": 134,
+      "title": "Rigid-body Motions \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/kinematics/motion-representations/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 133,
+      "title": "Rigid-body motions - study \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/kinematics/motion-representations/lynch.html",
+      "content_type": "web"
+    },
+    {
+      "id": 132,
+      "title": "Configuration-space - study \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/kinematics/configuration-space/lynch.html",
+      "content_type": "web"
+    },
+    {
+      "id": 131,
+      "title": "Wheeled Robot Models \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/kinematics/wheeled-robots/wheeled-robot-models.html",
+      "content_type": "web"
+    },
+    {
+      "id": 130,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/sports-analytics/basketball/index-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 129,
+      "title": "Mask R-CNN Demo \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/tf/demo.html",
+      "content_type": "web"
+    },
+    {
+      "id": 128,
+      "title": "Word2Vec from scratch \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nlp-introduction/word2vec/word2vec_from_scratch.html",
+      "content_type": "web"
+    },
+    {
+      "id": 127,
+      "title": "Finetuning Language Models for Text Classification - Patent Dataset \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/finetuning/patents/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 126,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/language-models/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 125,
+      "title": "Policy Gradient Algorithms - REINFORCE \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 124,
+      "title": "Mask R-CNN: A detailed guide with Detectron2: \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_detectron.html",
+      "content_type": "web"
+    },
+    {
+      "id": 123,
+      "title": "Applying the Bellman Optimality Backup \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/mdp-workshop/recycling-robot/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 122,
+      "title": "RNN Language Models \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/language-models/rnn-language-model/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 121,
+      "title": "Markov Decision Processes \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 120,
+      "title": "Multilayer Perceptron (MLP) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/transformers/mlp.html",
+      "content_type": "web"
+    },
+    {
+      "id": 119,
+      "title": "Value Iteration Gridworld \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/value-iteration-gridworld.html",
+      "content_type": "web"
+    },
+    {
+      "id": 118,
+      "title": "Positional Embeddings \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/transformers/positional_embeddings.html",
+      "content_type": "web"
+    },
+    {
+      "id": 117,
+      "title": "Introduction to MDP \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/mdp-intro/mdp_intro.html",
+      "content_type": "web"
+    },
+    {
+      "id": 116,
+      "title": "Mask R-CNN Semantic Segmentation \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 115,
+      "title": "Text Tokenization \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nlp-introduction/tokenization/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 114,
+      "title": "Reinforcement Learning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 113,
+      "title": "Manufacrturing Robot Planning in PDDL \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/task-planning/pddl/manufacturing/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 112,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nmt/rnn-nmt-attention/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 111,
+      "title": "POMDP Example \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/mdp-workshop/pomdp-example/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 110,
+      "title": "Policy Improvement (Control) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/policy-improvement/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 109,
+      "title": "MC vs. TD(0) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/prediction/td-vs-mc-mrp.html",
+      "content_type": "web"
+    },
+    {
+      "id": 108,
+      "title": "Finding optimal policies in Gridworld \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/mdp-workshop/fomdp-example/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 107,
+      "title": "Logistics Planning in PDDL \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/task-planning/pddl/logistics/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 106,
+      "title": "Introduction to MDP \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/mdp-intro/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 105,
+      "title": "Planning Domain Definition Language (PDDL) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/task-planning/pddl/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 104,
+      "title": "multihead-self-attention \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/transformers/multihead-self-attention.html",
+      "content_type": "web"
+    },
+    {
+      "id": 103,
+      "title": "LSTM Language Model from scratch \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/language-models/lstm-language-model/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 102,
+      "title": "Value Iteration \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 101,
+      "title": "Mask R-CNN - Inspect Trained Model \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/tf/inspect_model.html",
+      "content_type": "web"
+    },
+    {
+      "id": 100,
+      "title": "Example of Q(s,a) Prediction \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/prediction/prediction-example.html",
+      "content_type": "web"
+    },
+    {
+      "id": 99,
+      "title": "transformers-intro \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/transformers/transformers-intro.html",
+      "content_type": "web"
+    },
+    {
+      "id": 98,
+      "title": "singlehead-self-attention \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/transformers/singlehead-self-attention.html",
+      "content_type": "web"
+    },
+    {
+      "id": 97,
+      "title": "The SARSA Algorithm \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/model-free-control/sarsa/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 96,
+      "title": "Bellman Expectation Backup \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/bellman-expectation-backup/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 95,
+      "title": "Generalized Policy Iteration \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/model-free-control/generalized-policy-iteration/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 94,
+      "title": "Recycling Robot: Value Iteration to Estimate q^* \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/recycling_robot_qstar_value_iteration_fixed.html",
+      "content_type": "web"
+    },
+    {
+      "id": 93,
+      "title": "Value vs Policy Iteration for a trivial two state MDP \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/dynamic-programming-algorithms/value-vs-policy-iteration.html",
+      "content_type": "web"
+    },
+    {
+      "id": 92,
+      "title": "Character-level recurrent sequence-to-sequence model \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nmt/rnn-nmt-workshop/lstm_seq2seq.html",
+      "content_type": "web"
+    },
+    {
+      "id": 91,
+      "title": "Monte-Carlo Prediction \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/prediction/monte-carlo.html",
+      "content_type": "web"
+    },
+    {
+      "id": 90,
+      "title": "\\epsilon-greedy Monte-Carlo (MC) Control \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/model-free-control/greedy-monte-carlo/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 89,
+      "title": "The BLEU Score \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nmt/nmt-metrics/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 88,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nmt/nmt-intro/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 87,
+      "title": "Task Planning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/task-planning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 86,
+      "title": "Cleaning Robot - Stochastic MDP \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/mdp-workshop/cleaning-robot/stochastic_mdp.html",
+      "content_type": "web"
+    },
+    {
+      "id": 85,
+      "title": "fixme \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/task-planning/pddl/blocksworld/fixme.html",
+      "content_type": "web"
+    },
+    {
+      "id": 84,
+      "title": "Mask R-CNN - Inspect Training Data \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/tf/inspect_data.html",
+      "content_type": "web"
+    },
+    {
+      "id": 83,
+      "title": "LLM Inference \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/language-models/inference/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 82,
+      "title": "The Unified Planning Library \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/planning/task-planning/pddl/blocksworld/up_blocksworld_demo.html",
+      "content_type": "web"
+    },
+    {
+      "id": 81,
+      "title": "SARSA Gridworld Example \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/model-free-control/sarsa/gridworld/sarsa_gridworld.html",
+      "content_type": "web"
+    },
+    {
+      "id": 80,
+      "title": "Scaling \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/transformers/scaling.html",
+      "content_type": "web"
+    },
+    {
+      "id": 79,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nlp-introduction/nlp-pipelines/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 78,
+      "title": "Understanding the Division by \u221ad in the Attention Mechanism \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/transformers/attention_scaling_explained.html",
+      "content_type": "web"
+    },
+    {
+      "id": 77,
+      "title": "LLM inference at scale with TGI \u2013 Auto\u2011converter \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/transformers/convert_adyen_tgi_article.html",
+      "content_type": "web"
+    },
+    {
+      "id": 76,
+      "title": "Temporal Difference (TD) Prediction \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/prediction/temporal-difference.html",
+      "content_type": "web"
+    },
+    {
+      "id": 75,
+      "title": "Logical Reasoning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/logical-reasoning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 74,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 73,
+      "title": "Bellman Optimality Backup \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/bellman-optimality-backup/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 72,
+      "title": "Detectron2 Beginner\u2019s Tutorial \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/pytorch/detectron_tutorial.html",
+      "content_type": "web"
+    },
+    {
+      "id": 71,
+      "title": "Mask R-CNN - Inspect Weights of a Trained Model \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/tf/inspect_weights.html",
+      "content_type": "web"
+    },
+    {
+      "id": 70,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/scene-understanding-intro/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 69,
+      "title": "CNN Language Model \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/language-models/cnn-language-model/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 68,
+      "title": "Policy Iteration \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/dynamic-programming-algorithms/policy-iteration/policy_iteration.html",
+      "content_type": "web"
+    },
+    {
+      "id": 67,
+      "title": "Policy Evaluation (Prediction) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/policy-evaluation/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 66,
+      "title": "MaskRCNN Inference \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_torchvision_inference.html",
+      "content_type": "web"
+    },
+    {
+      "id": 65,
+      "title": "Example of an RNN Language Model \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/language-models/simple-rnn-language-model/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 64,
+      "title": "The Annotated Transformer \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/transformers/annotated_transformer.html",
+      "content_type": "web"
+    },
+    {
+      "id": 63,
+      "title": "Cleaning Robot - Deterministic MDP \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/mdp-workshop/cleaning-robot/deterministic_mdp.html",
+      "content_type": "web"
+    },
+    {
+      "id": 62,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/scene-understanding/semantic-segmentation/unet/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 61,
+      "title": "Policy Gradient - Pong Game \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/reinforcement-learning/policy-based-algorithms/policy-gradient/policy-gradient-pong-game.html",
+      "content_type": "web"
+    },
+    {
+      "id": 60,
+      "title": "aima \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/policy-evaluation/aima.html",
+      "content_type": "web"
+    },
+    {
+      "id": 59,
+      "title": "Jack\u2019s Car Rental \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/mdp-workshop/car-rental/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 58,
+      "title": "Policy Iteration \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/dynamic-programming-algorithms/policy-iteration/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 57,
+      "title": "Word2Vec Embeddings \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nlp-introduction/word2vec/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 56,
+      "title": "Policy Iteration Gridworld \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/dynamic-programming-algorithms/policy-iteration/policy-iteration-gridworld.html",
+      "content_type": "web"
+    },
+    {
+      "id": 55,
+      "title": "Word2Vec Tensorflow Tutorial \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/nlp-introduction/word2vec/word2vec_tensorflow_tutorial.html",
+      "content_type": "web"
+    },
+    {
+      "id": 54,
+      "title": "Optimal Capacity Control \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/mdp/mdp-workshop/yield-management-capacity-control/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 53,
+      "title": "Courses \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses.html",
+      "content_type": "web"
+    },
+    {
+      "id": 52,
+      "title": "Language Models Workshop \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/nlp/language-models/change-me.html",
+      "content_type": "web"
+    },
+    {
+      "id": 51,
+      "title": "Maximum Likelihood Estimation of a marginal model \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/optimization/maximum-likelihood/marginal_maximum_likelihood.html",
+      "content_type": "web"
+    },
+    {
+      "id": 50,
+      "title": "The Learning Problem \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/learning-problem/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 49,
+      "title": "Linear Regression \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/regression/linear-regression/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 48,
+      "title": "Empirical Risk Minimization \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/empirical-risk/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 47,
+      "title": "SGD Example for Linear Regression \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/regression/linear-regression/sgd_sinusoidal_dataset.html",
+      "content_type": "web"
+    },
+    {
+      "id": 46,
+      "title": "Maximum Likelihood (ML) Estimation of conditional models \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/optimization/maximum-likelihood/conditional_maximum_likelihood.html",
+      "content_type": "web"
+    },
+    {
+      "id": 45,
+      "title": "Introduction to Classification \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/classification/classification-intro/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 44,
+      "title": "Entropy \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/entropy/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 43,
+      "title": "Optimization Algorithms \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/optimization/sgd/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 42,
+      "title": "Logistic Regression \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/classification/logistic-regression/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 41,
+      "title": "Maximum Likelihood Estimation of Gaussian Parameters \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/optimization/maximum-likelihood/mle-gaussian-parameters.html",
+      "content_type": "web"
+    },
+    {
+      "id": 40,
+      "title": "Learn Python \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/python/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 39,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/ml-math/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 38,
+      "title": "Automated Reasoning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/logical-reasoning/automated-reasoning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 37,
+      "title": "Task Planning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/task-planning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 36,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/ml-math/linear-algebra/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 35,
+      "title": "Introduction to Artificial Intelligence \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/ai/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 34,
+      "title": "AI for Computer Vision \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/cv/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 33,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/logical-reasoning/logical-inference/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 32,
+      "title": "Assignment 3 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/ai-fall-2025/assignment-3.html",
+      "content_type": "web"
+    },
+    {
+      "id": 31,
+      "title": "AI for Robotics \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/robotics/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 30,
+      "title": "Global Planning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/global-planning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 29,
+      "title": "Reinforcement Learning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/rl/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 28,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/logical-reasoning/logical-agents/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 27,
+      "title": "State Estimation \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/state-estimation/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 26,
+      "title": "Introducing Erica - Your AI Tutor \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/projects/nlp/ai-tutor/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 25,
+      "title": "Assignment 1 (undergrad) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/ai-fall-2025/assignment-1-undergrad.html",
+      "content_type": "web"
+    },
+    {
+      "id": 24,
+      "title": "Training Deep Neural Networks \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/dnn/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 23,
+      "title": "Your Programming Environment \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/resources/environment/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 22,
+      "title": "Multimodal Reasoning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/multimodal/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 21,
+      "title": "Syllabus \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/ai/syllabus/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 20,
+      "title": "Markov Decision Processes \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/mdp/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 19,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/logical-reasoning/propositional-logic/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 18,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/ml-math/probability/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 16,
+      "title": "2D Perception \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/2d-perception/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 15,
+      "title": "Assignment 2 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/ai-fall-2025/assignment-2.html",
+      "content_type": "web"
+    },
+    {
+      "id": 14,
+      "title": "AI Agents \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/introductions/agents/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 13,
+      "title": "Local Planning \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/local-planning/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 12,
+      "title": "Assignment 1 (grad) \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/ai-fall-2025/assignment-1-grad.html",
+      "content_type": "web"
+    },
+    {
+      "id": 11,
+      "title": "Foundations \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/foundations/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 10,
+      "title": "Large Language Models \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/llm/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 9,
+      "title": "Vision Language Action Agents \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/vla/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 8,
+      "title": "Kinematics \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/book/kinematics/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 7,
+      "title": "Assignment 4 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/main/ai-fall-2025/assignment-4.html",
+      "content_type": "web"
+    },
+    {
+      "id": 6,
+      "title": "Back2classroom \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 5,
+      "title": "assignment-submission \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/resources/environment/assignment-submission.html",
+      "content_type": "web"
+    },
+    {
+      "id": 4,
+      "title": "Rules, rule the world \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/introductions/ai-course-introduction/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 3,
+      "title": "Pantelis Monogioudis, Ph.D \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/about.html",
+      "content_type": "web"
+    },
+    {
+      "id": 2,
+      "title": "index \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/lectures/ml-math/calculus/index.html",
+      "content_type": "web"
+    },
+    {
+      "id": 1,
+      "title": "Introduction to Artificial Intelligence \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/courses/ai/in-person.html",
+      "content_type": "web"
+    }
+  ],
+  "processed": [
+    {
+      "id": 250,
+      "title": "Getting to know the Torchvision library \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/pytorch/torchvision-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 249,
+      "title": "explaining-anomalies-part-1 \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/anomaly/mvtec-ad/explaining-anomalies-part-1-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 248,
+      "title": "Camera Calibration \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/camera-calibration/index-preview.html",
+      "content_type": "web"
+    },
+    {
+      "id": 247,
+      "title": "Car Dent Segmentation \u2013 Engineering AI Agents",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/detection-segmentation/car-dent-segmentation-preview.html",
+      "content_type": "web"
+    }
+  ],
+  "failed": [],
+  "skipped": [
+    {
+      "id": 255,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/pytorch/torchvision.ipynb",
+      "content_type": "web",
+      "reason": "Jupyter notebook file"
+    },
+    {
+      "id": 254,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/camera-calibration/index.ipynb",
+      "content_type": "web",
+      "reason": "Jupyter notebook file"
+    },
+    {
+      "id": 253,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/detection-segmentation/car-dent-segmentation.ipynb",
+      "content_type": "web",
+      "reason": "Jupyter notebook file"
+    },
+    {
+      "id": 251,
+      "title": "",
+      "url": "https://pantelis.github.io/aiml-common/assignments/topics/planning/video-to-plan.ipynb",
+      "content_type": "web",
+      "reason": "Jupyter notebook file"
+    }
+  ],
+  "created_at": "2025-12-07T11:55:22.097314",
+  "last_updated": "2025-12-07T11:55:25.470163"
+}

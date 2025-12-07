@@ -101,6 +101,18 @@ def parse_args() -> argparse.Namespace:
         help="Only show graph statistics, don't build",
     )
     
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from existing progress file (if it exists)",
+    )
+    
+    parser.add_argument(
+        "--fresh-start",
+        action="store_true",
+        help="Start fresh, ignoring any existing progress file",
+    )
+    
     return parser.parse_args()
 
 
@@ -142,7 +154,9 @@ async def async_main() -> None:
         stats = await builder.build_graph_from_database(
             content_types=args.content_types,
             limit=args.limit,
-            batch_size=args.batch_size
+            batch_size=args.batch_size,
+            resume=args.resume,
+            fresh_start=args.fresh_start
         )
         
         # Display results

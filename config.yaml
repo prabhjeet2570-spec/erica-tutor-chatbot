@@ -27,8 +27,8 @@ graphrag:
   working_dir: "./erica_graph"
   
   # Model settings
-  best_model_max_async: 2
-  cheap_model_max_async: 2
+  best_model_max_async: 4
+  cheap_model_max_async: 4
   best_model_max_token_size: 8192
   cheap_model_max_token_size: 4096
   
@@ -38,7 +38,12 @@ graphrag:
   
   # Feature settings
   enable_naive_rag: true
-  entity_extraction_max_gleaning: 1
+  entity_extraction_max_gleaning: 0  # CRITICAL: Reduced from 1 to 0 (no re-extraction)
+  
+  # Community detection settings - OPTIMIZED to prevent community explosion
+  graph_cluster_algorithm: "leiden"
+  max_graph_cluster_size: 20        # Limit max entities per community
+  graph_cluster_seed: 0xDEADBEEF    # Deterministic clustering
 
 # ============================================================================
 # Embedding Configuration (OpenRouter)
@@ -71,4 +76,4 @@ scraper:
   request_timeout: 30
   retry_attempts: 3
   rate_limit_delay: 1.0
-  user_agent: "EricaBot/1.0 (AI Course Tutor; +https://github.com/yourusername/erica)"
+  user_agent: "EricaBot/1.0 (AI Course Tutor)"

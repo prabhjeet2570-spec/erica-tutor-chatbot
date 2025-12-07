@@ -121,3 +121,6 @@ scraped_content/
 *.bak
 *.backup
 *~
+
+
+erica_graph_backup*/
