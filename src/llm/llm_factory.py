@@ -13,14 +13,12 @@ CompletionFunc = Callable[..., asyncio.Future]
 
 
 def load_config(config_path: str = "config.yaml") -> Dict[str, Any]:
-    """Load YAML configuration and expand ${VAR_NAME} entries."""
     with open(config_path, "r", encoding="utf-8") as handle:
         config = yaml.safe_load(handle)
     return _substitute_env_vars(config)
 
 
 def _substitute_env_vars(config: Any) -> Any:
-    """Recursively substitute environment variables in dictionaries/lists."""
     if isinstance(config, dict):
         return {k: _substitute_env_vars(v) for k, v in config.items()}
     if isinstance(config, list):
@@ -31,15 +29,6 @@ def _substitute_env_vars(config: Any) -> Any:
 
 
 def create_llm_func(config: Dict[str, Any]) -> Callable:
-    """
-    Create an async completion function using OpenRouter.
-    
-    Args:
-        config: Configuration dictionary containing llm.openrouter settings
-        
-    Returns:
-        Async completion function compatible with nano-graphrag
-    """
     openrouter_config = config["llm"]["openrouter"]
     llm_params = config.get("llm_params", {})
     
@@ -64,7 +53,6 @@ def create_llm_func(config: Dict[str, Any]) -> Callable:
         history_messages: Optional[MessageList] = None,
         **kwargs: Any,
     ) -> str:
-        """Complete a prompt using OpenRouter."""
         history = history_messages or []
         params = {**llm_params, **kwargs}
         messages: MessageList = []

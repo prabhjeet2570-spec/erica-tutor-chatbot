@@ -20,9 +20,7 @@ class OpenRouterLLM:
         
         print(f"Using OpenRouter with model: {self.model}")
     
-    def generate(self, system_prompt: str, user_prompt: str) -> str:
-        """Generate response using OpenRouter API"""
-        
+    def generate(self, system_prompt: str, user_prompt: str) -> str:        
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json"

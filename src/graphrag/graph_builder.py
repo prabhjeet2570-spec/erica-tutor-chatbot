@@ -10,7 +10,7 @@ import yaml
 from nano_graphrag import GraphRAG, QueryParam
 
 from src.storage.database import Database, RawContentStorage
-from src.graphrag.prompts import prompt  # Import custom prompts
+from src.graphrag.prompts import prompt
 
 from dotenv import load_dotenv
 
@@ -28,11 +28,9 @@ class GraphBuilder:
         self.working_dir = working_dir or self.config['graphrag']['working_dir']
         Path(self.working_dir).mkdir(parents=True, exist_ok=True)
         
-        # Initialize database connection for reading raw content
         self.db = Database(self.config['database'])
         self.raw_storage = RawContentStorage(self.db)
         
-        # GraphRAG instance (will be initialized in async init)
         self.rag: Optional[GraphRAG] = None
         self._initialized = False
     
@@ -61,19 +59,14 @@ class GraphBuilder:
         await self.db.connect()
         logger.info("Database connected")
         
-        # Initialize nano-graphrag with custom prompts
-        # The custom prompts from prompts.py are already loaded via the import
         self.rag = GraphRAG(
             working_dir=self.working_dir,
             
-            # Enable naive RAG for simpler queries
             enable_naive_rag=self.config['graphrag'].get('enable_naive_rag', True),
             
-            # Chunking configuration - OPTIMIZED
             chunk_token_size=self.config['graphrag'].get('chunk_size', 2400),
             chunk_overlap_token_size=self.config['graphrag'].get('chunk_overlap', 200),
             
-            # LLM configuration - OPTIMIZED for better concurrency
             best_model_func=self._get_llm_func(),
             best_model_max_token_size=self.config['graphrag'].get('best_model_max_token_size', 8192),
             best_model_max_async=self.config['graphrag'].get('best_model_max_async', 4),
@@ -82,14 +75,11 @@ class GraphBuilder:
             cheap_model_max_token_size=self.config['graphrag'].get('cheap_model_max_token_size', 4096),
             cheap_model_max_async=self.config['graphrag'].get('cheap_model_max_async', 4),
             
-            # Embedding configuration
             embedding_func=self._get_embedding_func(),
             embedding_batch_num=self.config['embedding'].get('batch_size', 32),
             
-            # Entity extraction configuration - CRITICAL OPTIMIZATION
             entity_extract_max_gleaning=self.config['graphrag'].get('entity_extraction_max_gleaning', 0),
             
-            # Community detection configuration - PREVENTS COMMUNITY EXPLOSION
             graph_cluster_algorithm=self.config['graphrag'].get('graph_cluster_algorithm', 'leiden'),
             max_graph_cluster_size=self.config['graphrag'].get('max_graph_cluster_size', 20),
             graph_cluster_seed=self.config['graphrag'].get('graph_cluster_seed', 0xDEADBEEF),
@@ -101,13 +91,12 @@ class GraphBuilder:
     def _get_llm_func(self):
         from openai import AsyncOpenAI
         
-        # Create OpenAI client configured for OpenRouter with proper headers
         client = AsyncOpenAI(
             api_key=self.config['llm']['openrouter']['api_key'],
             base_url=self.config['llm']['openrouter']['base_url'],
             default_headers={
-                "HTTP-Referer": "https://github.com/erica-ai-tutor",  # Optional but recommended
-                "X-Title": "Erica AI Tutor"  # Optional but recommended
+                "HTTP-Referer": "https://github.com/erica-ai-tutor",
+                "X-Title": "Erica AI Tutor" 
             }
         )
         
@@ -117,22 +106,17 @@ class GraphBuilder:
             history_messages=[],
             **kwargs
         ) -> str:
-            # Build messages list
             messages = []
             if system_prompt:
                 messages.append({"role": "system", "content": system_prompt})
             
-            # Add history messages
             messages.extend(history_messages)
             
-            # Add current prompt
             messages.append({"role": "user", "content": prompt})
             
-            # Filter out nano-graphrag internal parameters that shouldn't be passed to OpenAI
             openai_kwargs = {k: v for k, v in kwargs.items() 
                            if k not in ['hashing_kv', 'mode', 'keyword_extraction']}
             
-            # Call OpenAI API through OpenRouter
             response = await client.chat.completions.create(
                 model=self.config['llm']['openrouter']['model'],
                 messages=messages,
@@ -152,7 +136,6 @@ class GraphBuilder:
         model = self.config['embedding']['model']
         embedding_dim = self.config['embedding']['dimension']
         
-        # Create OpenAI client configured for OpenRouter
         client = AsyncOpenAI(
             api_key=api_key,
             base_url=base_url
@@ -171,18 +154,15 @@ class GraphBuilder:
         )(embedding_func)
     
     def _get_progress_file_path(self) -> Path:
-        """Get the path to the progress tracking file"""
         return Path(self.working_dir) / "build_progress.json"
     
     def _save_progress(self, progress_data: Dict[str, Any]) -> None:
-        """Save progress to JSON file"""
         progress_file = self._get_progress_file_path()
         with open(progress_file, 'w') as f:
             json.dump(progress_data, f, indent=2)
         logger.debug(f"Progress saved to {progress_file}")
     
     def _load_progress(self) -> Optional[Dict[str, Any]]:
-        """Load progress from JSON file if it exists"""
         progress_file = self._get_progress_file_path()
         if progress_file.exists():
             with open(progress_file, 'r') as f:
@@ -190,7 +170,6 @@ class GraphBuilder:
         return None
     
     def _initialize_progress(self, all_content: List[Dict[str, Any]]) -> Dict[str, Any]:
-        """Initialize progress tracking with all documents"""
         progress = {
             'total_docs': len(all_content),
             'pending': [
@@ -213,14 +192,12 @@ class GraphBuilder:
         return progress
     
     def _mark_document_processed(self, progress: Dict[str, Any], doc_info: Dict[str, Any]) -> None:
-        """Mark a document as processed and remove from pending"""
         progress['pending'] = [d for d in progress['pending'] if d['id'] != doc_info['id']]
         progress['processed'].append(doc_info)
         progress['last_updated'] = datetime.now().isoformat()
         self._save_progress(progress)
     
     def _mark_document_failed(self, progress: Dict[str, Any], doc_info: Dict[str, Any], error: str) -> None:
-        """Mark a document as failed and remove from pending"""
         progress['pending'] = [d for d in progress['pending'] if d['id'] != doc_info['id']]
         doc_info['error'] = error
         progress['failed'].append(doc_info)
@@ -228,7 +205,6 @@ class GraphBuilder:
         self._save_progress(progress)
     
     def _mark_document_skipped(self, progress: Dict[str, Any], doc_info: Dict[str, Any], reason: str) -> None:
-        """Mark a document as skipped and remove from pending"""
         progress['pending'] = [d for d in progress['pending'] if d['id'] != doc_info['id']]
         doc_info['reason'] = reason
         progress['skipped'].append(doc_info)
@@ -244,20 +220,6 @@ class GraphBuilder:
         resume: bool = False,
         fresh_start: bool = False
     ) -> Dict[str, Any]:
-        """
-            Build knowledge graph from raw content stored in PostgreSQL
-            
-            The custom prompts (concept_extraction, relationship_extraction, etc.)
-            defined in prompts.py will be used by nano-graphrag to extract:
-            - Concepts with difficulty levels, aliases, and definitions
-            - Resources (PDFs, videos, web pages, slides)
-            - Examples (worked examples, code snippets)
-            - Relationships (prereq_of, explains, exemplifies, near_transfer)
-            
-            Args:
-                resume: If True, resume from existing progress file
-                fresh_start: If True, ignore existing progress and start fresh
-        """
    
         if not self._initialized:
             await self.initialize()
@@ -266,7 +228,6 @@ class GraphBuilder:
         logger.info("Starting GraphRAG build from PostgreSQL raw_content...")
         logger.info("=" * 80)
         
-        # Handle progress tracking
         progress_file = self._get_progress_file_path()
         existing_progress = self._load_progress()
         
@@ -275,7 +236,6 @@ class GraphBuilder:
             progress_file.unlink()
             existing_progress = None
         
-        # Fetch raw content from database
         if content_types:
             all_content = []
             for content_type in content_types:
@@ -295,7 +255,6 @@ class GraphBuilder:
                 'skipped': 0
             }
         
-        # Initialize or load progress
         if resume and existing_progress:
             logger.info(f"Resuming from previous progress:")
             logger.info(f"  Already processed: {len(existing_progress['processed'])}")
@@ -304,13 +263,11 @@ class GraphBuilder:
             logger.info(f"  Remaining: {len(existing_progress['pending'])}")
             progress = existing_progress
             
-            # Filter all_content to only include pending documents
             pending_ids = {doc['id'] for doc in progress['pending']}
             all_content = [doc for doc in all_content if doc.get('id') in pending_ids]
         else:
             progress = self._initialize_progress(all_content)
         
-        # Initialize statistics
         stats = {
             'total_docs': progress['total_docs'],
             'processed': len(progress['processed']),
@@ -319,7 +276,6 @@ class GraphBuilder:
             'start_time': datetime.now()
         }
         
-        # Process documents in batches
         for idx, content_doc in enumerate(all_content, 1):
             doc_info = {
                 'id': content_doc.get('id'),
@@ -329,12 +285,10 @@ class GraphBuilder:
             }
             
             try:
-                # Extract text content
                 text = content_doc.get('raw_content', '')
                 title = doc_info['title']
                 url = doc_info['url']
                 
-                # Skip .ipynb files
                 if url.endswith('.ipynb'):
                     logger.info(f"[{idx}/{len(all_content)}] Skipping .ipynb file: {url}")
                     self._mark_document_skipped(progress, doc_info, "Jupyter notebook file")
@@ -343,7 +297,6 @@ class GraphBuilder:
                 
                 content_type = doc_info['content_type']
                 
-                # Skip empty documents
                 if not text or not text.strip():
                     logger.warning(f"[{idx}/{len(all_content)}] Skipping empty document: {title}")
                     self._mark_document_skipped(progress, doc_info, "Empty content")
@@ -354,7 +307,6 @@ class GraphBuilder:
                 logger.info(f"  Type: {content_type} | URL: {url}")
                 logger.info(f"  Content length: {len(text)} chars")
                 
-                # Add metadata to help with context
                 text_with_metadata = f"""
                     Document Title: {title}
                     Source URL: {url}
@@ -362,29 +314,20 @@ class GraphBuilder:
                     {text}
                 """
                 
-                # Insert into GraphRAG - this will:
-                # 1. Chunk the text
-                # 2. Extract concepts, resources, examples using concept_extraction prompt
-                # 3. Extract relationships using relationship_extraction prompt
-                # 4. Build entity graph
-                # 5. Create community summaries using concept_cluster_report prompt
                 try:
                     await self.rag.ainsert(text_with_metadata)
                     self._mark_document_processed(progress, doc_info)
                     stats['processed'] += 1
                     logger.info(f"  ✓ Successfully processed: {title}")
                 except Exception as insert_error:
-                    # Handle EmptyNetworkError and other insertion errors
                     error_name = type(insert_error).__name__
                     if 'EmptyNetworkError' in error_name or 'empty' in str(insert_error).lower():
                         logger.warning(f"  ⚠ No entities extracted from: {title} (content too sparse or no valid concepts)")
                         self._mark_document_skipped(progress, doc_info, "No entities extracted")
                         stats['skipped'] += 1
                     else:
-                        # Re-raise other errors to be caught by outer handler
                         raise
                 
-                # Small delay to avoid overwhelming the LLM API
                 if idx % batch_size == 0:
                     logger.info(f"Completed batch. Progress: {stats['processed']}/{progress['total_docs']}")
                     await asyncio.sleep(1)
@@ -443,8 +386,6 @@ class GraphBuilder:
             await self.initialize()
         
         try:
-            # Access nano-graphrag's internal storage to get statistics
-            # The graph data is stored in the working_dir
             working_path = Path(self.working_dir)
             
             stats = {
@@ -452,7 +393,6 @@ class GraphBuilder:
                 'storage_exists': working_path.exists(),
             }
             
-            # Check for various storage files
             storage_files = [
                 'text_chunks.json',
                 'entities.json', 
@@ -478,10 +418,6 @@ class GraphBuilder:
         if not self._initialized:
             await self.initialize()
         
-        # Nano-graphrag stores the graph in working_dir
-        # The graph is already in GraphML format at:
-        # {working_dir}/graph_chunk_entity_relation.graphml
-        
         working_path = Path(self.working_dir)
         graphml_path = working_path / "graph_chunk_entity_relation.graphml"
         
@@ -500,7 +436,6 @@ class GraphBuilder:
         return str(graphml_path)
     
     async def cleanup(self):
-        """Clean up resources and close connections"""
         if self.db and self.db.pool:
             await self.db.disconnect()
             logger.info("Database connection closed")
@@ -508,12 +443,10 @@ class GraphBuilder:
         self._initialized = False
     
     async def __aenter__(self):
-        """Async context manager entry"""
         await self.initialize()
         return self
     
     async def __aexit__(self, exc_type, exc_val, exc_tb):
-        """Async context manager exit"""
         await self.cleanup()
 
 
@@ -523,20 +456,17 @@ async def main():
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
     )
     
-    # Initialize builder
     builder = GraphBuilder()
     
     try:
         await builder.initialize()
         
-        # Build graph from all content in database
         print("\n" + "=" * 80)
         print("BUILDING KNOWLEDGE GRAPH FROM DATABASE")
         print("=" * 80)
         
         stats = await builder.build_graph_from_database(
-            # content_types=['web', 'pdf'],  # Optionally filter by type
-            limit=None,  # Process all documents
+            limit=None,
             batch_size=10
         )
         
@@ -544,7 +474,6 @@ async def main():
         print(f"  Processed: {stats['processed']}/{stats['total_docs']}")
         print(f"  Duration: {stats['duration']:.2f} seconds")
         
-        # Get graph statistics
         print("\n" + "=" * 80)
         print("GRAPH STATISTICS")
         print("=" * 80)
@@ -553,7 +482,6 @@ async def main():
         for key, value in graph_stats.items():
             print(f"  {key}: {value}")
         
-        # Example query
         print("\n" + "=" * 80)
         print("EXAMPLE QUERY")
         print("=" * 80)
@@ -564,7 +492,6 @@ async def main():
         response = await builder.query(query, mode="local")
         print(f"Response:\n{response}")
         
-        # Export graph
         print("\n" + "=" * 80)
         print("EXPORTING GRAPH")
         print("=" * 80)

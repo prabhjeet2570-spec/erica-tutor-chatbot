@@ -1,22 +1,9 @@
-"""
-Launch script for Erica Chatbot UI
-
-This script provides a simple way to start the Chainlit chatbot interface.
-
-Usage:
-    python run_chatbot.py
-    
-Or directly with chainlit:
-    chainlit run src/ui/chainlit_app.py
-"""
-
 import subprocess
 import sys
 import os
 
 
 def main():
-    """Launch the Chainlit chatbot UI."""
     chainlit_app_path = os.path.join("src", "ui", "chainlit_app.py")
     
     if not os.path.exists(chainlit_app_path):
@@ -32,7 +19,6 @@ def main():
     print("=" * 60)
     
     try:
-        # Run chainlit with the app file
         subprocess.run(
             ["chainlit", "run", chainlit_app_path, "-w"],
             check=True

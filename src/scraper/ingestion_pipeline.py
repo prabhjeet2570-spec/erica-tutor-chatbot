@@ -17,24 +17,20 @@ class IngestionPipeline:
         self.web_scraper = WebScraper(config['scraper'])
     
     async def start(self) -> None:
-        """Initialize pipeline components"""
         await self.db.connect()
         await self.web_scraper.start()
         print("Ingestion pipeline started")
     
     async def close(self) -> None:
-        """Close pipeline components"""
         await self.web_scraper.close()
         await self.db.disconnect()
         print("Ingestion pipeline closed")
     
     async def __aenter__(self):
-        """Context manager entry"""
         await self.start()
         return self
     
     async def __aexit__(self, exc_type, exc_val, exc_tb):
-        """Context manager exit"""
         await self.close()
     
     async def store_web_page(self, page: ScrapedPage) -> Optional[int]:
@@ -154,7 +150,6 @@ def load_config(config_path: str = 'config.yaml') -> Dict[str, Any]:
     with open(config_path, 'r') as f:
         config = yaml.safe_load(f)
     
-    # Expand environment variables
     def expand_env_vars(obj):
         if isinstance(obj, dict):
             return {k: expand_env_vars(v) for k, v in obj.items()}

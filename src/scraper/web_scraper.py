@@ -1,7 +1,3 @@
-"""
-Web scraper for course content
-Extracts text, links, and metadata from web pages
-"""
 import asyncio
 import re
 from typing import Dict, Any, List, Set, Optional
@@ -38,16 +34,13 @@ class WebScraper:
         self.semaphore = asyncio.Semaphore(self.max_concurrent)
     
     async def __aenter__(self):
-        """Context manager entry"""
         await self.start()
         return self
     
     async def __aexit__(self, exc_type, exc_val, exc_tb):
-        """Context manager exit"""
         await self.close()
     
     async def start(self) -> None:
-        """Initialize HTTP session"""
         if self.session is None:
             headers = {'User-Agent': self.user_agent}
             self.session = aiohttp.ClientSession(
@@ -57,7 +50,6 @@ class WebScraper:
             print("Web scraper session started")
     
     async def close(self) -> None:
-        """Close HTTP session"""
         if self.session is not None:
             await self.session.close()
             self.session = None
@@ -69,11 +61,9 @@ class WebScraper:
         
         parsed = urlparse(url)
         
-        # Reject invalid URL schemes (must be http/https or empty for relative URLs)
         if parsed.scheme and parsed.scheme not in ('http', 'https', ''):
             return False
         
-        # Skip binary file extensions that shouldn't be scraped as HTML
         url_lower = url.lower()
         binary_extensions = ('.pdf', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.ico', 
                             '.zip', '.tar', '.gz', '.mp4', '.mp3', '.wav', '.avi')
@@ -82,7 +72,6 @@ class WebScraper:
         
         base_parsed = urlparse(self.base_url)
         
-        # Check if same domain or subdomain
         return (parsed.netloc == base_parsed.netloc or 
                 parsed.netloc == '' or 
                 parsed.netloc.endswith(base_parsed.netloc))
@@ -101,13 +90,11 @@ class WebScraper:
         
         try:
             async with self.semaphore:
-                # Rate limiting
                 if retry == 0 and self.rate_limit_delay > 0:
                     await asyncio.sleep(self.rate_limit_delay)
                 
                 async with self.session.get(url) as response:
                     if response.status == 200:
-                        # Check content type to avoid trying to decode binary files as text
                         content_type = response.headers.get('Content-Type', '').lower()
                         if any(binary_type in content_type for binary_type in 
                                ['application/pdf', 'image/', 'video/', 'audio/', 
@@ -128,7 +115,7 @@ class WebScraper:
                     else:
                         print(f"HTTP {response.status} for: {url}")
                         if retry < self.retry_attempts:
-                            await asyncio.sleep(2 ** retry)  # Exponential backoff
+                            await asyncio.sleep(2 ** retry)
                             return await self.fetch_page(url, retry + 1)
                         return None
         
@@ -180,7 +167,6 @@ class WebScraper:
             if is_video_url(normalized):
                 video_links.append(normalized)
         
-        # Also check for embedded iframes (common for video embeds)
         for tag in soup.find_all('iframe', src=True):
             src = tag['src']
             normalized = self.normalize_url(src, base_url)
@@ -198,7 +184,6 @@ class WebScraper:
         for tag in soup.find_all('a', href=True):
             href = tag['href']
             
-            # Skip anchors and javascript
             if href.startswith('#') or href.startswith('javascript:'):
                 continue
             
@@ -225,19 +210,16 @@ class WebScraper:
     def extract_metadata(self, soup: BeautifulSoup) -> Dict[str, Any]:
         metadata = {}
         
-        # Meta tags
         for tag in soup.find_all('meta'):
             if tag.get('name'):
                 metadata[tag['name']] = tag.get('content', '')
             elif tag.get('property'):
                 metadata[tag['property']] = tag.get('content', '')
         
-        # Description
         desc_tag = soup.find('meta', attrs={'name': 'description'})
         if desc_tag:
             metadata['description'] = desc_tag.get('content', '')
         
-        # Keywords
         keywords_tag = soup.find('meta', attrs={'name': 'keywords'})
         if keywords_tag:
             metadata['keywords'] = keywords_tag.get('content', '')
@@ -273,7 +255,6 @@ class WebScraper:
         title = title_tag.string if title_tag else ''
         title = self.clean_text(title)
         
-        # Extract Links and content
         links = self.extract_links(soup, url)
         pdf_links = self.extract_pdf_links(soup, url)
         video_links = self.extract_video_links(soup, url)
@@ -281,7 +262,6 @@ class WebScraper:
         images = self.extract_images(soup, url)
         content = self.extract_text_content(soup)
         
-        # Extract metadata
         metadata = self.extract_metadata(soup)
         metadata['html_length'] = len(html)
         metadata['text_length'] = len(content)

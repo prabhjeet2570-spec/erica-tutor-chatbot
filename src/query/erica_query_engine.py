@@ -12,7 +12,6 @@ class EricaQueryEngine:
         query_lower = query.lower()
         query_tokens = set(re.findall(r'\w+', query_lower))
 
-        # Filter out common stop words
         stop_words = {
             'what', 'is', 'are', 'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at',
             'to', 'for', 'of', 'with', 'from', 'by', 'about', 'as', 'into', 'through',
@@ -31,17 +30,14 @@ class EricaQueryEngine:
             node_text = (node_id + " " + data.get('description', '')).lower()
             node_tokens = set(re.findall(r'\w+', node_text))
 
-            # Score based on important tokens only
             important_overlap = len(important_tokens & node_tokens)
 
-            # Big bonus for exact match in node_id (concept name)
             node_id_lower = node_id.lower()
             node_id_bonus = 0
             for token in important_tokens:
                 if len(token) > 2 and token in node_id_lower:
-                    node_id_bonus += 10  # Heavy weight for matches in concept name
+                    node_id_bonus += 10
 
-            # Moderate bonus for important tokens in description
             desc_bonus = 0
             for token in important_tokens:
                 if len(token) > 2 and token in data.get('description', '').lower():
@@ -87,7 +83,6 @@ class EricaQueryEngine:
                     'entity_type': data.get('entity_type', '')
                 }
 
-        # Extract edges between the nodes in the subgraph
         edges = []
         for i, node1 in enumerate(all_nodes):
             for node2 in all_nodes[i+1:]:
