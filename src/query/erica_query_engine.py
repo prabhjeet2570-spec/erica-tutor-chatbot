@@ -11,25 +11,47 @@ class EricaQueryEngine:
     def find_relevant_concepts(self, query: str, top_k: int = 5) -> List[Tuple[str, float]]:
         query_lower = query.lower()
         query_tokens = set(re.findall(r'\w+', query_lower))
-        
+
+        # Filter out common stop words
+        stop_words = {
+            'what', 'is', 'are', 'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at',
+            'to', 'for', 'of', 'with', 'from', 'by', 'about', 'as', 'into', 'through',
+            'can', 'you', 'how', 'why', 'when', 'where', 'which', 'who', 'it', 'this',
+            'that', 'these', 'those', 'i', 'me', 'my', 'we', 'us', 'our', 'they', 'them',
+            'their', 'he', 'she', 'him', 'her', 'his', 'your', 'please', 'provide', 'give',
+            'show', 'tell', 'explain', 'describe', 'do', 'does', 'did', 'be', 'been', 'being',
+            'have', 'has', 'had', 'having', 'used', 'using', 'use', 'example', 'examples'
+        }
+
+        important_tokens = query_tokens - stop_words
+
         concept_scores = []
-        
+
         for node_id, data in self.G.nodes(data=True):
             node_text = (node_id + " " + data.get('description', '')).lower()
-            
             node_tokens = set(re.findall(r'\w+', node_text))
-            overlap = len(query_tokens & node_tokens)
-            
-            exact_match_bonus = 0
-            for token in query_tokens:
-                if len(token) > 3 and token in node_text:
-                    exact_match_bonus += 1
-            
-            score = overlap + (exact_match_bonus * 2)
-            
+
+            # Score based on important tokens only
+            important_overlap = len(important_tokens & node_tokens)
+
+            # Big bonus for exact match in node_id (concept name)
+            node_id_lower = node_id.lower()
+            node_id_bonus = 0
+            for token in important_tokens:
+                if len(token) > 2 and token in node_id_lower:
+                    node_id_bonus += 10  # Heavy weight for matches in concept name
+
+            # Moderate bonus for important tokens in description
+            desc_bonus = 0
+            for token in important_tokens:
+                if len(token) > 2 and token in data.get('description', '').lower():
+                    desc_bonus += 2
+
+            score = important_overlap + node_id_bonus + desc_bonus
+
             if score > 0:
                 concept_scores.append((node_id, score, data.get('description', '')))
-        
+
         concept_scores.sort(key=lambda x: x[1], reverse=True)
         return [(node, score) for node, score, _ in concept_scores[:top_k]]
     
@@ -64,13 +86,35 @@ class EricaQueryEngine:
                     'source_id': data.get('source_id', ''),
                     'entity_type': data.get('entity_type', '')
                 }
-        
+
+        # Extract edges between the nodes in the subgraph
+        edges = []
+        for i, node1 in enumerate(all_nodes):
+            for node2 in all_nodes[i+1:]:
+                if self.G.has_edge(node1, node2):
+                    edge_data = self.G.get_edge_data(node1, node2)
+                    edges.append({
+                        'source': node1,
+                        'target': node2,
+                        'description': edge_data.get('description', ''),
+                        'weight': edge_data.get('weight', 1.0)
+                    })
+                elif self.G.has_edge(node2, node1):
+                    edge_data = self.G.get_edge_data(node2, node1)
+                    edges.append({
+                        'source': node2,
+                        'target': node1,
+                        'description': edge_data.get('description', ''),
+                        'weight': edge_data.get('weight', 1.0)
+                    })
+
         return {
             'primary_concept': primary_concept,
             'matched_concepts': matched_concepts,
             'related_concepts': related_concepts,
             'node_details': node_details,
-            'all_nodes': all_nodes
+            'all_nodes': all_nodes,
+            'edges': edges
         }
     
     def build_llm_context(self, subgraph: Dict) -> str:

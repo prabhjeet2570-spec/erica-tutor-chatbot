@@ -102,7 +102,41 @@ async def main(message: cl.Message):
         
         # Send the answer
         await cl.Message(content=result['answer']).send()
-        
+
+        # Create subgraph visualization link
+        import json
+        import urllib.parse
+
+        subgraph_data = {
+            'question': user_question,
+            'primary_concept': result['subgraph']['primary_concept'],
+            'all_nodes': result['subgraph']['all_nodes'],
+            'edges': result['subgraph'].get('edges', []),
+            'node_details': result['subgraph']['node_details']
+        }
+
+        encoded_data = urllib.parse.quote(json.dumps(subgraph_data))
+        subgraph_url = f"http://localhost:8000/public/subgraph_viewer.html?data={encoded_data}"
+        full_graph_url = "http://localhost:8000/public/visualize.html"
+
+        # Send visualization links
+        await cl.Message(
+            content=f"""### 📊 Knowledge Graph Visualizations
+
+**🎯 Subgraph (Nodes used for this answer):**
+🔍 **[View Subgraph →]({subgraph_url})**
+
+Shows the {len(result['subgraph']['all_nodes'])} nodes and their connections used to answer your question.
+
+---
+
+**🌐 Complete Knowledge Graph:**
+🗺️ **[View Full Graph →]({full_graph_url})**
+
+Explore all {3058} nodes in the complete knowledge graph.
+"""
+        ).send()
+
         # Format citations properly
         kg_nodes = result['subgraph']['all_nodes'][:10]
         source_ids = sorted(set(

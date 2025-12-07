@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Subgraph Viewer</title>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        #header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        #header h1 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        #header p {
+            margin: 5px 0;
+            color: #666;
+        }
+        #network {
+            width: 100%;
+            height: 75vh;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <h1>📚 Knowledge Subgraph</h1>
+        <p id="question"></p>
+        <p id="stats"></p>
+    </div>
+
+    <div id="network"></div>
+
+    <script>
+        // Get data from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const dataParam = urlParams.get('data');
+
+        if (!dataParam) {
+            document.getElementById('network').innerHTML =
+                '<div style="padding: 40px; text-align: center;">No subgraph data provided</div>';
+        } else {
+            try {
+                const data = JSON.parse(decodeURIComponent(dataParam));
+
+                // Update header
+                document.getElementById('question').innerHTML = `<strong>Question:</strong> ${data.question}`;
+                document.getElementById('stats').innerHTML =
+                    `<strong>Primary Concept:</strong> ${data.primary_concept} | ` +
+                    `<strong>Total Nodes:</strong> ${data.all_nodes.length} | ` +
+                    `<strong>Edges:</strong> ${data.edges ? data.edges.length : 0}`;
+
+                // Build network visualization
+                const nodes = [];
+                const edges = [];
+
+                // Add all nodes
+                data.all_nodes.forEach((nodeId, index) => {
+                    const nodeData = data.node_details[nodeId] || {};
+                    const isPrimary = nodeId === data.primary_concept;
+
+                    nodes.push({
+                        id: nodeId,
+                        label: nodeId,
+                        color: {
+                            background: isPrimary ? '#667eea' : '#3498db',
+                            border: isPrimary ? '#5568d3' : '#2980b9'
+                        },
+                        font: {
+                            color: 'white',
+                            size: isPrimary ? 14 : 12,
+                            bold: isPrimary
+                        },
+                        size: isPrimary ? 35 : 25,
+                        title: nodeData.description || nodeId
+                    });
+                });
+
+                // Add edges
+                if (data.edges) {
+                    data.edges.forEach(edge => {
+                        edges.push({
+                            from: edge.source,
+                            to: edge.target,
+                            title: edge.description || '',
+                            width: (edge.weight || 1) / 10,
+                            color: { color: '#95a5a6' }
+                        });
+                    });
+                }
+
+                // Create network
+                const container = document.getElementById('network');
+                const networkData = {
+                    nodes: new vis.DataSet(nodes),
+                    edges: new vis.DataSet(edges)
+                };
+
+                const options = {
+                    physics: {
+                        enabled: true,
+                        barnesHut: {
+                            gravitationalConstant: -30000,
+                            centralGravity: 0.3,
+                            springLength: 150,
+                            springConstant: 0.04,
+                            damping: 0.09
+                        },
+                        stabilization: {
+                            iterations: 200
+                        }
+                    },
+                    interaction: {
+                        hover: true,
+                        tooltipDelay: 100,
+                        navigationButtons: true,
+                        keyboard: true
+                    },
+                    edges: {
+                        smooth: {
+                            type: 'continuous'
+                        },
+                        font: {
+                            size: 10,
+                            align: 'middle'
+                        }
+                    }
+                };
+
+                new vis.Network(container, networkData, options);
+
+            } catch (error) {
+                document.getElementById('network').innerHTML =
+                    '<div style="padding: 40px; text-align: center; color: red;">Error loading subgraph: ' + error.message + '</div>';
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
