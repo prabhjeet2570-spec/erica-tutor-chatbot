@@ -358,9 +358,16 @@ class EricaQueryEngine:
        - Connect to related concepts that are in the context
 
     **IMPORTANT FORMATTING RULES:**
-    - For inline math, use: $equation$
-    - For block math equations, use: $$equation$$
-    - DO NOT use \\[ \\] or \\( \\) for LaTeX
+    - For inline math, use single dollar signs: $equation$
+    - For block/display math equations, use double dollar signs: $$equation$$
+    - NEVER use [ ] or \\[ \\] or \\( \\) for LaTeX - these will not render properly
+    - For multi-line equations, use:
+      $$
+      \\begin{aligned}
+      equation1 \\\\
+      equation2
+      \\end{aligned}
+      $$
     - Use proper markdown for code blocks with ```python
 
     Keep explanations concise but thorough. Use technical terminology but explain it clearly. Remember: ONLY use the provided context."""
@@ -480,7 +487,6 @@ Knowledge Graph Context:
 Provide a clear, pedagogical explanation that builds from prerequisites to the main concept."""
         
         answer = llm.generate(system_prompt, user_prompt)
-        print("Answer generated")
         
         print("\n[4/5] Formatting citations...")
         citations = self.format_citations(subgraph)

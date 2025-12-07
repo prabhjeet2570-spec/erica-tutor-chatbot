@@ -1,267 +1,297 @@
 {
-  "query": "explain transformers",
-  "primary_concept": "\"TRANSFORMERS\"",
+  "query": "explain kalman filters",
+  "primary_concept": "\"KALMAN FILTER\"",
   "nodes": [
     {
-      "id": "\"TRANSFORMERS\"",
-      "label": "\"TRANSFORMERS\"",
+      "id": "\"KALMAN FILTER\"",
+      "label": "\"KALMAN FILTER\"",
       "type": "\"CONCEPT\"",
-      "description": "\"Transformers are a type of neural network architecture designed for sequence-to-sequence prediction tasks and also benefit from Layer Normalization.\"<SEP>\"Transformers is a library for machine learning, specifically for natural language processing tasks, which is being updated for compatibility with Stable Diffusion models.\"<SEP>\"transformers is a library for natural language processing tasks developed by the Hugging Face team.\"<SEP>\"Transformers are a type of neural network architecture that have overcome the limitations of RNNs by eliminating recurrence.\":\"<SEP>\"Transformers are a type of neural network architecture popularized for tasks like machine translation, as described in the document.\"",
-      "source_id": "chunk-3fc54e7b2deec07725c515679b6d3991<SEP>chunk-f24b75a4bedeca59d744e85a8046c687<SEP>chunk-2d031936ca13ce2e51a52fef56d7b6fb<SEP>chunk-f56f463bbd14a9427175cfcd69cdf5cf<SEP>chunk-0c3d4e519498d0e5c868741377fbabbb",
+      "description": "\"Kalman Filter is a mathematical method for estimating the state of a system over time using noisy measurements.\")<SEP>\"Kalman filter is a mathematical algorithm for estimating the state of a system from a series of noisy measurements.\"|<SEP>\"Kalman filter is an algorithm designed to estimate the state of a system over time using noisy measurements and a mathematical model.\"<SEP>\"Kalman filter is an algorithm that predicts, measures, and adjusts estimates based on system behavior and measurements.\"<SEP>\"Kalman filter is an algorithm used for estimating the state of a system from a series of noisy measurements, adjusting for process and sensor variances.\"<SEP>\"The Kalman filter is a specific type of filter discussed in the text that represents a special case of a more general filter.\"<SEP>\"Kalman filter is a mathematical algorithm used for estimating the state of a system from noisy measurements, primarily described in this book with a focus on its implementation and understanding.\"",
+      "source_id": "chunk-b32230613ab82a749eb4e638da931b99<SEP>chunk-82f7d4068bdd476d78bbafe6a663c95b<SEP>chunk-afe073875c549c9d26a49fdca6e1fd5a<SEP>chunk-82f279115bfdf65c0cda843fa15a2073<SEP>chunk-f7e8fab68c6d2d5206c7036f8f96bb02<SEP>chunk-8d32b9cdf3e4b53b7613aefdff537764<SEP>chunk-e784d7553e72296468d6483b0516e9ed",
       "is_primary": true
     },
     {
-      "id": "\"VISION TRANSFORMERS (VITS)\"",
-      "label": "\"VISION TRANSFORMERS (VITS)\"",
-      "type": "\"TECHNOLOGY\"",
-      "description": "\"Vision Transformers (ViTs) are mentioned as an advanced technique used in the course for processing images.\"<SEP>\"Vision Transformers are deep learning models designed to process and understand image data.\"",
-      "source_id": "chunk-227465a74b9f3c3b50418a91cfae6816<SEP>chunk-f11406b9e3c8b2c2ea74b806867bc1c8",
-      "is_primary": false
-    },
-    {
-      "id": "\"VISION TRANSFORMERS (VIT)\"",
-      "label": "\"VISION TRANSFORMERS (VIT)\"",
-      "type": "\"TECHNOLOGY\"",
-      "description": "\"ViT utilizes a self-attention mechanism to model global dependencies within images, enhancing the modeling of entire image contexts.\"",
-      "source_id": "chunk-c2e0574f610e550d3875205e2323e8be",
-      "is_primary": false
-    },
-    {
-      "id": "\"TRANSFORMERS AND SELF-ATTENTION\"",
-      "label": "\"TRANSFORMERS AND SELF-ATTENTION\"",
-      "type": "\"TOPIC\"",
-      "description": "\"Transformers and Self-Attention discusses various aspects of transformers and their self-attention mechanism in detail.\"",
-      "source_id": "chunk-c0af5fb8edcc39aa2f6c5c2676c1178c",
-      "is_primary": false
-    },
-    {
-      "id": "\"LAYER NORMALIZATION (LN)\"",
-      "label": "\"LAYER NORMALIZATION (LN)\"",
-      "type": "\"ORGANIZATION\"",
-      "description": "\"Layer Normalization (LN) is a technique that normalizes the activations across feature dimensions independently and operates similarly to the transpose of BN, addressing the limitations of BN with small batch sizes.\"",
-      "source_id": "chunk-2d031936ca13ce2e51a52fef56d7b6fb",
-      "is_primary": false
-    },
-    {
-      "id": "\"ATTENTION MECHANISMS\"",
-      "label": "\"ATTENTION MECHANISMS\"",
+      "id": "\"MULTI-DIMENSIONAL KALMAN FILTER\"",
+      "label": "\"MULTI-DIMENSIONAL KALMAN FILTER\"",
       "type": "\"CONCEPT\"",
-      "description": "\"Attention mechanisms allow models to focus on specific parts of input data while performing tasks like translation, as described in the document.\"",
-      "source_id": "chunk-f56f463bbd14a9427175cfcd69cdf5cf",
+      "description": "\"Multi-dimensional Kalman Filter extends the Kalman Filter to estimate multiple state variables simultaneously.\")",
+      "source_id": "chunk-b32230613ab82a749eb4e638da931b99",
       "is_primary": false
     },
     {
-      "id": "\"ENCODERDECODER(NN.MODULE)\"",
-      "label": "\"ENCODERDECODER(NN.MODULE)\"",
-      "type": "\"CLASS\"",
-      "description": "\"EncoderDecoder is a class for the standard Encoder-Decoder architecture described in the document, containing methods for encoding and decoding sequences.\"",
-      "source_id": "chunk-67733c2724b8747897c18e8c757aca12",
+      "id": "\"UNIVARIATE KALMAN FILTER\"",
+      "label": "\"UNIVARIATE KALMAN FILTER\"",
+      "type": "\"TECHNOLOGY\"",
+      "description": "\"univariate Kalman filter is a specific form of Kalman filter that uses simplified equations for calculation purposes.\"",
+      "source_id": "chunk-82f7d4068bdd476d78bbafe6a663c95b",
       "is_primary": false
     },
     {
-      "id": "\"DIFFUSERS\"",
-      "label": "\"DIFFUSERS\"",
-      "type": "\"ORGANIZATION\"",
-      "description": "\"diffusers is a repository of diffusion models and pipelines for generating images and conducting other tasks.\"",
-      "source_id": "chunk-3fc54e7b2deec07725c515679b6d3991",
+      "id": "\"KALMAN FILTER IMPLEMENTATION\"",
+      "label": "\"KALMAN FILTER IMPLEMENTATION\"",
+      "type": "\"EVENT\"",
+      "description": "\"Kalman Filter Implementation involves steps such as prediction and update phases to converge towards correct values.\"",
+      "source_id": "chunk-f08f662a809fc5cc2eb72f1801acb85b",
       "is_primary": false
     },
     {
-      "id": "\"VISION TRANSFORMER PAPER\"",
-      "label": "\"VISION TRANSFORMER PAPER\"",
-      "type": "\"DOCUMENT\"",
-      "description": "\"The Vision Transformer Paper discusses techniques related to image processing and neural networks, emphasizing its role in advancing visual understanding in AI agents.\"<SEP>\"Vision Transformer Paper is a scholarly document focused on the Engineering of AI Agents using Vision Transformers, detailing the methodologies and findings in the field.\")",
-      "source_id": "chunk-4816252d99066197919c4ad218d2df3d<SEP>chunk-42ebbb011e9dbf09b191ca85208d3622",
+      "id": "\"G-H FILTER\"",
+      "label": "\"G-H FILTER\"",
+      "type": "\"CONCEPT\"",
+      "description": "\"The g-h filter is a filter type referenced early in the text, providing a foundational understanding prior to more complex algorithms.\"<SEP>\"g-h Filter is another filtering technique used to estimate state variables, focusing on predicting motion accurately.\")<SEP>\"g-h filter is a filtering technique that models measurement errors as uniform distributions.\"",
+      "source_id": "chunk-f7e8fab68c6d2d5206c7036f8f96bb02<SEP>chunk-b32230613ab82a749eb4e638da931b99<SEP>chunk-82f7d4068bdd476d78bbafe6a663c95b",
       "is_primary": false
     },
     {
-      "id": "\"STABLE DIFFUSION PLAYGROUND\"",
-      "label": "\"STABLE DIFFUSION PLAYGROUND\"",
-      "type": "\"ORGANIZATION\"",
-      "description": "\"Stable Diffusion Playground is a platform for experimenting with generating art from prompts using Stable Diffusion models.\"",
-      "source_id": "chunk-f24b75a4bedeca59d744e85a8046c687",
+      "id": "\"PROCESS MODELS\"",
+      "label": "\"PROCESS MODELS\"",
+      "type": "\"MODEL\"",
+      "description": "\"Process models are descriptions of how the system is expected to behave, used alongside measurements to refine the estimate of the system\u2019s state within the Kalman filter framework.\"",
+      "source_id": "chunk-afe073875c549c9d26a49fdca6e1fd5a",
       "is_primary": false
     },
     {
-      "id": "\"PANTELIS\"",
-      "label": "\"PANTELIS\"",
+      "id": "\"DR. KALMAN\"",
+      "label": "\"DR. KALMAN\"",
       "type": "\"PERSON\"",
-      "description": "\"Pantelis authored a lecture on YOLOv1 at https://pantelis.github.io/aiml-common/lectures/scene-understanding/object-detection/yolo/introduction.html.\"<SEP>\"Pantelis is likely the instructor or source of the assignment, as indicated by the GitHub page associated with the assignment.\"<SEP>\"Pantelis is the author and educator behind the AI for Robotics course and website.\"<SEP>\"Pantelis refers to the author of the course material, likely the organizer of the course.\"<SEP>\"Pantelis is the author of the referenced document on Zhang\u2019s Camera Calibration Method.\")<SEP>\"Pantelis is the author of the web content and the GitHub repository for wide-camera calibration.\"<SEP>\"Pantelis is the author or maintainer of a GitHub repository related to AI and kinematics.\"<SEP>\"Pantelis is likely the author or contributor of the tutorial and the Colab notebook, providing an accessible entry point for users to engage with Detectron2.\"<SEP>\"Pantelis is the source and author of the course material on AI for Computer Vision.\"<SEP>\"Pantelis is likely the author or main contributor of the lecture material on logical reasoning with AI agents.\"()<SEP>\"Pantelis is a reference to the author or creator of the document and repository mentioned.\"",
-      "source_id": "chunk-68c4991ee9bf0a2d024c31beff6a7f89<SEP>chunk-203ace8ec510e9a6f2ced3a5b25ce834<SEP>chunk-8432bf250999a3b929615072bbbc5036<SEP>chunk-75cf5043c0cd94ec9a7497fde77a6e93<SEP>chunk-227465a74b9f3c3b50418a91cfae6816<SEP>chunk-f11406b9e3c8b2c2ea74b806867bc1c8<SEP>chunk-fd11951c64ecff14005a095b899c56e0<SEP>chunk-f56f463bbd14a9427175cfcd69cdf5cf<SEP>chunk-d9dfaa4fa7245ac6b7037b0d758ffffc<SEP>chunk-8e09caccc90011a7bcefbfbbd27d6740<SEP>chunk-6ad0825da80eb4f454901278e3998b0d",
+      "description": "\"Dr. Kalman is the inventor of the filter algorithm, using derivation different from Bayesian reasoning.\"",
+      "source_id": "chunk-82f7d4068bdd476d78bbafe6a663c95b",
       "is_primary": false
     },
     {
-      "id": "\"AI FOR COMPUTER VISION\"",
-      "label": "\"AI FOR COMPUTER VISION\"",
-      "type": "\"ORGANIZATION\"",
-      "description": "\"AI for Computer Vision is a course focusing on statistical learning using differential deep neural architectures applied to computer vision, covering topics such as object detection, semantic segmentation, and multimodal settings.\"<SEP>\"AI for Computer Vision is an AI course focusing on computer vision principles and applications.\"<SEP>\"AI for Computer Vision is an educational course that covers the fundamentals and advanced topics of computer vision using statistical learning methods and differential deep neural architectures.\"",
-      "source_id": "chunk-7999cefab81060939b543e093b80393d<SEP>chunk-227465a74b9f3c3b50418a91cfae6816<SEP>chunk-f11406b9e3c8b2c2ea74b806867bc1c8",
-      "is_primary": false
-    },
-    {
-      "id": "\"DENSE NEURAL NETWORKS\"",
-      "label": "\"DENSE NEURAL NETWORKS\"",
-      "type": "\"TECHNOLOGY\"",
-      "description": "\"Dense neural networks use the cross entropy loss function and are fundamental building blocks for tasks like object detection and transformers.\"",
-      "source_id": "chunk-c2e0574f610e550d3875205e2323e8be",
-      "is_primary": false
-    },
-    {
-      "id": "\"OBJECT TRACKING\"",
-      "label": "\"OBJECT TRACKING\"",
-      "type": "\"TECHNIQUE\"",
-      "description": "\"Object Tracking involves the continuous monitoring of objects within a video stream, often used in applications like video surveillance.\"",
-      "source_id": "chunk-c2e0574f610e550d3875205e2323e8be",
-      "is_primary": false
-    },
-    {
-      "id": "\"BLIP/2\"",
-      "label": "\"BLIP/2\"",
-      "type": "\"UNKNOWN\"",
-      "description": "\"Both Vision Transformers (ViT) and BLIP/2 leverage pretraining to enhance model capabilities in complex vision-language tasks.\"",
-      "source_id": "chunk-c2e0574f610e550d3875205e2323e8be",
-      "is_primary": false
-    },
-    {
-      "id": "\"SEQUENCE-TO-SEQUENCE MODEL\"",
-      "label": "\"SEQUENCE-TO-SEQUENCE MODEL\"",
+      "id": "\"BAYESIAN APPROACH\"",
+      "label": "\"BAYESIAN APPROACH\"",
       "type": "\"CONCEPT\"",
-      "description": "\"The sequence-to-sequence model is a type of neural network architecture commonly used for tasks involving sequential data such as text, speech, etc.\"",
-      "source_id": "chunk-c0af5fb8edcc39aa2f6c5c2676c1178c",
+      "description": "\"Bayesian approach is a method providing deep understanding of probabilistic reasoning.\"<SEP>(\"Bayesian Approach\" in machine learning models uses Bayessian inference to estimate posterior probabilities.\"",
+      "source_id": "chunk-82f7d4068bdd476d78bbafe6a663c95b<SEP>chunk-a4e43122f55f02c84dc20e5e7b237239",
       "is_primary": false
     },
     {
-      "id": "\"AUTOMATED REASONING\"",
-      "label": "\"AUTOMATED REASONING\"",
-      "type": "\"TECHNIQUE\"",
-      "description": "\"Automated Reasoning involves creating agents capable of reasoning logically about the state of the environment and the effectiveness of actions.\"<SEP>\"Automated Reasoning is a methodology for enabling AI agents to reason about the state of a system, including perception and decision-making processes.\"<SEP>\"Automated Reasoning is introduced in an earlier chapter discussing the dynamical system governing the state evolution of the environment.\"",
-      "source_id": "chunk-7181324b3bdaa6f6eb8be57a40771dab<SEP>chunk-c4fa950cf9cf39e4f3a11bf88f321ab1<SEP>chunk-c0af5fb8edcc39aa2f6c5c2676c1178c",
+      "id": "\"GAUSSIAN\"",
+      "label": "\"GAUSSIAN\"",
+      "type": "\"ORGANIZATION\"",
+      "description": "\"A Gaussian is a probability distribution often used in statistics, particularly in maximum likelihood estimation. There is no specific real-world organization named Gaussian, so the term is used here in its statistical context.\"<SEP>\"Gaussian refers to a probability distribution function that is bell-shaped and symmetric across its mean, often represented as \\(\\mathcal{N}(\\mu, \\sigma^2)\\).\"",
+      "source_id": "chunk-42cb219b6ffe1d698f3642f6a8ee3084<SEP>chunk-82f279115bfdf65c0cda843fa15a2073",
+      "is_primary": false
+    },
+    {
+      "id": "\"MULTI-DIMENSIONAL FORM\"",
+      "label": "\"MULTI-DIMENSIONAL FORM\"",
+      "type": "\"UNKNOWN\"",
+      "description": "\"Kalman Filter can be extended to the Multi-dimensional Form to handle multiple state variables simultaneously, significantly enhancing its application scope.\">|",
+      "source_id": "chunk-b32230613ab82a749eb4e638da931b99",
+      "is_primary": false
+    },
+    {
+      "id": "\"BAYESIAN REASONING\"",
+      "label": "\"BAYESIAN REASONING\"",
+      "type": "\"CONCEPT\"",
+      "description": "\"Bayesian reasoning is a logical framework for making decisions or drawing conclusions based on available evidence, crucial in the understanding and implementation of the Kalman filter as described in the chapter.\"",
+      "source_id": "chunk-afe073875c549c9d26a49fdca6e1fd5a",
+      "is_primary": false
+    },
+    {
+      "id": "\"PROBABILITY\"",
+      "label": "\"PROBABILITY\"",
+      "type": "\"CONCEPT\"",
+      "description": "\"Probability is a fundamental concept covered in the Mathematics for Machine Learning book and is an important topic for learning machine learning and AI agent development.\"<SEP>\"Probability is a measure of the likelihood of an event, used in both Bayesian reasoning and in the Kalman filter to update and converge on the most likely state or position.\"<SEP>\"Probability refers to attaching to possible results, contrasting with likelihood which attaches to hypotheses in Maximum Likelihood Estimation.\"",
+      "source_id": "chunk-afe073875c549c9d26a49fdca6e1fd5a<SEP>chunk-62da1a8924d8f2452a29be50e70eaa3f<SEP>chunk-ce29c6ee68bcdfe999b3b3473f5f30ca",
+      "is_primary": false
+    },
+    {
+      "id": "\"DOG TRACKING PROBLEM\"",
+      "label": "\"DOG TRACKING PROBLEM\"",
+      "type": "\"EVENT\"",
+      "description": "\"Dog Tracking Problem involves tracking a dog's position in a hallway using sensor readings and applying filtering techniques.\")",
+      "source_id": "chunk-b32230613ab82a749eb4e638da931b99",
+      "is_primary": false
+    },
+    {
+      "id": "\"FILTER ALGORITHM\"",
+      "label": "\"FILTER ALGORITHM\"",
+      "type": "\"EVENT\"",
+      "description": "\"filter algorithm refers to the generic filter that predicts, updates states based on measurements, and adjusts beliefs.\"",
+      "source_id": "chunk-82f7d4068bdd476d78bbafe6a663c95b",
+      "is_primary": false
+    },
+    {
+      "id": "\"LARGE NOISE AND BAD INITIAL ESTIMATE TEST\"",
+      "label": "\"LARGE NOISE AND BAD INITIAL ESTIMATE TEST\"",
+      "type": "\"EVENT\"",
+      "description": "\"This test demonstrates Kalman filter behavior with high noise and poor initial estimates.\"",
+      "source_id": "chunk-f08f662a809fc5cc2eb72f1801acb85b",
+      "is_primary": false
+    },
+    {
+      "id": "\"SAM RIVERA\"",
+      "label": "\"SAM RIVERA\"",
+      "type": "\"PERSON\"",
+      "description": "\"Sam Rivera is a member of the team discussing the Kalman filter with youthful enthusiasm.\"",
+      "source_id": "chunk-f08f662a809fc5cc2eb72f1801acb85b",
+      "is_primary": false
+    },
+    {
+      "id": "\"SIMPLE CHANGE\"",
+      "label": "\"SIMPLE CHANGE\"",
+      "type": "\"EVENT\"",
+      "description": "\"Simple Change describes modifying the Kalman filter initialization using the first measurement, significantly improving accuracy.\"",
+      "source_id": "chunk-f08f662a809fc5cc2eb72f1801acb85b",
+      "is_primary": false
+    },
+    {
+      "id": "\"ALEX\"",
+      "label": "\"ALEX\"",
+      "type": "\"PERSON\"",
+      "description": "\"Alex leads the team trying to improve Kalman filter estimates.\"<SEP>\"Alex seems to be leading the team based on the context of the first example, although not explicitly named here.\"",
+      "source_id": "chunk-9ba1b29f0c42b02c856160501af2b472<SEP>chunk-f08f662a809fc5cc2eb72f1801acb85b",
+      "is_primary": false
+    },
+    {
+      "id": "\"DOG\"",
+      "label": "\"DOG\"",
+      "type": "\"PERSON\"",
+      "description": "\"Dog is not directly named, but refers to an unidentified animal whose position is being tracked using probabilistic models.\"<SEP>\"Dog represents a simulated object moving and sensing in the Kalman filter example.\"<SEP>\"Dog refers to an animal being tracked and represents the subject of the state estimation problem discussed.\"\"<SEP>\"The dog is the object of the sensor measurements and movements, whose position is tracked.\"<SEP>\"dog refers to a physical entity moving within a hallway, tracked using sensor data.\"<SEP>\"dog represents the entity whose movement is being tracked and measured by sensors.\"<SEP>\"Dog refers to canines in the dataset, often included for animal classification tasks.\"",
+      "source_id": "chunk-5c84edcfcfa7c282cdcd8fc34de75c75<SEP>chunk-492f8d7231a6da87606d13f3217b49f0<SEP>chunk-e86013ca6d70b6bacae1c231c5a95219<SEP>chunk-1f6d7ef842db8a57dae7ac061c700051<SEP>chunk-f08f662a809fc5cc2eb72f1801acb85b<SEP>chunk-0ccd1ff287979ed6f9dba5fdce6d3113<SEP>chunk-17680c00127d57a1bba1093ebd083e91",
       "is_primary": false
     }
   ],
   "edges": [
     {
-      "from": "\"TRANSFORMERS\"",
-      "to": "\"LAYER NORMALIZATION (LN)\"",
+      "from": "\"KALMAN FILTER\"",
+      "to": "\"G-H FILTER\"",
       "label": "",
-      "description": "\"Transformers can also benefit from Layer Normalization (LN), improving their training efficiency by normalizing activations across feature dimensions independently.\"",
+      "description": "\"Kalman Filter and g-h Filter both aim to estimate state variables, with Kalman Filter providing a more advanced mathematical framework.\">|<SEP>\"g-h filter and Kalman filter both use similar approaches to model measurement errors but in a different manner.\"",
+      "weight": 14.0
+    },
+    {
+      "from": "\"KALMAN FILTER\"",
+      "to": "\"PROCESS MODELS\"",
+      "label": "",
+      "description": "\"Process models guide the Kalman filter in predicting and updating the system state.\"",
       "weight": 7.0
     },
     {
-      "from": "\"TRANSFORMERS\"",
-      "to": "\"ATTENTION MECHANISMS\"",
+      "from": "\"KALMAN FILTER\"",
+      "to": "\"DR. KALMAN\"",
       "label": "",
-      "description": "\"Transformers utilize attention mechanisms to efficiently handle long-range dependencies in sequence data.\"",
-      "weight": 10.0
-    },
-    {
-      "from": "\"TRANSFORMERS\"",
-      "to": "\"ENCODERDECODER(NN.MODULE)\"",
-      "label": "",
-      "description": "\"The EncoderDecoder class implements the Transformer model described in the document.\"",
-      "weight": 10.0
-    },
-    {
-      "from": "\"TRANSFORMERS\"",
-      "to": "\"DIFFUSERS\"",
-      "label": "",
-      "description": "\"transformers provides foundational components used within diffusers, suggesting a broader ecosystem of tools.\"",
-      "weight": 8.0
-    },
-    {
-      "from": "\"TRANSFORMERS\"",
-      "to": "\"VISION TRANSFORMER PAPER\"",
-      "label": "",
-      "description": "\"The Vision Transformer Paper focuses on advancing transformer technologies, specifically in vision tasks.\"<",
-      "weight": 8.0
-    },
-    {
-      "from": "\"TRANSFORMERS\"",
-      "to": "\"STABLE DIFFUSION PLAYGROUND\"",
-      "label": "",
-      "description": "\"Transformers provides support and compatibility with Stable Diffusion models within Stable Diffusion Playground.\"",
-      "weight": 7.0
-    },
-    {
-      "from": "\"VISION TRANSFORMERS (VITS)\"",
-      "to": "\"PANTELIS\"",
-      "label": "",
-      "description": "\"Pantelis covers ViTs as part of the course material on AI for Computer Vision.\"",
-      "weight": 7.0
-    },
-    {
-      "from": "\"VISION TRANSFORMERS (VITS)\"",
-      "to": "\"AI FOR COMPUTER VISION\"",
-      "label": "",
-      "description": "\"The course extends on fundamentals to cover Vision Transformers in more advanced settings.\"<SEP>\"ViTs are explained in the context of the course AI for Computer Vision.\"",
-      "weight": 16.0
-    },
-    {
-      "from": "\"VISION TRANSFORMERS (VIT)\"",
-      "to": "\"DENSE NEURAL NETWORKS\"",
-      "label": "",
-      "description": "\"Vision Transformers (ViT) are built upon dense neural network principles but offer unique global dependency modeling capabilities.\"",
-      "weight": 6.0
-    },
-    {
-      "from": "\"VISION TRANSFORMERS (VIT)\"",
-      "to": "\"OBJECT TRACKING\"",
-      "label": "",
-      "description": "\"ViT improves performance in object tracking tasks by providing better context understanding through the self-attention mechanism.\"",
-      "weight": 7.0
-    },
-    {
-      "from": "\"VISION TRANSFORMERS (VIT)\"",
-      "to": "\"BLIP/2\"",
-      "label": "",
-      "description": "\"Both Vision Transformers (ViT) and BLIP/2 leverage pretraining to enhance model capabilities in complex vision-language tasks.\"",
-      "weight": 5.0
-    },
-    {
-      "from": "\"TRANSFORMERS AND SELF-ATTENTION\"",
-      "to": "\"SEQUENCE-TO-SEQUENCE MODEL\"",
-      "label": "",
-      "description": "\"The sequence-to-sequence model is closely related to the transformer model discussed in 'Transformers and Self-Attention', as the former can utilize the latter for handling sequential data.\"",
-      "weight": 8.0
-    },
-    {
-      "from": "\"TRANSFORMERS AND SELF-ATTENTION\"",
-      "to": "\"AUTOMATED REASONING\"",
-      "label": "",
-      "description": "\"Transformers and Self-Attention, especially its focus on self-attention mechanisms, lays groundwork for automated reasoning techniques.\"",
+      "description": "\"Dr. Kalman invented the Kalman filter based on a derivation different from Bayesian reasoning.\"",
       "weight": 9.0
     },
     {
-      "from": "\"PANTELIS\"",
-      "to": "\"AI FOR COMPUTER VISION\"",
+      "from": "\"KALMAN FILTER\"",
+      "to": "\"BAYESIAN APPROACH\"",
       "label": "",
-      "description": "\"Pantelis is the source of the course material named AI for Computer Vision.\"",
+      "description": "\"The Bayesian approach provides deep understanding but Dr. Kalman used derivation, not Bayesian reasoning, when inventing the filter.\"",
+      "weight": 8.0
+    },
+    {
+      "from": "\"KALMAN FILTER\"",
+      "to": "\"GAUSSIAN\"",
+      "label": "",
+      "description": "\"Kalman filter uses Gaussians to model both the prior and likelihood, and to perform updates on beliefs.\"",
+      "weight": 7.0
+    },
+    {
+      "from": "\"KALMAN FILTER\"",
+      "to": "\"MULTI-DIMENSIONAL FORM\"",
+      "label": "",
+      "description": "\"Kalman Filter can be extended to the Multi-dimensional Form to handle multiple state variables simultaneously, significantly enhancing its application scope.\">|",
+      "weight": 9.0
+    },
+    {
+      "from": "\"KALMAN FILTER\"",
+      "to": "\"BAYESIAN REASONING\"",
+      "label": "",
+      "description": "\"Bayesian reasoning is foundational to the Kalman filter, providing the logical framework for updates and predictions.\"",
+      "weight": 9.0
+    },
+    {
+      "from": "\"KALMAN FILTER\"",
+      "to": "\"PROBABILITY\"",
+      "label": "",
+      "description": "\"Probability is integral to the Kalman filter, forming its core mechanism for estimating the most likely state.\"",
+      "weight": 9.0
+    },
+    {
+      "from": "\"KALMAN FILTER\"",
+      "to": "\"FILTER ALGORITHM\"",
+      "label": "",
+      "description": "\"Kalman filter implements the filter algorithm, which includes initialization, prediction, and updating steps.\"",
       "weight": 10.0
+    },
+    {
+      "from": "\"MULTI-DIMENSIONAL KALMAN FILTER\"",
+      "to": "\"DOG TRACKING PROBLEM\"",
+      "label": "",
+      "description": "\"Multi-dimensional Kalman Filter is applied to the Dog Tracking Problem to improve the estimation of the dog's position over time.\">|",
+      "weight": 8.0
+    },
+    {
+      "from": "\"UNIVARIATE KALMAN FILTER\"",
+      "to": "\"FILTER ALGORITHM\"",
+      "label": "",
+      "description": "\"Univariate Kalman filter is a specific instance of the filter algorithm, simplifying the mathematics while maintaining the core logic.\"",
+      "weight": 9.0
+    },
+    {
+      "from": "\"KALMAN FILTER IMPLEMENTATION\"",
+      "to": "\"LARGE NOISE AND BAD INITIAL ESTIMATE TEST\"",
+      "label": "",
+      "description": "\"The Large Noise Test demonstrates a challenging scenario for the Kalman filter.\"",
+      "weight": 14.0
+    },
+    {
+      "from": "\"KALMAN FILTER IMPLEMENTATION\"",
+      "to": "\"SAM RIVERA\"",
+      "label": "",
+      "description": "\"Sam Rivera participates in discussions about Kalman filter implementation.\"",
+      "weight": 12.0
+    },
+    {
+      "from": "\"KALMAN FILTER IMPLEMENTATION\"",
+      "to": "\"SIMPLE CHANGE\"",
+      "label": "",
+      "description": "\"Simple Change describes a method to improve the Kalman filter's initial conditions.\"",
+      "weight": 16.0
+    },
+    {
+      "from": "\"KALMAN FILTER IMPLEMENTATION\"",
+      "to": "\"ALEX\"",
+      "label": "",
+      "description": "\"Alex is involved in implementing Kalman filter methods to improve estimates.\"",
+      "weight": 8.0
+    },
+    {
+      "from": "\"KALMAN FILTER IMPLEMENTATION\"",
+      "to": "\"DOG\"",
+      "label": "",
+      "description": "\"The Dog serves as a model for simulating sensor and process variations.\"",
+      "weight": 16.0
     }
   ],
   "metadata": {
-    "total_nodes": 17,
-    "total_edges": 14,
+    "total_nodes": 19,
+    "total_edges": 16,
     "matched_concepts": [
       [
-        "\"TRANSFORMERS\"",
-        208.0
+        "\"KALMAN FILTER\"",
+        382.0
       ],
       [
-        "\"VISION TRANSFORMERS (VITS)\"",
-        158.0
+        "\"MULTI-DIMENSIONAL KALMAN FILTER\"",
+        84.0
       ],
       [
-        "\"VISION TRANSFORMERS (VIT)\"",
-        148.0
+        "\"UNIVARIATE KALMAN FILTER\"",
+        110.0
       ],
       [
-        "\"TRANSFORMERS AND SELF-ATTENTION\"",
-        158.0
+        "\"KALMAN FILTER IMPLEMENTATION\"",
+        244.0
       ],
       [
-        "\"TRANSFORMERS-INTRO\"",
-        62.0
+        "\"DR. KALMAN\"",
+        122.0
       ]
     ]
   }
