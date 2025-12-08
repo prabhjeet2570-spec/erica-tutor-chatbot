@@ -284,11 +284,24 @@ python run_chatbot.py
 
 The interface will be available at http://localhost:8000
 
-## Example query flow
-![chatbot](images/Screenshot%202025-12-07%20182519.png)
+## Example query flow 1
+![chatbot](images/query1/Screenshot%202025-12-07%20182519.png)
 ![example question pic 1](images/Screenshot%202025-12-07%20165223.png)
 ![example question pic 2](images/Screenshot%202025-12-07%20165230.png)
 ![example question pic 3](images/Screenshot%202025-12-07%20170911.png)
 
-## Subgraph that was used as context to answer the question. 
+## Subgraph that was used as context to answer the question.
 ![SubGraph](images/Screenshot%202025-12-07%20170924.png)
+
+## Example query flow 2
+![query 2 pic 1](images/query2/Screenshot%202025-12-07%20at%2010.41.19%20PM.png)
+![query 2 pic 2](images/query2/Screenshot%202025-12-07%20at%2010.42.14%20PM.png)
+![query 2 pic 3](images/query2/Screenshot%202025-12-07%20at%2010.42.27%20PM.png)
+![query 2 pic 4](images/query2/Screenshot%202025-12-07%20at%2010.42.40%20PM.png)
+![query 2 pic 5](images/query2/Screenshot%202025-12-07%20at%2010.42.55%20PM.png)
+![query 2 pic 6](images/query2/Screenshot%202025-12-07%20at%2010.43.09%20PM.png)
+![query 2 pic 7](images/query2/Screenshot%202025-12-07%20at%2010.43.21%20PM.png)
+![query 2 pic 8](images/query2/Screenshot%202025-12-07%20at%2010.43.35%20PM.png)
+
+## Subgraph that was used as context to answer the question.
+![SubGraph](images/query2/Screenshot%202025-12-07%20at%2010.49.34%20PM.png)
