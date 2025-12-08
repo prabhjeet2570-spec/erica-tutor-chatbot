@@ -305,3 +305,14 @@ The interface will be available at http://localhost:8000
 
 ## Subgraph that was used as context to answer the question.
 ![SubGraph](images/query2/pic9.png)
+
+## Example query flow 3
+![example question pic 1](images/query3/pic1.png)
+![example question pic 2](images/query3/pic2.png)
+![example question pic 3](images/query3/pic3.png)
+![example question pic 4](images/query3/pic4.png)
+![example question pic 5](images/query3/pic5.png)
+![example question pic 6](images/query3/pic6.png)
+
+## Subgraph that was used as context to answer the question.
+![SubGraph](images/query3/pic7.png)
