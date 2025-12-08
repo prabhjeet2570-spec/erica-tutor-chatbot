@@ -294,14 +294,14 @@ The interface will be available at http://localhost:8000
 ![SubGraph](images/query1/Screenshot%202025-12-07%20170924.png)
 
 ## Example query flow 2
-![example question pic 1](images/query2/Screenshot%202025-12-07%20at%2010.41.19%20PM.png)
-![example question pic 2](images/query2/Screenshot%202025-12-07%20at%2010.42.14%20PM.png)
-![example question pic 3](images/query2/Screenshot%202025-12-07%20at%2010.42.27%20PM.png)
-![example question pic 4](images/query2/Screenshot%202025-12-07%20at%2010.42.40%20PM.png)
-![example question pic 5](images/query2/Screenshot%202025-12-07%20at%2010.42.55%20PM.png)
-![example question pic 6](images/query2/Screenshot%202025-12-07%20at%2010.43.09%20PM.png)
-![example question pic 7](images/query2/Screenshot%202025-12-07%20at%2010.43.21%20PM.png)
-![example question pic 8](images/query2/Screenshot%202025-12-07%20at%2010.43.35%20PM.png)
+![example question pic 1](images/query2/pic1.png)
+![example question pic 2](images/query2/pic2.png)
+![example question pic 3](images/query2/pic3.png)
+![example question pic 4](images/query2/pic4.png)
+![example question pic 5](images/query2/pic5.png)
+![example question pic 6](images/query2/pic6.png)
+![example question pic 7](images/query2/pic7.png)
+![example question pic 8](images/query2/pic8.png)
 
 ## Subgraph that was used as context to answer the question.
-![SubGraph](images/query2/Screenshot%202025-12-07%20at%2010.49.34%20PM.png)
+![SubGraph](images/query2/pic9.png)
